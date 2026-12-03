@@ -288,8 +288,7 @@ const Buddy = (() => {
     if (now > before) {
       DB.profile.buddy.lastStage = now;
       toast(`🎉 进化成功！现在是「${STAGE_NAME[now]}」！`);
-      sfx("done");
-      speakKind("levelup");
+      if (DB.profile.voice) speakKind("levelup"); else sfx("done");
     }
     save();
     checkAchievements();
@@ -386,9 +385,8 @@ const Buddy = (() => {
     DB.profile.chestDate = today();
     DB.profile.counters.chest = (DB.profile.counters.chest || 0) + 1;
     save(true);
-    sfx("done");
+    if (DB.profile.voice) speakKind("chest"); else sfx("done");
     confetti();
-    speakKind("chest");
     toast(msg);
     renderChest();
     checkAchievements();

@@ -133,7 +133,6 @@ const Game = (() => {
       updateHUD();
       if (G.time <= 0) finish(false);
     }, 1000);
-    sfx("tap");
   }
 
   function renderGrid() {
@@ -166,7 +165,6 @@ const Game = (() => {
     if (!G.sel.length) {
       G.sel = [i];
       paint(i, "sel");
-      sfx("tap");
       return;
     }
 

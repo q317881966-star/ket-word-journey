@@ -178,17 +178,19 @@ function preloadQueueAudio() {
     if (q?.word) getWordAudio(q.word.id);
   });
 }
-function playAudio(id, btn) {
+function playAudio(id, btn, onDone) {
   const w = WORDS.find(x => x.id === id);
   if (!w) return;
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
   if (btn) btn.classList.add("playing");
   const done = () => btn && btn.classList.remove("playing");
+  const finish = () => { done(); onDone?.(); };
   const a = getWordAudio(id);
   try { a.currentTime = 0; } catch {}
   currentAudio = a;
-  a.onended = done; a.onerror = () => { done(); speak(w.word); };
-  a.play().catch(() => { done(); speak(w.word); });
+  a.onended = finish;
+  a.onerror = () => { finish(); speak(w.word); };
+  a.play().catch(() => { finish(); speak(w.word); });
   setTimeout(done, 4000);
 }
 function speak(text) {
@@ -1010,15 +1012,15 @@ function isCorrect(q) {
 const norm = s => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 function showFeedback(ok, q) {
-  sfx(ok ? "ok" : "bad");
+  const line = Buddy.line(ok ? "correct" : "wrong");
+  if (DB.profile.voice) speakKind(ok ? "correct" : "wrong", line);
+  else sfx(ok ? "ok" : "bad");
   const fb = $("#feedback");
   fb.className = `feedback ${ok ? "good" : "bad"} show`;
-  const line = Buddy.line(ok ? "correct" : "wrong");
   $("#fbTitle").textContent = ok ? "答对了！" : "再看一眼";
   $("#fbAnswer").textContent = ok
     ? (q.kind === "card" ? "" : `${q.word.word} · ${q.word.meaning}`)
     : `${q.word.word}${q.word.phonetic ? " " + q.word.phonetic : ""} · ${q.word.meaning}`;
-  speakKind(ok ? "correct" : "wrong", line);
   const check = $("#checkBtn");
   check.textContent = "继续";
   check.className = "btn btn-blue btn-block";
@@ -1076,7 +1078,22 @@ function cardSpeechVerify(q) {
   check.disabled = true;
   check.textContent = "正在听…";
   box.innerHTML = `<span class="cv-tip">🔊 先听一遍，然后跟着读…</span>`;
-  playAudio(q.word.id);
+  let started = false;
+  const begin = () => {
+    if (started) return;
+    started = true;
+    if (!session || session.queue[session.i] !== q) return;
+    try {
+      box.innerHTML = `<span class="cv-tip">🎤 正在听，请读出这个单词…</span>`;
+      cardSR.start();
+    } catch {
+      check.disabled = false;
+      check.textContent = "我记住了";
+      DB.profile.cardSpeech = false;
+    }
+  };
+  playAudio(q.word.id, null, begin);
+  setTimeout(begin, 1400);
   cardSR.onresult = e => {
     handled = true;
     const alts = [...e.results[0]].map(r => r.transcript).filter(Boolean);
@@ -1084,8 +1101,7 @@ function cardSpeechVerify(q) {
     const best = alts.map(t => Buddy.matchPronunciation(t, q.word.word)).sort((a, b) => b.score - a.score)[0] || { ok: false };
     if (best.ok) {
       box.innerHTML = `<span class="cv-ok">✓ ${heard ? "听到：" + esc(heard) : "通过"}，记住啦！</span>`;
-      sfx("ok");
-      speakKind("correct");
+      if (DB.profile.voice) speakKind("correct"); else sfx("ok");
       check.disabled = true;
       setTimeout(() => advance(true), 450);
     } else {
@@ -1094,7 +1110,7 @@ function cardSpeechVerify(q) {
       box.innerHTML = `<span class="cv-bad">我听到的是「${esc(heard || "没听清")}」，再读一次吧</span>`;
       check.disabled = false;
       check.textContent = "🎤 再读一次";
-      sfx("bad");
+      if (DB.profile.voice) speakKind("wrong"); else sfx("bad");
     }
   };
   cardSR.onerror = err => {
@@ -1119,17 +1135,7 @@ function cardSpeechVerify(q) {
       check.textContent = "🎤 再读一次";
     }
   };
-  setTimeout(() => {
-    if (!session || session.queue[session.i] !== q) return;
-    try {
-      box.innerHTML = `<span class="cv-tip">🎤 正在听，请读出这个单词…</span>`;
-      cardSR.start();
-    } catch {
-      check.disabled = false;
-      check.textContent = "我记住了";
-      DB.profile.cardSpeech = false;
-    }
-  }, 1000);
+
 }
 
 /* ---------- 结束 ---------- */
@@ -1165,8 +1171,8 @@ function finishSession() {
     save(true);
   }
   confetti();
-  sfx("done");
-  if (s.title === "今日学习") speakKind("finish");
+  if (DB.profile.voice) { if (s.title === "今日学习") speakKind("finish"); }
+  else sfx("done");
   Buddy.onSessionEnd(s);
   session = null;
   renderHome();
@@ -1335,6 +1341,16 @@ $("#learnerName").addEventListener("input", e => {
   DB.profile.name = e.target.value.trim() || "ZOE";
   save();
 });
+$("#forceUpdate").addEventListener("click", async () => {
+  if (!confirm("强制更新会重新下载所有资源，学习进度不会丢失。继续？")) return;
+  try {
+    const rs = await navigator.serviceWorker.getRegistrations();
+    await Promise.all(rs.map(r => r.unregister()));
+    const cs = await caches.keys();
+    await Promise.all(cs.map(k => caches.delete(k)));
+  } catch {}
+  location.reload(true);
+});
 $("#reportBtn").addEventListener("click", () => Buddy.openReport());
 $("#reportClose").addEventListener("click", () => $("#report").classList.remove("open"));
 $("#themeSeg").addEventListener("click", e => {
@@ -1421,7 +1437,7 @@ async function boot() {
   Object.values(SFX_FILES).forEach(src => {
     if (!sfxCache[src]) { const a = new Audio(src); a.preload = "auto"; sfxCache[src] = a; }
   });
-  ["correct-1", "wrong-1", "finish-1", "chest-1", "levelup-1", "game-1"].forEach(k => {
+  ["correct-1", "correct-2", "correct-3", "correct-4", "wrong-1", "wrong-2", "wrong-3", "finish-1", "chest-1", "levelup-1", "game-1"].forEach(k => {
     const src = `audio/voice/${k}.mp3`;
     if (!voiceCache[src]) { const a = new Audio(src); a.preload = "auto"; voiceCache[src] = a; }
   });
@@ -1442,8 +1458,21 @@ function preloadNextAudio() {
 
 /* Service Worker */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () =>
-    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
+  window.addEventListener("load", () => {
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+      .then(reg => { reg.update().catch(() => {}); })
+      .catch(() => {});
+    // 新版本接管时自动刷新一次（仅当之前已安装过）
+    if (hadController) {
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (reloaded) return;
+        reloaded = true;
+        location.reload();
+      });
+    }
+  });
 }
 
 boot();

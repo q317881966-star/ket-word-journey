@@ -1119,11 +1119,17 @@ function cardSpeechVerify(q) {
       check.textContent = "🎤 再读一次";
     }
   };
-  try { cardSR.start(); } catch {
-    check.disabled = false;
-    check.textContent = "我记住了";
-    DB.profile.cardSpeech = false;
-  }
+  setTimeout(() => {
+    if (!session || session.queue[session.i] !== q) return;
+    try {
+      box.innerHTML = `<span class="cv-tip">🎤 正在听，请读出这个单词…</span>`;
+      cardSR.start();
+    } catch {
+      check.disabled = false;
+      check.textContent = "我记住了";
+      DB.profile.cardSpeech = false;
+    }
+  }, 1000);
 }
 
 /* ---------- 结束 ---------- */

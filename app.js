@@ -1066,7 +1066,7 @@ function cardSpeechVerify(q) {
   const box = $("#cardVerify");
   const check = $("#checkBtn");
   if (!SR) {
-    toast("这台设备不支持语音识别，已直接继续");
+    toast("这台 iPad 的浏览器不支持语音识别，建议用 Safari 打开");
     return advance(true);
   }
   if (!box) return advance(true);
@@ -1088,8 +1088,7 @@ function cardSpeechVerify(q) {
       cardSR.start();
     } catch {
       check.disabled = false;
-      check.textContent = "我记住了";
-      DB.profile.cardSpeech = false;
+      check.textContent = "🎤 再读一次";
     }
   };
   playAudio(q.word.id, null, begin);
@@ -1121,11 +1120,9 @@ function cardSpeechVerify(q) {
       check.disabled = false;
       check.textContent = "🎤 再读一次";
     } else {
-      box.innerHTML = `<span class="cv-bad">语音识别不可用，直接继续</span>`;
+      box.innerHTML = `<span class="cv-bad">这次没识别出来，可以再点一次，或点「跳过」</span>`;
       check.disabled = false;
-      check.textContent = "我记住了";
-      DB.profile.cardSpeech = false;
-      setTimeout(() => advance(true), 500);
+      check.textContent = "🎤 再读一次";
     }
   };
   cardSR.onend = () => {
@@ -1293,6 +1290,11 @@ function renderSettings() {
   $("#learnerName").value = p.name || "ZOE";
   $$("#themeSeg button").forEach(b => b.classList.toggle("on", b.dataset.theme === (p.theme || "auto")));
   updateOfflineState();
+  fetch("sw.js").then(r => r.text()).then(t => {
+    const m = t.match(/ket-v\d+/);
+    const el = $("#appVersion");
+    if (el) el.textContent = m ? m[0] : "未知";
+  }).catch(() => {});
 }
 function updateOfflineState() {
   const el = $("#offlineState"), hint = $("#offlineHint");
@@ -1349,7 +1351,7 @@ $("#forceUpdate").addEventListener("click", async () => {
     const cs = await caches.keys();
     await Promise.all(cs.map(k => caches.delete(k)));
   } catch {}
-  location.reload(true);
+  location.href = location.pathname + "?fresh=" + Date.now();
 });
 $("#reportBtn").addEventListener("click", () => Buddy.openReport());
 $("#reportClose").addEventListener("click", () => $("#report").classList.remove("open"));

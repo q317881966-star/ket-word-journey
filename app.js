@@ -739,13 +739,12 @@ function renderQuestion() {
         ${q.word.phonetic ? `<div class="ph">${esc(q.word.phonetic)}</div>` : ""}
         <div class="cn">${esc(q.word.meaning)}</div>
       </div>
-      <p class="spell-hint">点 🔊 听发音，记住后点下面的按钮</p>
       <div id="cardVerify" class="card-verify"></div>`;
-    check.textContent = DB.profile.cardSpeech !== false ? "🎤 读出单词，我记住了" : "我记住了";
+    check.textContent = DB.profile.cardSpeech !== false ? "🎤 跟读" : "我记住了";
     check.disabled = false; check.className = "btn btn-green btn-block";
     $("#skipBtn").style.display = "block";
     $("#cardVerify").innerHTML = DB.profile.cardSpeech !== false
-      ? `<span class="cv-tip">先点 🔊 听发音，再点下面按钮读出这个单词</span>` : "";
+      ? `<span class="cv-tip">点「跟读」，先听一遍再读出来</span>` : "";
     if (DB.profile.autoAudio) setTimeout(() => playAudio(q.word.id), 120);
     return;
   }
@@ -1076,7 +1075,8 @@ function cardSpeechVerify(q) {
   let handled = false;
   check.disabled = true;
   check.textContent = "正在听…";
-  box.innerHTML = `<span class="cv-tip">🎤 正在听，请读出这个单词…</span>`;
+  box.innerHTML = `<span class="cv-tip">🔊 先听一遍，然后跟着读…</span>`;
+  playAudio(q.word.id);
   cardSR.onresult = e => {
     handled = true;
     const alts = [...e.results[0]].map(r => r.transcript).filter(Boolean);

@@ -1287,6 +1287,12 @@ function renderSettings() {
   $("#sfxOn").checked = p.sfx;
   $("#voiceOn").checked = p.voice !== false;
   $("#cardSpeechOn").checked = p.cardSpeech !== false;
+  const srSupported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const srEl = $("#srState");
+  if (srEl) {
+    srEl.textContent = srSupported ? "支持" : "不支持";
+    srEl.className = "offline-badge " + (srSupported ? "ok" : "warn");
+  }
   $("#learnerName").value = p.name || "ZOE";
   $$("#themeSeg button").forEach(b => b.classList.toggle("on", b.dataset.theme === (p.theme || "auto")));
   updateOfflineState();
@@ -1333,7 +1339,9 @@ $("#sfxOn").addEventListener("change", e => {
   if (e.target.checked) { ensureAudio(); sfx("ok"); }
 });
 $("#cardSpeechOn").addEventListener("change", e => {
-  DB.profile.cardSpeech = e.target.checked; save(true);
+  DB.profile.cardSpeech = e.target.checked;
+  DB.profile.cardSpeechManual = true;
+  save(true);
 });
 $("#voiceOn").addEventListener("change", e => {
   DB.profile.voice = e.target.checked; save(true);
@@ -1428,6 +1436,11 @@ async function boot() {
   }
   DB = loadDB();
   DB.profile.streak = computeStreak();
+  // v49 迁移：修复旧版识别失败导致的永久关闭
+  if (DB.profile.cardSpeech === false && !DB.profile.cardSpeechManual) {
+    DB.profile.cardSpeech = true;
+    save(true);
+  }
   Buddy.init();
   applyTheme();
   $("#userName").textContent = DB.profile.name || "ZOE";

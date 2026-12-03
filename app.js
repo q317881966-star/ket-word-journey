@@ -927,7 +927,7 @@ $("#checkBtn").addEventListener("click", () => {
 
 $("#skipBtn").addEventListener("click", () => {
   const q = session?.queue?.[session.i];
-  if (!q || q.kind === "card") return;
+  if (!q) return;
   showSkipChoice(q);
 });
 
@@ -955,6 +955,7 @@ function showSkipChoice(q) {
 
 function resolveSkip(q, known) {
   const id = q.word.id;
+  const isCard = q.kind === "card";
   if (known) {
     const st = stateOf(id);
     st.status = "mastered";
@@ -966,10 +967,19 @@ function resolveSkip(q, known) {
     st.wrong = 0;
     save();
     toast(`「${q.word.word}」已放进已掌握词库`);
+    if (isCard) {
+      // 已掌握：把这个词在本轮的所有题都移出队列
+      session.queue = session.queue.filter(x => x.word?.id !== id);
+      session.total = session.queue.length;
+      save();
+      if (session.i >= session.queue.length) return finishSession();
+      return renderQuestion();
+    }
   } else {
     gradeWord(id, 0);
-    recordWrong(id, q.kind === "reveal" ? "recall" : q.kind);
+    recordWrong(id, isCard ? "pronounce" : (q.kind === "reveal" ? "recall" : q.kind));
     markDay(0);
+    if (isCard) return advance(true);
   }
   if (!(session.newIds || []).includes(id)) session.reviewed.add(id);
   session.answered += 1;

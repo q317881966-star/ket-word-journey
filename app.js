@@ -101,12 +101,13 @@ function recordWrong(id, kind) {
 function dueWords() {
   const t = today();
   return WORDS.filter(w => {
+    if (w.kind === "phrase") return false;
     const s = DB.states[w.id];
     return s && s.status !== "new" && s.due && s.due <= t;
   }).sort((a, b) => DB.states[a.id].due.localeCompare(DB.states[b.id].due));
 }
 function freshWords(n) {
-  return WORDS.filter(w => !isLearned(w.id)).slice(0, n);
+  return WORDS.filter(w => w.kind !== "phrase" && !isLearned(w.id)).slice(0, n);
 }
 function learnedCount() {
   return WORDS.reduce((n, w) => n + (isLearned(w.id) ? 1 : 0), 0);
@@ -464,12 +465,21 @@ function renderMap() {
   let html = "";
   let stationIdx = 0;
   for (let g = 1; g <= groups; g++) {
+    const isPhraseGroup = g >= 170;
     if ((g - 1) % 10 === 0) {
-      const unit = Math.ceil(g / 10);
-      html += `<div class="unit-head u${(unit - 1) % 5}">
-        <span>第 ${unit} 单元</span>
-        <small>第 ${(g - 1) * 10 + 1}–${Math.min(g * 10, WORDS.length)} 个单词</small>
-      </div>`;
+      if (isPhraseGroup) {
+        const pn = Math.floor((g - 170) / 10) + 1;
+        html += `<div class="unit-head u-phrase">
+          <span>常用搭配 ${pn}</span>
+          <small>第 ${(g - 170) * 10 + 1}–${(g - 170) * 10 + 10} 个搭配</small>
+        </div>`;
+      } else {
+        const unit = Math.ceil(g / 10);
+        html += `<div class="unit-head u${(unit - 1) % 5}">
+          <span>第 ${unit} 单元</span>
+          <small>第 ${(g - 1) * 10 + 1}–${Math.min(g * 10, 1690)} 个单词</small>
+        </div>`;
+      }
     }
     const ws = groupWords(g);
     const learned = ws.every(w => isLearned(w.id));
@@ -482,7 +492,8 @@ function renderMap() {
     if (learned && !anyDue) cls += " done";
     else if (learned && anyDue) cls += " reviewdue";
     else if (isCur) cls += " current";
-    else if (g > (curGroup ?? groups)) cls += " locked";
+    else if (!isPhraseGroup && g > (curGroup ?? groups)) cls += " locked";
+    if (isPhraseGroup) cls += " phrase-node";
     const posInUnit = ((g - 1) % 10) + 1;
     const x = Math.round(Math.sin((posInUnit - 1) * 0.7) * 62);
     let sideBtn = "";
@@ -494,7 +505,7 @@ function renderMap() {
       ${sideBtn}
     </div>`;
     const unit = Math.ceil(g / 10);
-    if (SPECIAL_POS[posInUnit]) {
+    if (!isPhraseGroup && SPECIAL_POS[posInUnit]) {
       const kind = SPECIAL_POS[posInUnit];
       const done = DB.profile.specialDone?.[`${unit}-${kind}`];
       const stat = DB.profile.specialStats?.[`${unit}-${kind}`];
@@ -613,6 +624,9 @@ function makeRecallQuestion(word) {
   return makeListen(word, true);                         // 听音选英（相似词干扰）
 }
 function makeReviewQuestion(word) {
+  if (word.kind === "phrase") {
+    return Math.random() < .5 ? makeListen(word) : makeChoice(word, Math.random() < .5 ? "en2cn" : "cn2en");
+  }
   const k = KINDS_REVIEW[Math.floor(Math.random() * KINDS_REVIEW.length)];
   if (k === "reveal") return { kind: "reveal", word };
   if (k === "choice") return makeChoice(word, Math.random() < .5 ? "en2cn" : "cn2en");
@@ -623,6 +637,10 @@ function makeBlock(word, isNew) {
   const qs = [];
   if (isNew) qs.push({ kind: "card", word });
   qs.push(makeChoice(word, "en2cn"));
+  if (word.kind === "phrase") {
+    qs.push(Math.random() < .5 ? makeListen(word) : makeChoice(word, "cn2en"));
+    return qs;
+  }
   const r = Math.random();
   if (r < .42) qs.push({ kind: "spell", word });
   else if (r < .72) qs.push({ kind: "listen", word, opts: shuffle([word.word, ...distill(word, "word").map(w => w.word)]), answer: word.word });
@@ -644,7 +662,7 @@ function startDaily() {
   // 艾宾浩斯补强：随机插入之前学过的词（排除今日新词和到期词）
   const dueIds = new Set(due.map(w => w.id));
   const newIds = new Set(newW.map(w => w.id));
-  const pool = WORDS.filter(w => isLearned(w.id) && !isManualMastered(w) && !dueIds.has(w.id) && !newIds.has(w.id));
+  const pool = WORDS.filter(w => w.kind !== "phrase" && isLearned(w.id) && !isManualMastered(w) && !dueIds.has(w.id) && !newIds.has(w.id));
   weightedPick(pool, 8).forEach(w => queue.push(makeReviewQuestion(w)));
   beginSession(queue, "今日学习", { newIds: newW.map(w => w.id), totalNew: newW.length });
 }
@@ -733,13 +751,14 @@ function renderQuestion() {
     body.innerHTML = `
       <p class="q-prompt">新单词</p>
       <div class="q-card">
-        <span class="tag">${q.word.group} 组</span>
+        <span class="tag">${q.word.kind === "phrase" ? "常用搭配" : `${q.word.group} 组`}</span>
         <div class="q-word-line">
           <div class="big-word">${esc(q.word.word)}</div>
           <button class="spk-inline" data-spk="${q.word.id}">🔊</button>
         </div>
         ${q.word.phonetic ? `<div class="ph">${esc(q.word.phonetic)}</div>` : ""}
-        <div class="cn">${esc(q.word.meaning)}</div>
+        <div class="cn">${esc(q.word.meaning)}${q.word.pos && q.word.pos !== "phrase" && !q.word.meaning.startsWith(q.word.pos) ? `<span class="card-pos">${esc(q.word.pos)}</span>` : ""}</div>
+        ${q.word.example ? `<div class="card-example">${esc(q.word.example)}</div>` : ""}
       </div>
       <div id="cardVerify" class="card-verify"></div>`;
     check.textContent = DB.profile.cardSpeech !== false ? "🎤 跟读" : "我记住了";

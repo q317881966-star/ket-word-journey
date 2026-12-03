@@ -4,7 +4,13 @@
   "word": "meat",
   "phonetic": "[miːt]",
   "meaning": "肉",
-  "group": 1
+  "group": 1,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 2,
@@ -18,14 +24,29 @@
   "word": "coach",
   "phonetic": "[kəʊtʃ]",
   "meaning": "n. 教练",
-  "group": 1
+  "group": 1,
+  "pos": "n.",
+  "example": "I did ok, but wasn't earning enough money, so I decided to become a tennis coach instead.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ]
  },
  {
   "id": 4,
   "word": "student",
   "phonetic": "[ˈstjuːdnt]",
   "meaning": "学生",
-  "group": 1
+  "group": 1,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 5,
@@ -53,14 +74,24 @@
   "word": "police station",
   "phonetic": "[pə'liːs 'steɪʃən]",
   "meaning": "警察局",
-  "group": 1
+  "group": 1,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 9,
   "word": "explore",
   "phonetic": "[ɪkˈsplɔːr]",
   "meaning": "v.探索；探测",
-  "group": 1
+  "group": 1,
+  "pos": "v.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 10,
@@ -88,14 +119,26 @@
   "word": "drink",
   "phonetic": "[drɪŋk]",
   "meaning": "v.&n.喝;饮料",
-  "group": 2
+  "group": 2,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 14,
   "word": "plant",
   "phonetic": "[plɑːnt]",
   "meaning": "n.植物",
-  "group": 2
+  "group": 2,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 15,
@@ -116,7 +159,13 @@
   "word": "garden",
   "phonetic": "[ˈɡɑːdn]",
   "meaning": "花园；园子",
-  "group": 2
+  "group": 2,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 18,
@@ -165,14 +214,25 @@
   "word": "geography",
   "phonetic": "[dʒiˈɒɡrəfi]",
   "meaning": "n.地理(学)",
-  "group": 3
+  "group": 3,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 25,
   "word": "order",
   "phonetic": "[ˈɔːdər]",
   "meaning": "n.订货，订购",
-  "group": 3
+  "group": 3,
+  "pos": "v.",
+  "example": "Sam asked Tom to order a taxi for him.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 26,
@@ -193,7 +253,13 @@
   "word": "internet",
   "phonetic": "[ˈɪntənet]",
   "meaning": "n.互联网，因特网",
-  "group": 3
+  "group": 3,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 29,
@@ -221,7 +287,13 @@
   "word": "tour guide",
   "phonetic": "[tʊə ɡaid]",
   "meaning": "导游",
-  "group": 4
+  "group": 4,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 33,
@@ -235,14 +307,26 @@
   "word": "sailing",
   "phonetic": "[ˈseɪlɪŋ]",
   "meaning": "n.帆船运动，航行",
-  "group": 4
+  "group": 4,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 35,
   "word": "mobile",
   "phonetic": "[ˈməʊbaɪl]",
   "meaning": "可移动的；非固定的",
-  "group": 4
+  "group": 4,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 36,
@@ -277,7 +361,12 @@
   "word": "transport",
   "phonetic": "[ˈtrænspɔːt]",
   "meaning": "n.交通车辆，运输工具",
-  "group": 4
+  "group": 4,
+  "pos": "n.",
+  "example": "The adventures he plans include races across various countries using unusual types of transport.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 41,
@@ -333,7 +422,13 @@
   "word": "club",
   "phonetic": "[klʌb]",
   "meaning": "n. 俱乐部",
-  "group": 5
+  "group": 5,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 49,
@@ -354,7 +449,13 @@
   "word": "police officer",
   "phonetic": "",
   "meaning": "警察",
-  "group": 6
+  "group": 6,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 52,
@@ -410,14 +511,25 @@
   "word": "excellent",
   "phonetic": "[ˈeksələnt]",
   "meaning": "adj.优秀的",
-  "group": 6
+  "group": 6,
+  "pos": "adj.",
+  "example": "Are you an excellent swimmer and over 10 years old?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 60,
   "word": "home",
   "phonetic": "[həʊm]",
   "meaning": "n.家，活动本部.adv到家；在家",
-  "group": 6
+  "group": 6,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 61,
@@ -452,7 +564,13 @@
   "word": "half",
   "phonetic": "[hɑːf]",
   "meaning": "n.&pron.一半;半数",
-  "group": 7
+  "group": 7,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 66,
@@ -466,7 +584,13 @@
   "word": "storm",
   "phonetic": "[stɔːm]",
   "meaning": "n.风暴，暴(风)雨(雪)",
-  "group": 7
+  "group": 7,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 68,
@@ -480,7 +604,13 @@
   "word": "cafe",
   "phonetic": "[ˈkæfeɪ]",
   "meaning": "n.咖啡馆",
-  "group": 7
+  "group": 7,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 70,
@@ -501,14 +631,29 @@
   "word": "day",
   "phonetic": "[deɪ]",
   "meaning": "n.(一)天，(一)日；白天",
-  "group": 8
+  "group": 8,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 73,
   "word": "different",
   "phonetic": "[ˈdɪfrənt]",
   "meaning": "不同的",
-  "group": 8
+  "group": 8,
+  "pos": "adj.",
+  "example": "It's very different from the books she wrote later.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类形容词与日常"
+  ]
  },
  {
   "id": 74,
@@ -522,7 +667,12 @@
   "word": "instead",
   "phonetic": "[ɪnˈsted]",
   "meaning": "adv.代替，顶替",
-  "group": 8
+  "group": 8,
+  "pos": "adv.",
+  "example": "I did ok, but wasn't earning enough money, so I decided to become a tennis coach instead.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 76,
@@ -543,7 +693,8 @@
   "word": "all the time",
   "phonetic": "",
   "meaning": "一直；总是",
-  "group": 8
+  "group": 8,
+  "example": "You have to study hard all the time."
  },
  {
   "id": 79,
@@ -620,7 +771,13 @@
   "word": "wet",
   "phonetic": "[wet]",
   "meaning": "adj.湿的，潮的；多雨的",
-  "group": 9
+  "group": 9,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 90,
@@ -655,7 +812,13 @@
   "word": "golf",
   "phonetic": "[ɡɒlf]",
   "meaning": "高尔夫球运动",
-  "group": 10
+  "group": 10,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 95,
@@ -704,7 +867,13 @@
   "word": "weekday",
   "phonetic": "[ˈwiːkdeɪ]",
   "meaning": "n.工作日",
-  "group": 11
+  "group": 11,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 102,
@@ -725,21 +894,37 @@
   "word": "both",
   "phonetic": "[bəʊθ]",
   "meaning": "adv.两个都",
-  "group": 11
+  "group": 11,
+  "pos": "n.",
+  "example": "I can get ticket for both of us.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 105,
   "word": "describe",
   "phonetic": "[dɪˈskraɪb]",
   "meaning": "v.描写，叙述",
-  "group": 11
+  "group": 11,
+  "pos": "v.",
+  "example": "How does the man describe his new flat?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 106,
   "word": "evening",
   "phonetic": "[ˈiːvnɪŋ]",
   "meaning": "n.傍晚，晚上",
-  "group": 11
+  "group": 11,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 107,
@@ -774,21 +959,39 @@
   "word": "rice",
   "phonetic": "[raɪs]",
   "meaning": "n.稻；米；米饭",
-  "group": 12
+  "group": 12,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 112,
   "word": "chicken",
   "phonetic": "[ˈtʃɪkɪn]",
   "meaning": "n.鸡；鸡肉",
-  "group": 12
+  "group": 12,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 113,
   "word": "dessert",
   "phonetic": "[dɪˈzɜːt]",
   "meaning": "n（饭后）甜点；甜食",
-  "group": 12
+  "group": 12,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 114,
@@ -830,7 +1033,12 @@
   "word": "list",
   "phonetic": "[lɪst]",
   "meaning": "n.清单",
-  "group": 12
+  "group": 12,
+  "pos": "n.",
+  "example": "I want to add ballroom to my list of hobbies.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 120,
@@ -851,14 +1059,28 @@
   "word": "equipment",
   "phonetic": "[ɪˈkwɪpmənt]",
   "meaning": "n.设备；器材",
-  "group": 13
+  "group": 13,
+  "pos": "n.",
+  "example": "They will lend you any of the equipment you need.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 123,
   "word": "join",
   "phonetic": "[dʒɔɪn]",
   "meaning": "参加；加入",
-  "group": 13
+  "group": 13,
+  "pos": "v.",
+  "example": "Clubs are a great way to meet people, and if you're going to university, you should join some.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ]
  },
  {
   "id": 124,
@@ -879,14 +1101,26 @@
   "word": "cut",
   "phonetic": "[kʌt]",
   "meaning": "v.砍;切",
-  "group": 13
+  "group": 13,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 127,
   "word": "bookshop",
   "phonetic": "[ˈbʊkʃɒp]",
   "meaning": "n.书店",
-  "group": 13
+  "group": 13,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 128,
@@ -942,7 +1176,12 @@
   "word": "form",
   "phonetic": "[fɔːm]",
   "meaning": "v.形成，构成",
-  "group": 14
+  "group": 14,
+  "pos": "n.",
+  "example": "If you want to be a member of an after-school sports club , you must complete an online form first.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 136,
@@ -977,7 +1216,13 @@
   "word": "cola",
   "phonetic": "[ˈkəʊlə]",
   "meaning": "n. 可乐",
-  "group": 14
+  "group": 14,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 141,
@@ -1012,14 +1257,26 @@
   "word": "grandma",
   "phonetic": "[ˈɡrænmɑː]",
   "meaning": "n.奶奶；外婆(=grandmother)",
-  "group": 15
+  "group": 15,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 146,
   "word": "jumper",
   "phonetic": "[ˈdʒʌmpər]",
   "meaning": "n.跳跃者",
-  "group": 15
+  "group": 15,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 147,
@@ -1033,7 +1290,13 @@
   "word": "hair",
   "phonetic": "[heər]",
   "meaning": "n.头发;毛发",
-  "group": 15
+  "group": 15,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 149,
@@ -1068,21 +1331,39 @@
   "word": "great",
   "phonetic": "[ɡreɪt]",
   "meaning": "adj.伟大的；重要的；(口语)好极了，很好",
-  "group": 16
+  "group": 16,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 154,
   "word": "husband",
   "phonetic": "[ˈhʌzbənd]",
   "meaning": "n. 丈夫",
-  "group": 16
+  "group": 16,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 155,
   "word": "bedroom",
   "phonetic": "[ˈbedruːm; ˈbedrʊm]",
   "meaning": "卧室",
-  "group": 16
+  "group": 16,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 156,
@@ -1201,7 +1482,13 @@
   "word": "pretty",
   "phonetic": "[ˈprɪti]",
   "meaning": "漂亮的",
-  "group": 18
+  "group": 18,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 173,
@@ -1222,7 +1509,13 @@
   "word": "mother",
   "phonetic": "[ˈmʌðər]",
   "meaning": "n.母亲",
-  "group": 18
+  "group": 18,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 176,
@@ -1236,7 +1529,13 @@
   "word": "homework",
   "phonetic": "[ˈhəʊmwɜːk]",
   "meaning": "家庭作业",
-  "group": 18
+  "group": 18,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 178,
@@ -1257,14 +1556,26 @@
   "word": "chat",
   "phonetic": "[tʃæt]",
   "meaning": "n．& v.聊天，闲谈",
-  "group": 18
+  "group": 18,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 181,
   "word": "nurse",
   "phonetic": "[nɜːs]",
   "meaning": "n.护士；保育员",
-  "group": 19
+  "group": 19,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 182,
@@ -1278,7 +1589,13 @@
   "word": "study",
   "phonetic": "[ˈstʌdi]",
   "meaning": "v.&n.学习;研究",
-  "group": 19
+  "group": 19,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 184,
@@ -1292,21 +1609,38 @@
   "word": "star",
   "phonetic": "[stɑːr]",
   "meaning": "n.星，恒星",
-  "group": 19
+  "group": 19,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 186,
   "word": "supper",
   "phonetic": "[ˈsʌpər]",
   "meaning": "n.晚餐，晚饭",
-  "group": 19
+  "group": 19,
+  "pos": "n.",
+  "example": "I'm playing football with Joe, can I invite him for supper afterwards?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 187,
   "word": "price",
   "phonetic": "[praɪs]",
   "meaning": "n.价格",
-  "group": 19
+  "group": 19,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 188,
@@ -1320,7 +1654,12 @@
   "word": "choose",
   "phonetic": "[tʃuːz]",
   "meaning": "v.选择，挑选",
-  "group": 19
+  "group": 19,
+  "pos": "v.",
+  "example": "You can choose to go to the football class today or tomorrow.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 190,
@@ -1348,14 +1687,26 @@
   "word": "pasta",
   "phonetic": "[ˈpæstə]",
   "meaning": "意大利面",
-  "group": 20
+  "group": 20,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 194,
   "word": "hard",
   "phonetic": "[hɑːd]",
   "meaning": "努力/艰难的（地）",
-  "group": 20
+  "group": 20,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 195,
@@ -1369,7 +1720,13 @@
   "word": "free",
   "phonetic": "[friː]",
   "meaning": "adj.免费的",
-  "group": 20
+  "group": 20,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 197,
@@ -1425,7 +1782,12 @@
   "word": "save",
   "phonetic": "[seɪv]",
   "meaning": "解救；节省",
-  "group": 21
+  "group": 21,
+  "pos": "v.",
+  "example": "If you buy two, you can save money.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 205,
@@ -1460,7 +1822,13 @@
   "word": "fast",
   "phonetic": "[fɑːst]",
   "meaning": "adv.快地，迅速地",
-  "group": 21
+  "group": 21,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 210,
@@ -1474,7 +1842,13 @@
   "word": "play",
   "phonetic": "[pleɪ]",
   "meaning": "n.戏剧，剧本",
-  "group": 22
+  "group": 22,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 212,
@@ -1495,7 +1869,16 @@
   "word": "download",
   "phonetic": "[daʊn'ləʊd]",
   "meaning": "v.下载",
-  "group": 22
+  "group": 22,
+  "pos": "v.",
+  "example": "Download any 10 songs for 99P.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "10.Communication and Technology"
+  ]
  },
  {
   "id": 215,
@@ -1516,14 +1899,26 @@
   "word": "sunny",
   "phonetic": "[ˈsʌni]",
   "meaning": "adj.晴朗的",
-  "group": 22
+  "group": 22,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 218,
   "word": "buy",
   "phonetic": "[baɪ]",
   "meaning": "v.买(bought, bought)",
-  "group": 22
+  "group": 22,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 219,
@@ -1537,14 +1932,28 @@
   "word": "uniform",
   "phonetic": "[ˈjuːnɪfɔːm]",
   "meaning": "制服",
-  "group": 22
+  "group": 22,
+  "pos": "n.",
+  "example": "Do you have any old photos showing you in your uniform when you were at school?",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ]
  },
  {
   "id": 221,
   "word": "serve",
   "phonetic": "[sɜːv]",
   "meaning": "v.招待(顾客等)；为......服务",
-  "group": 23
+  "group": 23,
+  "pos": "v.",
+  "example": "We can still serve sandwiches and salads.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 222,
@@ -1565,7 +1974,12 @@
   "word": "pleased",
   "phonetic": "[pliːzd]",
   "meaning": "adj.感到高兴的；感到满意的",
-  "group": 23
+  "group": 23,
+  "pos": "adj.",
+  "example": "He is pleased after the meeting.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 225,
@@ -1579,7 +1993,13 @@
   "word": "dangerous",
   "phonetic": "[ˈdeɪndʒərəs]",
   "meaning": "adj.危险的",
-  "group": 23
+  "group": 23,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 227,
@@ -1600,21 +2020,39 @@
   "word": "weekend",
   "phonetic": "[ˌwiːkˈend]",
   "meaning": "周末",
-  "group": 23
+  "group": 23,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 230,
   "word": "arm",
   "phonetic": "[ɑːm]",
   "meaning": "n.手臂",
-  "group": 23
+  "group": 23,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 231,
   "word": "living room",
   "phonetic": "['lɪvɪŋ ru:m]",
   "meaning": "客厅",
-  "group": 24
+  "group": 24,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 232,
@@ -1635,7 +2073,13 @@
   "word": "pool",
   "phonetic": "[puːl]",
   "meaning": "n.游泳池;水池",
-  "group": 24
+  "group": 24,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 235,
@@ -1663,14 +2107,26 @@
   "word": "burger",
   "phonetic": "[ˈbɜːɡər]",
   "meaning": "n.(=hamburger)汉堡包",
-  "group": 24
+  "group": 24,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 239,
   "word": "cafeteria",
   "phonetic": "[ˈkæfiˈtiəriə]",
   "meaning": "n.形状；情况；vt.形成",
-  "group": 24
+  "group": 24,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 240,
@@ -1684,14 +2140,25 @@
   "word": "library",
   "phonetic": "[ˈlaɪbrəri; ˈlaɪbri]",
   "meaning": "n.图书馆，图书室",
-  "group": 25
+  "group": 25,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 242,
   "word": "spare",
   "phonetic": "[speər]",
   "meaning": "adj. 空闲的；多余的",
-  "group": 25
+  "group": 25,
+  "pos": "adj.",
+  "example": "Do you have a spare one?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 243,
@@ -1705,14 +2172,26 @@
   "word": "tooth",
   "phonetic": "[tuːθ]",
   "meaning": "n.(pl.teeth)牙齿",
-  "group": 25
+  "group": 25,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 245,
   "word": "jacket",
   "phonetic": "[ˈdʒækɪt]",
   "meaning": "夹克",
-  "group": 25
+  "group": 25,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 246,
@@ -1740,7 +2219,13 @@
   "word": "seat",
   "phonetic": "[siːt]",
   "meaning": "n.座位",
-  "group": 25
+  "group": 25,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 250,
@@ -1754,7 +2239,13 @@
   "word": "summer",
   "phonetic": "[ˈsʌmər]",
   "meaning": "n.夏天;夏季",
-  "group": 26
+  "group": 26,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 252,
@@ -1789,14 +2280,26 @@
   "word": "bridge",
   "phonetic": "[brɪdʒ]",
   "meaning": "n.桥",
-  "group": 26
+  "group": 26,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 257,
   "word": "cool",
   "phonetic": "[kuːl]",
   "meaning": "adj.妙极的;酷的",
-  "group": 26
+  "group": 26,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 258,
@@ -1831,14 +2334,26 @@
   "word": "heavy",
   "phonetic": "[ˈhevi]",
   "meaning": "adj.重的",
-  "group": 27
+  "group": 27,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 263,
   "word": "theatre",
   "phonetic": "[ˈθɪətər]",
   "meaning": "剧院",
-  "group": 27
+  "group": 27,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 264,
@@ -1852,14 +2367,25 @@
   "word": "coat",
   "phonetic": "[kəʊt]",
   "meaning": "n.外套；上衣",
-  "group": 27
+  "group": 27,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 266,
   "word": "successful",
   "phonetic": "[səkˈsesfl]",
   "meaning": "adj.获得成功的",
-  "group": 27
+  "group": 27,
+  "pos": "adj.",
+  "example": "They want to stay friends when they are successful.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 267,
@@ -1873,7 +2399,12 @@
   "word": "other",
   "phonetic": "[ˈʌðər]",
   "meaning": "pron. 其他；另外 adj. 其他的",
-  "group": 27
+  "group": 27,
+  "pos": "adj.",
+  "example": "Pay the other 40 yuan in cash on the day.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 269,
@@ -1901,7 +2432,13 @@
   "word": "funny",
   "phonetic": "[ˈfʌni]",
   "meaning": "adj.滑稽的，好笑的",
-  "group": 28
+  "group": 28,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 273,
@@ -1922,14 +2459,25 @@
   "word": "adult",
   "phonetic": "[ˈædʌlt; əˈdʌlt]",
   "meaning": "n.成年人",
-  "group": 28
+  "group": 28,
+  "pos": "n.",
+  "example": "The children can only visit the museum with the adult.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 276,
   "word": "comfortable",
   "phonetic": "[ˈkʌmftəbl; ˈkʌmfətəbl]",
   "meaning": "adj.使人舒服的，舒适的",
-  "group": 28
+  "group": 28,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 277,
@@ -1943,7 +2491,13 @@
   "word": "flower",
   "phonetic": "[ˈflaʊər]",
   "meaning": "n.花",
-  "group": 28
+  "group": 28,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 279,
@@ -1964,7 +2518,13 @@
   "word": "house",
   "phonetic": "[haʊs]",
   "meaning": "n.房子",
-  "group": 29
+  "group": 29,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 282,
@@ -1978,7 +2538,13 @@
   "word": "vegetable",
   "phonetic": "[ˈvedʒtəbl]",
   "meaning": "n.蔬菜",
-  "group": 29
+  "group": 29,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 284,
@@ -2006,14 +2572,25 @@
   "word": "clear",
   "phonetic": "[klɪər]",
   "meaning": "v.清除；清扫",
-  "group": 29
+  "group": 29,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 288,
   "word": "fantastic",
   "phonetic": "[fænˈtæstɪk]",
   "meaning": "adj. 极好的，美妙的",
-  "group": 29
+  "group": 29,
+  "pos": "adj.",
+  "example": "Joining the ballroom dancing club has been fantastic.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 289,
@@ -2048,7 +2625,12 @@
   "word": "discount",
   "phonetic": "[ˈdɪskaʊnt]",
   "meaning": "n. (价格、债款等)折扣； v. 不信，把...打折扣，怀疑地看待",
-  "group": 30
+  "group": 30,
+  "pos": "n.",
+  "example": "There is a discount before 6 p.m. You can save money.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 294,
@@ -2076,35 +2658,64 @@
   "word": "important",
   "phonetic": "[ɪmˈpɔːtnt]",
   "meaning": "adj.重要的",
-  "group": 30
+  "group": 30,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 298,
   "word": "shower",
   "phonetic": "[ˈʃaʊər]",
   "meaning": "n.淋浴",
-  "group": 30
+  "group": 30,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 299,
   "word": "glove",
   "phonetic": "[ɡlʌv]",
   "meaning": "手套",
-  "group": 30
+  "group": 30,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 300,
   "word": "street",
   "phonetic": "[striːt]",
   "meaning": "n.大街",
-  "group": 30
+  "group": 30,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 301,
   "word": "travel",
   "phonetic": "[ˈtrævl]",
   "meaning": "v. 行走；旅行",
-  "group": 31
+  "group": 31,
+  "pos": "v.",
+  "example": "He travelled around the country and bought things from cinemas.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 302,
@@ -2118,21 +2729,38 @@
   "word": "open",
   "phonetic": "[ˈəʊpən]",
   "meaning": "adj.开着的，开口的；敞开的；营业中的",
-  "group": 31
+  "group": 31,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 304,
   "word": "watch",
   "phonetic": "[wɒtʃ]",
   "meaning": "v.观看，注视；当心",
-  "group": 31
+  "group": 31,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 305,
   "word": "improve",
   "phonetic": "[ɪmˈpruːv]",
   "meaning": "v.改进，改善",
-  "group": 31
+  "group": 31,
+  "pos": "v.",
+  "example": "Some of you have asked to learn to use software to improve your pictures.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 306,
@@ -2146,7 +2774,13 @@
   "word": "road",
   "phonetic": "[rəʊd]",
   "meaning": "n.路",
-  "group": 31
+  "group": 31,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 308,
@@ -2160,14 +2794,25 @@
   "word": "field",
   "phonetic": "[fiːld]",
   "meaning": "n.田地；牧场；场地",
-  "group": 31
+  "group": 31,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 310,
   "word": "nearly",
   "phonetic": "[ˈnɪəli]",
   "meaning": "adv.将近；几乎；差不多",
-  "group": 31
+  "group": 31,
+  "pos": "adv.",
+  "example": "Are you still work? I'm nearly finished.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 311,
@@ -2188,7 +2833,13 @@
   "word": "rock",
   "phonetic": "[rɒk]",
   "meaning": "n.岩石",
-  "group": 32
+  "group": 32,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 314,
@@ -2209,21 +2860,38 @@
   "word": "immediately",
   "phonetic": "[ɪˈmiːdiətli]",
   "meaning": "adv.立即，马上",
-  "group": 32
+  "group": 32,
+  "pos": "adv.",
+  "example": "It is a call which can change the rest of their careers and almost immediately they become famous.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 317,
   "word": "bus stop",
   "phonetic": "[bʌs stɒp]",
   "meaning": "n.公共汽车站",
-  "group": 32
+  "group": 32,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 318,
   "word": "store",
   "phonetic": "[stɔːr]",
   "meaning": "商店",
-  "group": 32
+  "group": 32,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 319,
@@ -2251,7 +2919,13 @@
   "word": "boring",
   "phonetic": "[ˈbɔːrɪŋ]",
   "meaning": "无聊的",
-  "group": 33
+  "group": 33,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 323,
@@ -2300,7 +2974,13 @@
   "word": "paint",
   "phonetic": "[peɪnt]",
   "meaning": "绘画；涂料",
-  "group": 33
+  "group": 33,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 330,
@@ -2349,7 +3029,12 @@
   "word": "earn",
   "phonetic": "[ɜːn]",
   "meaning": "v.挣得；挣钱",
-  "group": 34
+  "group": 34,
+  "pos": "v.",
+  "example": "I did ok, but wasn't earning enough money.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 337,
@@ -2370,14 +3055,25 @@
   "word": "advice",
   "phonetic": "[ədˈvaɪs]",
   "meaning": "n.建议",
-  "group": 34
+  "group": 34,
+  "pos": "n.",
+  "example": "She's also interested in our lives and gives advice on how to be a better person.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 340,
   "word": "family",
   "phonetic": "[ˈfæməli]",
   "meaning": "n.家庭；家族；家人",
-  "group": 34
+  "group": 34,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 341,
@@ -2398,7 +3094,12 @@
   "word": "trouble",
   "phonetic": "[ˈtrʌbl]",
   "meaning": "n.困难",
-  "group": 35
+  "group": 35,
+  "pos": "n.",
+  "example": "It's a big trouble.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 344,
@@ -2440,7 +3141,13 @@
   "word": "knife",
   "phonetic": "[naɪf]",
   "meaning": "n.小刀(复knives)",
-  "group": 35
+  "group": 35,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 350,
@@ -2454,7 +3161,13 @@
   "word": "song",
   "phonetic": "[sɒŋ]",
   "meaning": "n.歌唱；歌曲",
-  "group": 36
+  "group": 36,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 352,
@@ -2475,7 +3188,13 @@
   "word": "coffee",
   "phonetic": "[ˈkɒfi]",
   "meaning": "n.咖啡",
-  "group": 36
+  "group": 36,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 355,
@@ -2496,7 +3215,15 @@
   "word": "entrance",
   "phonetic": "[ˈentrəns]",
   "meaning": "n. 入口处",
-  "group": 36
+  "group": 36,
+  "pos": "n.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "2.family and home 家人和家庭"
+  ]
  },
  {
   "id": 358,
@@ -2510,14 +3237,26 @@
   "word": "terrible",
   "phonetic": "[ˈterəbl]",
   "meaning": "adj.非常讨厌的;可怕的",
-  "group": 36
+  "group": 36,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 360,
   "word": "candy",
   "phonetic": "[ˈkændi]",
   "meaning": "n.糖果",
-  "group": 36
+  "group": 36,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 361,
@@ -2566,7 +3305,13 @@
   "word": "skirt",
   "phonetic": "[skɜːt]",
   "meaning": "n.女裙",
-  "group": 37
+  "group": 37,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 368,
@@ -2580,7 +3325,13 @@
   "word": "cousin",
   "phonetic": "[ˈkʌzn]",
   "meaning": "n.堂(表)兄弟，堂(表)姐妹",
-  "group": 37
+  "group": 37,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 370,
@@ -2615,7 +3366,13 @@
   "word": "camera",
   "phonetic": "[ˈkæmrə]",
   "meaning": "照相机",
-  "group": 38
+  "group": 38,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 375,
@@ -2657,7 +3414,13 @@
   "word": "barbecue",
   "phonetic": "[ˈbɑːbɪkjuː]",
   "meaning": "n. 烧烤",
-  "group": 38
+  "group": 38,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 381,
@@ -2692,7 +3455,13 @@
   "word": "language",
   "phonetic": "[ˈlæŋɡwɪdʒ]",
   "meaning": "语言",
-  "group": 39
+  "group": 39,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 386,
@@ -2706,7 +3475,13 @@
   "word": "hear",
   "phonetic": "[hɪər]",
   "meaning": "v.听见；听说；得知(heard,heard)",
-  "group": 39
+  "group": 39,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 388,
@@ -2720,7 +3495,13 @@
   "word": "volleyball",
   "phonetic": "[ˈvɒlibɔːl]",
   "meaning": "n.排球",
-  "group": 39
+  "group": 39,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 390,
@@ -2734,7 +3515,13 @@
   "word": "today",
   "phonetic": "[təˈdeɪ]",
   "meaning": "adv.在今天",
-  "group": 40
+  "group": 40,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 392,
@@ -2769,7 +3556,13 @@
   "word": "cloudy",
   "phonetic": "[ˈklaʊdi]",
   "meaning": "adj.多云的",
-  "group": 40
+  "group": 40,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 397,
@@ -2790,14 +3583,25 @@
   "word": "winter",
   "phonetic": "[ˈwɪntər]",
   "meaning": "n.冬天;冬季",
-  "group": 40
+  "group": 40,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 400,
   "word": "furniture",
   "phonetic": "[ˈfɜːnɪtʃər]",
   "meaning": "n.家具",
-  "group": 40
+  "group": 40,
+  "pos": "n.",
+  "example": "Sofa is a kind of furniture.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 401,
@@ -2818,7 +3622,13 @@
   "word": "dentist",
   "phonetic": "[ˈdentɪst]",
   "meaning": "n. 牙医",
-  "group": 41
+  "group": 41,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 404,
@@ -2846,7 +3656,12 @@
   "word": "partner",
   "phonetic": "[ˈpɑːtnər]",
   "meaning": "搭档；同伴",
-  "group": 41
+  "group": 41,
+  "pos": "n.",
+  "example": "Ballroom dance is a kind of dance that you dance with a partner.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 408,
@@ -2867,7 +3682,8 @@
   "word": "look after",
   "phonetic": "[lʊk ˈɑːftə(r)]",
   "meaning": "照顾；照看",
-  "group": 41
+  "group": 41,
+  "example": "All the other bees need to look after the queen bee."
  },
  {
   "id": 411,
@@ -2881,21 +3697,41 @@
   "word": "top",
   "phonetic": "[tɒp]",
   "meaning": "adj.最上面的；居首位的",
-  "group": 42
+  "group": 42,
+  "pos": "adj.",
+  "example": "I thought I could be a top player like my father.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 413,
   "word": "draw",
   "phonetic": "[drɔː]",
   "meaning": "v.画",
-  "group": 42
+  "group": 42,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 414,
   "word": "collect",
   "phonetic": "[kəˈlekt]",
   "meaning": "v. 收集",
-  "group": 42
+  "group": 42,
+  "pos": "v.",
+  "example": "Please collect them from school office.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ]
  },
  {
   "id": 415,
@@ -2909,14 +3745,26 @@
   "word": "gate",
   "phonetic": "[ɡeɪt]",
   "meaning": "n.大门",
-  "group": 42
+  "group": 42,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 417,
   "word": "sister",
   "phonetic": "[ˈsɪstər]",
   "meaning": "n.姐；妹",
-  "group": 42
+  "group": 42,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 418,
@@ -2930,14 +3778,25 @@
   "word": "path",
   "phonetic": "[pɑːθ]",
   "meaning": "n.小道，小径",
-  "group": 42
+  "group": 42,
+  "pos": "n.",
+  "example": "The path runs under the tree.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 420,
   "word": "windsurfing",
   "phonetic": "[ˈwɪndˌsɜːfɪŋ]",
   "meaning": "(n)风帆冲浪",
-  "group": 42
+  "group": 42,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 421,
@@ -2979,7 +3838,13 @@
   "word": "afternoon",
   "phonetic": "[ˌɑːftəˈnuːn]",
   "meaning": "n.下午",
-  "group": 43
+  "group": 43,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 427,
@@ -3007,7 +3872,13 @@
   "word": "post office",
   "phonetic": "[ˈpəust ɔfis]",
   "meaning": "邮局",
-  "group": 43
+  "group": 43,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 431,
@@ -3021,21 +3892,39 @@
   "word": "film",
   "phonetic": "[fɪlm]",
   "meaning": "n.电影；影片；胶卷",
-  "group": 44
+  "group": 44,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 433,
   "word": "floor",
   "phonetic": "[flɔːr]",
   "meaning": "n.地面，地板；(楼房的)层",
-  "group": 44
+  "group": 44,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 434,
   "word": "market",
   "phonetic": "[ˈmɑːkɪt]",
   "meaning": "市场",
-  "group": 44
+  "group": 44,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 435,
@@ -3056,7 +3945,13 @@
   "word": "soccer",
   "phonetic": "[ˈsɒkər]",
   "meaning": "n.〈美〉英式足球",
-  "group": 44
+  "group": 44,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 438,
@@ -3070,7 +3965,16 @@
   "word": "engine",
   "phonetic": "[ˈendʒɪn]",
   "meaning": "n.发动机，引擎",
-  "group": 44
+  "group": 44,
+  "pos": "n.",
+  "example": "if a car is left outside,the engine will not start again.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ]
  },
  {
   "id": 440,
@@ -3084,7 +3988,13 @@
   "word": "party",
   "phonetic": "[ˈpɑːti]",
   "meaning": "n.聚会;晚会",
-  "group": 45
+  "group": 45,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 442,
@@ -3119,7 +4029,13 @@
   "word": "child",
   "phonetic": "[tʃaɪld]",
   "meaning": "n.(pl. children)儿童",
-  "group": 45
+  "group": 45,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 447,
@@ -3133,14 +4049,25 @@
   "word": "player",
   "phonetic": "[ˈpleɪər]",
   "meaning": "运动员；选手",
-  "group": 45
+  "group": 45,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 449,
   "word": "lost",
   "phonetic": "[lɒst]",
   "meaning": "迷路的",
-  "group": 45
+  "group": 45,
+  "pos": "adj.",
+  "example": "If you find a lost sports bag, please take it to the school office.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 450,
@@ -3175,7 +4102,16 @@
   "word": "college",
   "phonetic": "[ˈkɒlɪdʒ]",
   "meaning": "n.学院",
-  "group": 46
+  "group": 46,
+  "pos": "n.",
+  "example": "Please see college website for details of all free clubs.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类地点自然"
+  ]
  },
  {
   "id": 455,
@@ -3189,14 +4125,25 @@
   "word": "experience",
   "phonetic": "[ɪkˈspɪəriəns]",
   "meaning": "n.（一次）经历，体验",
-  "group": 46
+  "group": 46,
+  "pos": "n.",
+  "example": "This is a complete hands-on experience, which means visitors can pick up any object in the museum.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 457,
   "word": "soup",
   "phonetic": "[suːp]",
   "meaning": "n.汤",
-  "group": 46
+  "group": 46,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 458,
@@ -3210,7 +4157,13 @@
   "word": "backpack",
   "phonetic": "[ˈbækpæk]",
   "meaning": "n.背包；旅行包",
-  "group": 46
+  "group": 46,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 460,
@@ -3238,7 +4191,12 @@
   "word": "problem",
   "phonetic": "[ˈprɒbləm]",
   "meaning": "问题；难题",
-  "group": 47
+  "group": 47,
+  "pos": "n.",
+  "example": "It's not a big problem for them",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 464,
@@ -3252,7 +4210,12 @@
   "word": "another",
   "phonetic": "[əˈnʌðər]",
   "meaning": "adj. 另外的",
-  "group": 47
+  "group": 47,
+  "pos": "adj.",
+  "example": "His friend comes from another country.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 466,
@@ -3266,7 +4229,12 @@
   "word": "cycling",
   "phonetic": "[ˈsaɪklɪŋ]",
   "meaning": "n.骑自行车运动",
-  "group": 47
+  "group": 47,
+  "pos": "n.",
+  "example": "There are lots of activities you can do at High Wood campsite, from fishing to cycling.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 468,
@@ -3287,7 +4255,8 @@
   "word": "as well",
   "phonetic": "[æz wel]",
   "meaning": "除...之外，也",
-  "group": 47
+  "group": 47,
+  "example": "The students from other schools send us stories as well."
  },
  {
   "id": 471,
@@ -3308,7 +4277,13 @@
   "word": "wife",
   "phonetic": "[waɪf]",
   "meaning": "(pl. wives) 妻子",
-  "group": 48
+  "group": 48,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 474,
@@ -3322,14 +4297,21 @@
   "word": "beach",
   "phonetic": "[biːtʃ]",
   "meaning": "沙滩",
-  "group": 48
+  "group": 48,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 476,
   "word": "first of all",
   "phonetic": "",
   "meaning": "首先",
-  "group": 48
+  "group": 48,
+  "example": "First of all, we have to finish our homework."
  },
  {
   "id": 477,
@@ -3350,7 +4332,13 @@
   "word": "cheese",
   "phonetic": "[tʃiːz]",
   "meaning": "n. 奶酪",
-  "group": 48
+  "group": 48,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 480,
@@ -3364,7 +4352,12 @@
   "word": "shame",
   "phonetic": "[ʃeɪm]",
   "meaning": "n.遗憾的事；羞愧",
-  "group": 49
+  "group": 49,
+  "pos": "n.",
+  "example": "We saw nothing on the Great Trail, which is a shame.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 482,
@@ -3378,21 +4371,39 @@
   "word": "week",
   "phonetic": "[wiːk]",
   "meaning": "n.星期",
-  "group": 49
+  "group": 49,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 484,
   "word": "blanket",
   "phonetic": "[ˈblæŋkɪt]",
   "meaning": "n.毯子",
-  "group": 49
+  "group": 49,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 485,
   "word": "stadium",
   "phonetic": "[ˈsteɪdiəm]",
   "meaning": "n.体育场",
-  "group": 49
+  "group": 49,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 486,
@@ -3406,7 +4417,12 @@
   "word": "colleague",
   "phonetic": "[ˈkɒliːɡ]",
   "meaning": "n.同事,同僚",
-  "group": 49
+  "group": 49,
+  "pos": "n.",
+  "example": "He is my colleague.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 488,
@@ -3420,7 +4436,12 @@
   "word": "discuss",
   "phonetic": "[dɪˈskʌs]",
   "meaning": "v. 讨论",
-  "group": 49
+  "group": 49,
+  "pos": "v.",
+  "example": "Did you discuss that homework with your teacher?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 490,
@@ -3441,7 +4462,13 @@
   "word": "menu",
   "phonetic": "[ˈmenjuː]",
   "meaning": "菜单",
-  "group": 50
+  "group": 50,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 493,
@@ -3490,7 +4517,12 @@
   "word": "lend",
   "phonetic": "[lend]",
   "meaning": "v.借(出)；把......借给(lent, lent)",
-  "group": 50
+  "group": 50,
+  "pos": "v.",
+  "example": "They will lend you any of the equipment you need.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 500,
@@ -3539,7 +4571,13 @@
   "word": "downstairs",
   "phonetic": "[ˌdaʊnˈsteəz]",
   "meaning": "adv.在楼下；到楼下",
-  "group": 51
+  "group": 51,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 507,
@@ -3588,7 +4626,12 @@
   "word": "company",
   "phonetic": "[ˈkʌmpəni]",
   "meaning": "n.公司",
-  "group": 52
+  "group": 52,
+  "pos": "n.",
+  "example": "The course was amazing and afterwards I got a job with a skiing company.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 514,
@@ -3609,14 +4652,25 @@
   "word": "further",
   "phonetic": "[ˈfɜːðər]",
   "meaning": "adj. 进一步的",
-  "group": 52
+  "group": 52,
+  "pos": "adj.",
+  "example": "You can get further details about the play by talking to Ben.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 517,
   "word": "salad",
   "phonetic": "[ˈsæləd]",
   "meaning": "色拉",
-  "group": 52
+  "group": 52,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 518,
@@ -3630,7 +4684,11 @@
   "word": "extra",
   "phonetic": "[ˈekstrə]",
   "meaning": "adj.额外的",
-  "group": 52
+  "group": 52,
+  "pos": "adj.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 520,
@@ -3644,14 +4702,29 @@
   "word": "earring",
   "phonetic": "[ˈɪərɪŋ]",
   "meaning": "n.耳环；耳饰",
-  "group": 53
+  "group": 53,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 522,
   "word": "instrument",
   "phonetic": "[ˈɪnstrəmənt]",
   "meaning": "乐器；仪器",
-  "group": 53
+  "group": 53,
+  "pos": "n.",
+  "example": "I have some great actors and dancers but still need people who play instruments.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ]
  },
  {
   "id": 523,
@@ -3665,14 +4738,26 @@
   "word": "beautiful",
   "phonetic": "[ˈbjuːtɪfl]",
   "meaning": "adj.美丽的;美好的",
-  "group": 53
+  "group": 53,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 525,
   "word": "snack",
   "phonetic": "[snæk]",
   "meaning": "n. 小吃；点心",
-  "group": 53
+  "group": 53,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 526,
@@ -3693,14 +4778,26 @@
   "word": "dinner",
   "phonetic": "[ˈdɪnər]",
   "meaning": "n.正餐",
-  "group": 53
+  "group": 53,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 529,
   "word": "soft",
   "phonetic": "[sɒft]",
   "meaning": "软的",
-  "group": 53
+  "group": 53,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 530,
@@ -3777,7 +4874,13 @@
   "word": "snowboard",
   "phonetic": "[ˈsnəʊˌbɔːd]",
   "meaning": "n.滑雪板",
-  "group": 54
+  "group": 54,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 541,
@@ -3791,7 +4894,16 @@
   "word": "amazing",
   "phonetic": "[əˈmeɪzɪŋ]",
   "meaning": "adj.令人惊讶的；令人赞叹的",
-  "group": 55
+  "group": 55,
+  "pos": "adj.",
+  "example": "I think Mrs Philips is amazing.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类形容词与日常"
+  ]
  },
  {
   "id": 543,
@@ -3812,14 +4924,26 @@
   "word": "email",
   "phonetic": "[ˈiːmeɪl]",
   "meaning": "n.电子邮件",
-  "group": 55
+  "group": 55,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 546,
   "word": "plate",
   "phonetic": "[pleɪt]",
   "meaning": "n.盘子；碟子；板；牌",
-  "group": 55
+  "group": 55,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 547,
@@ -3854,21 +4978,42 @@
   "word": "catch",
   "phonetic": "[kætʃ]",
   "meaning": "抓住；染上（病）",
-  "group": 56
+  "group": 56,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 552,
   "word": "drum",
   "phonetic": "[drʌm]",
   "meaning": "n.鼓",
-  "group": 56
+  "group": 56,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 553,
   "word": "expensive",
   "phonetic": "[ɪkˈspensɪv]",
   "meaning": "adj.昂贵的，价格高的",
-  "group": 56
+  "group": 56,
+  "pos": "adj.",
+  "example": "I don't think the expensive ones make you run faster.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类形容词与日常"
+  ]
  },
  {
   "id": 554,
@@ -3882,7 +5027,13 @@
   "word": "carrot",
   "phonetic": "[ˈkærət]",
   "meaning": "胡萝卜",
-  "group": 56
+  "group": 56,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 556,
@@ -3924,7 +5075,12 @@
   "word": "appointment",
   "phonetic": "[əˈpɔintmənt]",
   "meaning": "n.火；火灾；vi.开火",
-  "group": 57
+  "group": 57,
+  "pos": "n.",
+  "example": "Please arrive five minutes before your appointment.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 562,
@@ -3959,14 +5115,25 @@
   "word": "career",
   "phonetic": "[kəˈrɪər]",
   "meaning": "n. 事业；职业",
-  "group": 57
+  "group": 57,
+  "pos": "n.",
+  "example": "That's how my career started.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 567,
   "word": "key",
   "phonetic": "[kiː]",
   "meaning": "n.钥匙；答案；关键",
-  "group": 57
+  "group": 57,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 568,
@@ -3980,7 +5147,12 @@
   "word": "passenger",
   "phonetic": "[ˈpæsɪndʒər]",
   "meaning": "n.乘客，旅客",
-  "group": 57
+  "group": 57,
+  "pos": "n.",
+  "example": "There are a few passengers in the bus.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 570,
@@ -4008,7 +5180,13 @@
   "word": "wind",
   "phonetic": "[wɪnd]",
   "meaning": "n.风",
-  "group": 58
+  "group": 58,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 574,
@@ -4050,7 +5228,13 @@
   "word": "onion",
   "phonetic": "[ˈʌnjən]",
   "meaning": "n. 洋葱",
-  "group": 58
+  "group": 58,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 580,
@@ -4078,21 +5262,38 @@
   "word": "screen",
   "phonetic": "[skriːn]",
   "meaning": "n.显示屏，屏幕",
-  "group": 59
+  "group": 59,
+  "pos": "n.",
+  "example": "The screen of the laptop is broken.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 584,
   "word": "tent",
   "phonetic": "[tent]",
   "meaning": "n.帐篷",
-  "group": 59
+  "group": 59,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 585,
   "word": "tomorrow",
   "phonetic": "[təˈmɒrəʊ]",
   "meaning": "adv.&n.在明天;明天;未来",
-  "group": 59
+  "group": 59,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 586,
@@ -4176,14 +5377,28 @@
   "word": "campsite",
   "phonetic": "[ˈkæmpsaɪt]",
   "meaning": "n.（野）营地",
-  "group": 60
+  "group": 60,
+  "pos": "n.",
+  "example": "There are lots of activities you can do at High Wood campsite, from fishing to cycling.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ]
  },
  {
   "id": 598,
   "word": "paragraph",
   "phonetic": "[ˈpærəɡrɑːf]",
   "meaning": "n.段落",
-  "group": 60
+  "group": 60,
+  "pos": "n.",
+  "example": "What is the final paragraph about?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 599,
@@ -4204,7 +5419,12 @@
   "word": "without",
   "phonetic": "[wɪˈðaʊt]",
   "meaning": "prep.没有",
-  "group": 61
+  "group": 61,
+  "pos": "prep.",
+  "example": "Please start without me.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 602,
@@ -4302,14 +5522,24 @@
   "word": "swimsuit",
   "phonetic": "[ˈswɪmsuːt; ˈswɪmsjuːt]",
   "meaning": "游泳衣",
-  "group": 62
+  "group": 62,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 616,
   "word": "perfume",
   "phonetic": "[ˈpɜːfjuːm; pəˈfjuːm]",
   "meaning": "n.香水",
-  "group": 62
+  "group": 62,
+  "pos": "n.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 617,
@@ -4323,14 +5553,25 @@
   "word": "invitation",
   "phonetic": "[ˌɪnvɪˈteɪʃn]",
   "meaning": "n. 请柬",
-  "group": 62
+  "group": 62,
+  "pos": "n.",
+  "example": "He's hoping to get an invitation to play at some international festivals this summer.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 619,
   "word": "school",
   "phonetic": "[skuːl]",
   "meaning": "n.学校",
-  "group": 62
+  "group": 62,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 620,
@@ -4365,7 +5606,13 @@
   "word": "piano",
   "phonetic": "[piˈænəʊ]",
   "meaning": "n.钢琴",
-  "group": 63
+  "group": 63,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 625,
@@ -4414,7 +5661,13 @@
   "word": "board game",
   "phonetic": "",
   "meaning": "棋类游戏",
-  "group": 64
+  "group": 64,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 632,
@@ -4442,7 +5695,12 @@
   "word": "bother",
   "phonetic": "[ˈbɑːðər]",
   "meaning": "vt. 烦扰，打扰；使......不安；使......恼怒vi. 操心，麻烦；烦恼n. 麻烦；烦恼",
-  "group": 64
+  "group": 64,
+  "pos": "v.",
+  "example": "I'm not bothered about falling.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 636,
@@ -4456,7 +5714,13 @@
   "word": "snow",
   "phonetic": "[snəʊ]",
   "meaning": "v.&n.下雪;雪",
-  "group": 64
+  "group": 64,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 638,
@@ -4470,7 +5734,8 @@
   "word": "grow up",
   "phonetic": "",
   "meaning": "长大",
-  "group": 64
+  "group": 64,
+  "example": "I was born in Australia, but I grew up in France."
  },
  {
   "id": 640,
@@ -4484,7 +5749,13 @@
   "word": "back",
   "phonetic": "[bæk]",
   "meaning": "adv.回来;回原处",
-  "group": 65
+  "group": 65,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 642,
@@ -4498,14 +5769,25 @@
   "word": "silver",
   "phonetic": "[ˈsɪlvər]",
   "meaning": "n.银；银牌",
-  "group": 65
+  "group": 65,
+  "pos": "adj.",
+  "example": "The museum had a special exhibition of silver pieces.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 644,
   "word": "weather",
   "phonetic": "[ˈweðər]",
   "meaning": "n.天气",
-  "group": 65
+  "group": 65,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 645,
@@ -4533,7 +5815,13 @@
   "word": "angry",
   "phonetic": "[ˈæŋɡri]",
   "meaning": "adj.生气的，愤怒的",
-  "group": 65
+  "group": 65,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 649,
@@ -4554,7 +5842,13 @@
   "word": "hockey",
   "phonetic": "[ˈhɒki]",
   "meaning": "冰球；曲棍球",
-  "group": 66
+  "group": 66,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 652,
@@ -4582,7 +5876,13 @@
   "word": "letter",
   "phonetic": "[ˈletər]",
   "meaning": "n.字母",
-  "group": 66
+  "group": 66,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 656,
@@ -4596,7 +5896,12 @@
   "word": "except",
   "phonetic": "[ɪkˈsept]",
   "meaning": "prep.除...之外",
-  "group": 66
+  "group": 66,
+  "pos": "adv.",
+  "example": "I read it again recently, and I still think it's great, except the last few pages.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 658,
@@ -4638,21 +5943,37 @@
   "word": "cricket",
   "phonetic": "[ˈkrɪkɪt]",
   "meaning": "n.板球（运动）",
-  "group": 67
+  "group": 67,
+  "pos": "n.",
+  "example": "If I can hit a hockey ball, I can also hit a cricket ball",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 664,
   "word": "especially",
   "phonetic": "[ɪˈspeʃəli]",
   "meaning": "adv.特别，尤其",
-  "group": 67
+  "group": 67,
+  "pos": "adv.",
+  "example": "The acting is very good,especially the woman-she has more acting experience than the man.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 665,
   "word": "guitar",
   "phonetic": "[ɡɪˈtɑːr]",
   "meaning": "n.吉他",
-  "group": 67
+  "group": 67,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 666,
@@ -4680,7 +6001,13 @@
   "word": "sandwich",
   "phonetic": "[ˈsænwɪtʃ; ˈsænwɪdʒ]",
   "meaning": "三明治",
-  "group": 67
+  "group": 67,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 670,
@@ -4701,7 +6028,16 @@
   "word": "tonight",
   "phonetic": "[təˈnaɪt]",
   "meaning": "adv.&n.今晚，今夜",
-  "group": 68
+  "group": 68,
+  "pos": "n.",
+  "example": "Do you know which restaurant we are going to tonight?",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "9.Time 时间"
+  ]
  },
  {
   "id": 673,
@@ -4715,21 +6051,39 @@
   "word": "sweater",
   "phonetic": "[ˈswetər]",
   "meaning": "n.厚运动衫，毛衣",
-  "group": 68
+  "group": 68,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 675,
   "word": "morning",
   "phonetic": "[ˈmɔːnɪŋ]",
   "meaning": "n.早晨，上午",
-  "group": 68
+  "group": 68,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 676,
   "word": "moment",
   "phonetic": "[ˈməʊmənt]",
   "meaning": "n.瞬间，片刻",
-  "group": 68
+  "group": 68,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 677,
@@ -4743,7 +6097,13 @@
   "word": "course",
   "phonetic": "[kɔːs]",
   "meaning": "过程；经过",
-  "group": 68
+  "group": 68,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 679,
@@ -4771,7 +6131,12 @@
   "word": "project",
   "phonetic": "[ˈprɒdʒekt]",
   "meaning": "n. 习作项目",
-  "group": 69
+  "group": 69,
+  "pos": "n.",
+  "example": "I've finished our history project.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 683,
@@ -4792,7 +6157,13 @@
   "word": "camp",
   "phonetic": "[kæmp]",
   "meaning": "n.(夏令)营；野营",
-  "group": 69
+  "group": 69,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 686,
@@ -4806,7 +6177,16 @@
   "word": "useful",
   "phonetic": "[ˈjuːsfl]",
   "meaning": "adj.有用的;有益的",
-  "group": 69
+  "group": 69,
+  "pos": "adj.",
+  "example": "I don't know why they have it, it's not useful at all.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类形容词与日常"
+  ]
  },
  {
   "id": 688,
@@ -4862,7 +6242,13 @@
   "word": "countryside",
   "phonetic": "[ˈkʌntrisaɪd]",
   "meaning": "n.乡村",
-  "group": 70
+  "group": 70,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 696,
@@ -4897,7 +6283,13 @@
   "word": "ice cream",
   "phonetic": "[aɪs kri:m]",
   "meaning": "n.冰激凌",
-  "group": 70
+  "group": 70,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 701,
@@ -4925,7 +6317,13 @@
   "word": "chess",
   "phonetic": "[tʃes]",
   "meaning": "n.国际象棋",
-  "group": 71
+  "group": 71,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 705,
@@ -4967,14 +6365,25 @@
   "word": "gramme",
   "phonetic": "[græm]",
   "meaning": "n.克(重量单位)",
-  "group": 71
+  "group": 71,
+  "pos": "n.",
+  "example": "How many grammes in a hundred of milliliters of lemonade?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 711,
   "word": "walk",
   "phonetic": "[wɔːk]",
   "meaning": "n.&v.行走;步行",
-  "group": 72
+  "group": 72,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 712,
@@ -5009,7 +6418,13 @@
   "word": "kitchen",
   "phonetic": "[ˈkɪtʃɪn]",
   "meaning": "n.厨房",
-  "group": 72
+  "group": 72,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 717,
@@ -5030,7 +6445,16 @@
   "word": "prize",
   "phonetic": "[praɪz]",
   "meaning": "n.奖赏，奖品",
-  "group": 72
+  "group": 72,
+  "pos": "n.",
+  "example": "You can win the prize if you practise hard.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "3.sports and health 运动和健康"
+  ]
  },
  {
   "id": 720,
@@ -5044,7 +6468,11 @@
   "word": "change",
   "phonetic": "[tʃeɪndʒ]",
   "meaning": "n.找给的零钱，找头",
-  "group": 73
+  "group": 73,
+  "pos": "v.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 722,
@@ -5065,7 +6493,13 @@
   "word": "check",
   "phonetic": "[tʃek]",
   "meaning": "v.检查，核实",
-  "group": 73
+  "group": 73,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 725,
@@ -5086,7 +6520,12 @@
   "word": "journalist",
   "phonetic": "[ˈdʒɜːnəlɪst]",
   "meaning": "n.记者，新闻工作者",
-  "group": 73
+  "group": 73,
+  "pos": "n.",
+  "example": "He wants to be a journalist in the future.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 728,
@@ -5177,14 +6616,25 @@
   "word": "badminton",
   "phonetic": "[ˈbædmɪntən]",
   "meaning": "n. 羽毛球",
-  "group": 74
+  "group": 74,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 741,
   "word": "however",
   "phonetic": "[haʊˈevər]",
   "meaning": "adv.然而",
-  "group": 75
+  "group": 75,
+  "pos": "adv.",
+  "example": "First of all, it is a lot of money, however, the most important thing about a Nobel Prize is that the scientist's work gets a lot of attention.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 742,
@@ -5212,7 +6662,8 @@
   "word": "take off",
   "phonetic": "[teɪk ɒf]",
   "meaning": "脱掉(衣物等)；起飞",
-  "group": 75
+  "group": 75,
+  "example": "Please take off your coat. / The plane will take off soon."
  },
  {
   "id": 746,
@@ -5240,21 +6691,34 @@
   "word": "cheap",
   "phonetic": "[tʃiːp]",
   "meaning": "adj.便宜的",
-  "group": 75
+  "group": 75,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 750,
   "word": "a lot",
   "phonetic": "",
   "meaning": "许多",
-  "group": 75
+  "group": 75,
+  "example": "I read a lot of books every day."
  },
  {
   "id": 751,
   "word": "table tennis",
   "phonetic": "['teɪb(ə)l'tenɪs]",
   "meaning": "n.乒乓球",
-  "group": 76
+  "group": 76,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 752,
@@ -5289,7 +6753,13 @@
   "word": "biology",
   "phonetic": "[baɪˈɒlədʒi]",
   "meaning": "n．生物（学）",
-  "group": 76
+  "group": 76,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 757,
@@ -5317,7 +6787,13 @@
   "word": "visit",
   "phonetic": "[ˈvɪzɪt]",
   "meaning": "v.拜访;参观",
-  "group": 76
+  "group": 76,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 761,
@@ -5345,7 +6821,12 @@
   "word": "daily",
   "phonetic": "[ˈdeɪli]",
   "meaning": "n.日报",
-  "group": 77
+  "group": 77,
+  "pos": "n.",
+  "example": "open daily: 6.00a.m. -3.00p.m..",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 765,
@@ -5366,7 +6847,8 @@
   "word": "a few",
   "phonetic": "[ə fjuː]",
   "meaning": "几个",
-  "group": 77
+  "group": 77,
+  "example": "There are only a few books left on the shelves."
  },
  {
   "id": 768,
@@ -5380,7 +6862,13 @@
   "word": "door",
   "phonetic": "[dɔːr]",
   "meaning": "n.门；通道",
-  "group": 77
+  "group": 77,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 770,
@@ -5394,7 +6882,13 @@
   "word": "chair",
   "phonetic": "[tʃeər]",
   "meaning": "n.椅子",
-  "group": 78
+  "group": 78,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 772,
@@ -5436,7 +6930,13 @@
   "word": "upstairs",
   "phonetic": "[ˌʌpˈsteəz]",
   "meaning": "adv. 向楼上；在楼上",
-  "group": 78
+  "group": 78,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 778,
@@ -5457,14 +6957,25 @@
   "word": "curtain",
   "phonetic": "[ˈkɜːtn]",
   "meaning": "n.窗帘；门帘；帘子",
-  "group": 78
+  "group": 78,
+  "pos": "n.",
+  "example": "I like the color of the curtains.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 781,
   "word": "brother",
   "phonetic": "[ˈbrʌðər]",
   "meaning": "n.兄；弟",
-  "group": 79
+  "group": 79,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 782,
@@ -5499,7 +7010,13 @@
   "word": "castle",
   "phonetic": "[ˈkɑːsl]",
   "meaning": "n.城堡",
-  "group": 79
+  "group": 79,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 787,
@@ -5513,7 +7030,13 @@
   "word": "desert",
   "phonetic": "['dezət]",
   "meaning": "沙漠",
-  "group": 79
+  "group": 79,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 789,
@@ -5527,14 +7050,26 @@
   "word": "fire",
   "phonetic": "[ˈfaɪər]",
   "meaning": "v.开火，开(枪，炮等)，射击",
-  "group": 79
+  "group": 79,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 791,
   "word": "raincoat",
   "phonetic": "[ˈreɪnkəʊt]",
   "meaning": "n.雨衣",
-  "group": 80
+  "group": 80,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 792,
@@ -5562,14 +7097,26 @@
   "word": "apartment",
   "phonetic": "[əˈpɑːtmənt]",
   "meaning": "n.公寓套房",
-  "group": 80
+  "group": 80,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 796,
   "word": "granddaughter",
   "phonetic": "[ˈɡrændɔːtər]",
   "meaning": "n. 孙女，外孙女",
-  "group": 80
+  "group": 80,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 797,
@@ -5590,7 +7137,13 @@
   "word": "climb",
   "phonetic": "[klaɪm]",
   "meaning": "攀登",
-  "group": 80
+  "group": 80,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 800,
@@ -5604,7 +7157,12 @@
   "word": "local",
   "phonetic": "[ˈləʊkl]",
   "meaning": "adj.当地的，地方的",
-  "group": 81
+  "group": 81,
+  "pos": "adj.",
+  "example": "I ate the local food in Thailand.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 802,
@@ -5625,14 +7183,24 @@
   "word": "sightseeing",
   "phonetic": "[ˈsaɪtsiːɪŋ]",
   "meaning": "n.游览，观光",
-  "group": 81
+  "group": 81,
+  "pos": "n.",
+  "example": "When friends visit me now, I enjoy taking them sightseeing.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 805,
   "word": "add",
   "phonetic": "[æd]",
   "meaning": "v.增加，添加",
-  "group": 81
+  "group": 81,
+  "pos": "v.",
+  "example": "He adds some sugar in his coffee.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 806,
@@ -5646,7 +7214,12 @@
   "word": "offer",
   "phonetic": "[ˈɒfər]",
   "meaning": "n.&v.提供",
-  "group": 81
+  "group": 81,
+  "pos": "v.",
+  "example": "The school is going to stop offering lunch to students next week.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 808,
@@ -5660,14 +7233,28 @@
   "word": "present",
   "phonetic": "[ˈpreznt]",
   "meaning": "礼物",
-  "group": 81
+  "group": 81,
+  "pos": "n.",
+  "example": "My husband bought me a violin as a present.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "2.family and home 家人和家庭"
+  ]
  },
  {
   "id": 810,
   "word": "available",
   "phonetic": "[əˈveɪləbl]",
   "meaning": "adj.可用的；可得到的",
-  "group": 81
+  "group": 81,
+  "pos": "adj.",
+  "example": "Only a few types of food will be available for students lunches next week.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 811,
@@ -5695,7 +7282,13 @@
   "word": "boil",
   "phonetic": "[bɔɪl]",
   "meaning": "v. 用沸水煮",
-  "group": 82
+  "group": 82,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 815,
@@ -5723,7 +7316,12 @@
   "word": "full",
   "phonetic": "[fʊl]",
   "meaning": "满的",
-  "group": 82
+  "group": 82,
+  "pos": "adj.",
+  "example": "The car park is full.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 819,
@@ -5786,7 +7384,13 @@
   "word": "cloud",
   "phonetic": "[klaʊd]",
   "meaning": "n.云",
-  "group": 83
+  "group": 83,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 828,
@@ -5807,21 +7411,39 @@
   "word": "computer",
   "phonetic": "[kəmˈpjuːtər]",
   "meaning": "n.电脑",
-  "group": 83
+  "group": 83,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 831,
   "word": "neighbour",
   "phonetic": "[ˈneɪbər]",
   "meaning": "n.邻居(美neighbor)",
-  "group": 84
+  "group": 84,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 832,
   "word": "sunglasses",
   "phonetic": "[ˈsʌnɡlɑːsɪz]",
   "meaning": "n.太阳镜， 墨镜",
-  "group": 84
+  "group": 84,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 833,
@@ -5842,7 +7464,13 @@
   "word": "classroom",
   "phonetic": "[ˈklɑːsruːm; ˈklɑːsrʊm]",
   "meaning": "教室",
-  "group": 84
+  "group": 84,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 836,
@@ -5863,14 +7491,24 @@
   "word": "arrive",
   "phonetic": "[əˈraɪv]",
   "meaning": "v. 到达",
-  "group": 84
+  "group": 84,
+  "pos": "v.",
+  "example": "I'll probably arrive around 10.20.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 839,
   "word": "guide",
   "phonetic": "[ɡaɪd]",
   "meaning": "n.导游，向导",
-  "group": 84
+  "group": 84,
+  "pos": "n.",
+  "example": "My cousin is a tour guide.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 840,
@@ -5926,21 +7564,39 @@
   "word": "special",
   "phonetic": "[ˈspeʃl]",
   "meaning": "adj.特殊的，特别的",
-  "group": 85
+  "group": 85,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 848,
   "word": "sea",
   "phonetic": "[siː]",
   "meaning": "n.海，海洋",
-  "group": 85
+  "group": 85,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 849,
   "word": "doctor",
   "phonetic": "[ˈdɒktər]",
   "meaning": "n.医生",
-  "group": 85
+  "group": 85,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 850,
@@ -5954,7 +7610,12 @@
   "word": "fact",
   "phonetic": "[fækt]",
   "meaning": "n.事实，现实；实际",
-  "group": 86
+  "group": 86,
+  "pos": "n.",
+  "example": "We need to find out the fact.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 852,
@@ -6045,14 +7706,29 @@
   "word": "laptop",
   "phonetic": "[ˈlæptɒp]",
   "meaning": "n.手提电脑",
-  "group": 87
+  "group": 87,
+  "pos": "n.",
+  "example": "Speak to staff about booking a school laptop.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "10.Communication and Technology"
+  ]
  },
  {
   "id": 865,
   "word": "train",
   "phonetic": "[treɪn]",
   "meaning": "v.训练，接受训练",
-  "group": 87
+  "group": 87,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 866,
@@ -6073,7 +7749,13 @@
   "word": "wear",
   "phonetic": "[weər]",
   "meaning": "v.穿;戴",
-  "group": 87
+  "group": 87,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 869,
@@ -6143,7 +7825,12 @@
   "word": "opposite",
   "phonetic": "[ˈɒpəzɪt; ˈɒpəsɪt]",
   "meaning": "prep.在...对面；与...相反",
-  "group": 88
+  "group": 88,
+  "pos": "adj.",
+  "example": "Use door opposite to get to the science room.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 879,
@@ -6185,28 +7872,49 @@
   "word": "prefer",
   "phonetic": "[prɪˈfɜːr]",
   "meaning": "v.更喜欢",
-  "group": 89
+  "group": 89,
+  "pos": "v.",
+  "example": "For a time he preferred listening to music to playing it.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 885,
   "word": "comic",
   "phonetic": "[ˈkɒmɪk]",
   "meaning": "n.连环画杂志",
-  "group": 89
+  "group": 89,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 886,
   "word": "share",
   "phonetic": "[ʃeər]",
   "meaning": "v.分享；共同使用",
-  "group": 89
+  "group": 89,
+  "pos": "v.",
+  "example": "She and her friends share a flat in the city center.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 887,
   "word": "understand",
   "phonetic": "[ˌʌndəˈstænd]",
   "meaning": "v.懂，理解",
-  "group": 89
+  "group": 89,
+  "pos": "v.",
+  "example": "I started to understand more about photography.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 888,
@@ -6220,7 +7928,16 @@
   "word": "competition",
   "phonetic": "[ˌkɒmpəˈtɪʃn]",
   "meaning": "n.比赛，竞赛",
-  "group": 89
+  "group": 89,
+  "pos": "n.",
+  "example": "I was in an ice-skating club, and my friends and I did lots of competitions.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "3.sports and health 运动和健康"
+  ]
  },
  {
   "id": 890,
@@ -6234,7 +7951,13 @@
   "word": "cold",
   "phonetic": "[kəʊld]",
   "meaning": "adj.寒冷的;冷的",
-  "group": 90
+  "group": 90,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 892,
@@ -6262,7 +7985,13 @@
   "word": "university",
   "phonetic": "[ˌjuːnɪˈvɜːsəti]",
   "meaning": "n. 大学",
-  "group": 90
+  "group": 90,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 896,
@@ -6283,7 +8012,13 @@
   "word": "tomato",
   "phonetic": "[təˈmɑːtəʊ]",
   "meaning": "n.番茄，西红柿",
-  "group": 90
+  "group": 90,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 899,
@@ -6311,7 +8046,13 @@
   "word": "hurt",
   "phonetic": "[hɜːt]",
   "meaning": "痛的；疼痛",
-  "group": 91
+  "group": 91,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 903,
@@ -6325,14 +8066,26 @@
   "word": "fruit",
   "phonetic": "[fruːt]",
   "meaning": "n.水果；果实",
-  "group": 91
+  "group": 91,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 905,
   "word": "country",
   "phonetic": "[ˈkʌntri]",
   "meaning": "国家",
-  "group": 91
+  "group": 91,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 906,
@@ -6360,7 +8113,13 @@
   "word": "belt",
   "phonetic": "[belt]",
   "meaning": "n.(皮)带；带子",
-  "group": 91
+  "group": 91,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 910,
@@ -6388,7 +8147,13 @@
   "word": "meal",
   "phonetic": "[miːl]",
   "meaning": "n.一餐(饭)",
-  "group": 92
+  "group": 92,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 914,
@@ -6402,14 +8167,24 @@
   "word": "quite",
   "phonetic": "[kwaɪt]",
   "meaning": "adv.完全；十分；相当",
-  "group": 92
+  "group": 92,
+  "pos": "adv.",
+  "example": "it was quite hard to learn.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类形容词与日常"
+  ]
  },
  {
   "id": 916,
   "word": "each other",
   "phonetic": "",
   "meaning": "pron. 互相",
-  "group": 92
+  "group": 92,
+  "example": "What if they don't have anything to talk with each other?"
  },
  {
   "id": 917,
@@ -6465,14 +8240,26 @@
   "word": "bookcase",
   "phonetic": "[ˈbʊkkeɪs]",
   "meaning": "n.书架;书柜",
-  "group": 93
+  "group": 93,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 925,
   "word": "kick",
   "phonetic": "[kɪk]",
   "meaning": "v. & n.踢",
-  "group": 93
+  "group": 93,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 926,
@@ -6528,7 +8315,13 @@
   "word": "listen",
   "phonetic": "[ˈlɪsn]",
   "meaning": "v.听;倾听",
-  "group": 94
+  "group": 94,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 934,
@@ -6542,7 +8335,13 @@
   "word": "town",
   "phonetic": "[taʊn]",
   "meaning": "n.镇;市镇",
-  "group": 94
+  "group": 94,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 936,
@@ -6584,7 +8383,13 @@
   "word": "glass",
   "phonetic": "[ɡlɑːs]",
   "meaning": "玻璃；眼镜（-es）",
-  "group": 95
+  "group": 95,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 942,
@@ -6598,7 +8403,13 @@
   "word": "throw",
   "phonetic": "[θrəʊ]",
   "meaning": "v.投，掷，扔(threw,thrown)",
-  "group": 95
+  "group": 95,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 944,
@@ -6612,7 +8423,16 @@
   "word": "staff",
   "phonetic": "[stɑːf]",
   "meaning": "管理人员；职工",
-  "group": 95
+  "group": 95,
+  "pos": "n.",
+  "example": "Unfortunately, two of our staff is ill today.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ]
  },
  {
   "id": 946,
@@ -6710,7 +8530,13 @@
   "word": "painter",
   "phonetic": "[ˈpeɪntər]",
   "meaning": "n.画家",
-  "group": 96
+  "group": 96,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 960,
@@ -6738,7 +8564,16 @@
   "word": "spend",
   "phonetic": "[spend]",
   "meaning": "v. 度过",
-  "group": 97
+  "group": 97,
+  "pos": "v.",
+  "example": "For the past three years, he's spent his summers going around the world playing dance music.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类形容词与日常"
+  ]
  },
  {
   "id": 964,
@@ -6766,7 +8601,12 @@
   "word": "actor",
   "phonetic": "[ˈæktər]",
   "meaning": "n.男演员",
-  "group": 97
+  "group": 97,
+  "pos": "n.",
+  "example": "They need some actors for the new play.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 968,
@@ -6787,21 +8627,37 @@
   "word": "scarf",
   "phonetic": "[skɑːf]",
   "meaning": "围巾",
-  "group": 97
+  "group": 97,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 971,
   "word": "guest",
   "phonetic": "[ɡest]",
   "meaning": "n.客人，宾客",
-  "group": 98
+  "group": 98,
+  "pos": "n.",
+  "example": "He wants to invite some guests to the party.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 972,
   "word": "modern",
   "phonetic": "[ˈmɒdn]",
   "meaning": "adj.现代的",
-  "group": 98
+  "group": 98,
+  "pos": "adj.",
+  "example": "Guangzhou is a modern city.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 973,
@@ -6843,14 +8699,25 @@
   "word": "timetable",
   "phonetic": "[ˈtaɪmteɪbl]",
   "meaning": "时间表",
-  "group": 98
+  "group": 98,
+  "pos": "n.",
+  "example": "check the bus timetable for Saturday",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 979,
   "word": "laugh",
   "phonetic": "[lɑːf]",
   "meaning": "笑",
-  "group": 98
+  "group": 98,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 980,
@@ -6871,7 +8738,13 @@
   "word": "pain",
   "phonetic": "[peɪn]",
   "meaning": "n.痛，疼痛",
-  "group": 99
+  "group": 99,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 983,
@@ -6913,14 +8786,26 @@
   "word": "river",
   "phonetic": "[ˈrɪvər]",
   "meaning": "n.河；江",
-  "group": 99
+  "group": 99,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 989,
   "word": "hospital",
   "phonetic": "[ˈhɒspɪtl]",
   "meaning": "n.医院",
-  "group": 99
+  "group": 99,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 990,
@@ -6934,14 +8819,24 @@
   "word": "alone",
   "phonetic": "[əˈləʊn]",
   "meaning": "adv.独自",
-  "group": 100
+  "group": 100,
+  "pos": "adj.",
+  "example": "He would like to do his homework alone.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 992,
   "word": "variety",
   "phonetic": "[vəˈraɪəti]",
   "meaning": "n.种种，种类",
-  "group": 100
+  "group": 100,
+  "pos": "n.",
+  "example": "The shop has a good variety of food.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 993,
@@ -6955,14 +8850,24 @@
   "word": "contact",
   "phonetic": "[ˈkɒntækt]",
   "meaning": "v.与......来往，联系",
-  "group": 100
+  "group": 100,
+  "pos": "v.",
+  "example": "Contact Mrs Thompson if you think it might be yours.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 995,
   "word": "difficult",
   "phonetic": "[ˈdɪfɪkəlt]",
   "meaning": "adj.困难的，费力的",
-  "group": 100
+  "group": 100,
+  "pos": "adj.",
+  "example": "Nancy needs help with some difficult homework.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 996,
@@ -6976,28 +8881,54 @@
   "word": "medicine",
   "phonetic": "[ˈmedsn; ˈmedɪsn]",
   "meaning": "药",
-  "group": 100
+  "group": 100,
+  "pos": "n.",
+  "example": "You should take some medicine to get you feel better.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 998,
   "word": "towel",
   "phonetic": "[ˈtaʊəl]",
   "meaning": "n.毛巾",
-  "group": 100
+  "group": 100,
+  "pos": "n.",
+  "example": "You can use the towel to dry yourself after you swim.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "2.family and home 家人和家庭"
+  ]
  },
  {
   "id": 999,
   "word": "concert",
   "phonetic": "[ˈkɒnsət]",
   "meaning": "n.音乐会；演奏会",
-  "group": 100
+  "group": 100,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1000,
   "word": "sock",
   "phonetic": "[sɒk]",
   "meaning": "n.短袜",
-  "group": 100
+  "group": 100,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1001,
@@ -7095,7 +9026,16 @@
   "word": "brilliant",
   "phonetic": "[ˈbrɪliənt]",
   "meaning": "adj.光辉的，明亮的，灿烂的，卓越的，杰出的",
-  "group": 102
+  "group": 102,
+  "pos": "adj.",
+  "example": "what I really love is the music -it's brilliant.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类形容词与日常"
+  ]
  },
  {
   "id": 1015,
@@ -7144,7 +9084,12 @@
   "word": "later",
   "phonetic": "[ˈleɪtər]",
   "meaning": "后来",
-  "group": 103
+  "group": 103,
+  "pos": "n.",
+  "example": "Could you get me from the train station later tonight?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1022,
@@ -7165,7 +9110,12 @@
   "word": "exhibition",
   "phonetic": "[ˌeksɪˈbɪʃn]",
   "meaning": "n. 展览；展出",
-  "group": 103
+  "group": 103,
+  "pos": "n.",
+  "example": "When I go to exhibitions at the museum, I tell them all about that night and how amazing it was.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1025,
@@ -7193,14 +9143,25 @@
   "word": "type",
   "phonetic": "[taɪp]",
   "meaning": "v.打字",
-  "group": 103
+  "group": 103,
+  "pos": "n.",
+  "example": "What type of music do you like?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1029,
   "word": "sofa",
   "phonetic": "[ˈsəʊfə]",
   "meaning": "a.（长）沙发",
-  "group": 103
+  "group": 103,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1030,
@@ -7235,7 +9196,12 @@
   "word": "international",
   "phonetic": "[ˌɪntəˈnæʃnəl]",
   "meaning": "国际的",
-  "group": 104
+  "group": 104,
+  "pos": "adj.",
+  "example": "He's hoping to get an invitation to play at some international festivals this summer.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1035,
@@ -7256,7 +9222,16 @@
   "word": "address",
   "phonetic": "[əˈdres]",
   "meaning": "n.地址",
-  "group": 104
+  "group": 104,
+  "pos": "n.",
+  "example": "Don't tell strangers your address.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "2.family and home 家人和家庭"
+  ]
  },
  {
   "id": 1038,
@@ -7284,7 +9259,13 @@
   "word": "neck",
   "phonetic": "[nek]",
   "meaning": "n.颈，脖子",
-  "group": 105
+  "group": 105,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1042,
@@ -7326,7 +9307,13 @@
   "word": "may",
   "phonetic": "[meɪ]",
   "meaning": "可以",
-  "group": 105
+  "group": 105,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1048,
@@ -7347,28 +9334,51 @@
   "word": "world",
   "phonetic": "[wɜːld]",
   "meaning": "世界",
-  "group": 105
+  "group": 105,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1051,
   "word": "dark",
   "phonetic": "[dɑːk]",
   "meaning": "adj.黑暗的",
-  "group": 106
+  "group": 106,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1052,
   "word": "teenager",
   "phonetic": "[ˈtiːneɪdʒər]",
   "meaning": "n.(13~19岁的)青少年，十几岁的少年",
-  "group": 106
+  "group": 106,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1053,
   "word": "receptionist",
   "phonetic": "[rɪˈsepʃənɪst]",
   "meaning": "n.接待员",
-  "group": 106
+  "group": 106,
+  "pos": "n.",
+  "example": "Ask receptionist about becoming a member.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1054,
@@ -7410,35 +9420,64 @@
   "word": "sausage",
   "phonetic": "[ˈsɒsɪdʒ]",
   "meaning": "n.香肠；腊肠",
-  "group": 106
+  "group": 106,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1060,
   "word": "skateboard",
   "phonetic": "[ˈskeɪtbɔːd]",
   "meaning": "滑板",
-  "group": 106
+  "group": 106,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1061,
   "word": "classmate",
   "phonetic": "[ˈklɑːsmeɪt]",
   "meaning": "同班同学",
-  "group": 107
+  "group": 107,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1062,
   "word": "shorts",
   "phonetic": "[ʃɔːts]",
   "meaning": "n.短裤；运动短裤",
-  "group": 107
+  "group": 107,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1063,
   "word": "receipt",
   "phonetic": "[riˈsiːt]",
   "meaning": "n.收到；收条，收据",
-  "group": 107
+  "group": 107,
+  "pos": "n.",
+  "example": "Please keep the receipt. You cannot return it.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1064,
@@ -7494,7 +9533,13 @@
   "word": "goal",
   "phonetic": "[ɡəʊl]",
   "meaning": "n.目标",
-  "group": 108
+  "group": 108,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1072,
@@ -7508,14 +9553,29 @@
   "word": "online",
   "phonetic": "[ˌɒnˈlaɪn]",
   "meaning": "adv.在线，联网",
-  "group": 108
+  "group": 108,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1074,
   "word": "magazine",
   "phonetic": "[ˌmæɡəˈziːn]",
   "meaning": "n.杂志",
-  "group": 108
+  "group": 108,
+  "pos": "n.",
+  "example": "None of the travel magazines I sent them to wanted to buy them.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ]
  },
  {
   "id": 1075,
@@ -7529,7 +9589,12 @@
   "word": "space",
   "phonetic": "[speɪs]",
   "meaning": "n. 太空",
-  "group": 108
+  "group": 108,
+  "pos": "n.",
+  "example": "Which campsite has enough space for tent?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1077,
@@ -7564,7 +9629,12 @@
   "word": "repeat",
   "phonetic": "[rɪˈpiːt]",
   "meaning": "重复；重做",
-  "group": 109
+  "group": 109,
+  "pos": "v.",
+  "example": "He repeats new things until everyone can do them.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1082,
@@ -7578,7 +9648,13 @@
   "word": "autumn",
   "phonetic": "[ˈɔːtəm]",
   "meaning": "n.秋天，秋季",
-  "group": 109
+  "group": 109,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1084,
@@ -7599,7 +9675,12 @@
   "word": "area",
   "phonetic": "[ˈeəriə]",
   "meaning": "区域；面积",
-  "group": 109
+  "group": 109,
+  "pos": "n.",
+  "example": "We can't play football in this area.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1087,
@@ -7634,7 +9715,16 @@
   "word": "flat",
   "phonetic": "[flæt]",
   "meaning": "水平地",
-  "group": 110
+  "group": 110,
+  "pos": "n.",
+  "example": "I left my scarf in your flat after the party.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "2.family and home 家人和家庭"
+  ]
  },
  {
   "id": 1092,
@@ -7655,7 +9745,13 @@
   "word": "wonderful",
   "phonetic": "[ˈwʌndəfl]",
   "meaning": "adj.美妙的，精彩的；太好了",
-  "group": 110
+  "group": 110,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1095,
@@ -7697,7 +9793,13 @@
   "word": "picnic",
   "phonetic": "[ˈpɪknɪk]",
   "meaning": "野餐",
-  "group": 110
+  "group": 110,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1101,
@@ -7711,7 +9813,13 @@
   "word": "fridge",
   "phonetic": "[frɪdʒ]",
   "meaning": "冰箱",
-  "group": 111
+  "group": 111,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1103,
@@ -7746,7 +9854,13 @@
   "word": "park",
   "phonetic": "[pɑːk]",
   "meaning": "n.公园",
-  "group": 111
+  "group": 111,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1108,
@@ -7788,14 +9902,20 @@
   "word": "way",
   "phonetic": "[weɪ]",
   "meaning": "n.路，路线；路途；方式，手段",
-  "group": 112
+  "group": 112,
+  "pos": "n.",
+  "example": "There are two ways about finding out the timetable of next term.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1114,
   "word": "for",
   "phonetic": "[fər; fɔːr]",
   "meaning": "conj.因为，由于",
-  "group": 112
+  "group": 112,
+  "example": "She had lived in China for 20 years."
  },
  {
   "id": 1115,
@@ -7809,7 +9929,13 @@
   "word": "fork",
   "phonetic": "[fɔːk]",
   "meaning": "n.餐叉，叉子",
-  "group": 112
+  "group": 112,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1117,
@@ -7858,7 +9984,13 @@
   "word": "show",
   "phonetic": "[ʃəʊ]",
   "meaning": "指示；带路",
-  "group": 113
+  "group": 113,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1124,
@@ -7879,7 +10011,13 @@
   "word": "warm",
   "phonetic": "[wɔːm]",
   "meaning": "adj.温暖的",
-  "group": 113
+  "group": 113,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1127,
@@ -7900,7 +10038,13 @@
   "word": "fishing",
   "phonetic": "[ˈfɪʃɪŋ]",
   "meaning": "n.钓鱼",
-  "group": 113
+  "group": 113,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1130,
@@ -7921,14 +10065,21 @@
   "word": "chef",
   "phonetic": "[ʃef]",
   "meaning": "n. 主厨，厨师",
-  "group": 114
+  "group": 114,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1133,
   "word": "get fit",
   "phonetic": "",
   "meaning": "保持健康；健身；去健身",
-  "group": 114
+  "group": 114,
+  "example": "You need to do more sports to get fit."
  },
  {
   "id": 1134,
@@ -7949,14 +10100,28 @@
   "word": "accident",
   "phonetic": "[ˈæksɪdənt]",
   "meaning": "n.（交通）事故",
-  "group": 114
+  "group": 114,
+  "pos": "n.",
+  "example": "She has to change her career after an accident.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "3.sports and health 运动和健康"
+  ]
  },
  {
   "id": 1137,
   "word": "continue",
   "phonetic": "[kənˈtɪnjuː]",
   "meaning": "v.继续",
-  "group": 114
+  "group": 114,
+  "pos": "v.",
+  "example": "He continued to work as a mountain guide.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1138,
@@ -7984,14 +10149,26 @@
   "word": "taxi",
   "phonetic": "[ˈtæksi]",
   "meaning": "n.出租汽车",
-  "group": 115
+  "group": 115,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1142,
   "word": "window",
   "phonetic": "[ˈwɪndəʊ]",
   "meaning": "n.窗户；视窗",
-  "group": 115
+  "group": 115,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1143,
@@ -8019,14 +10196,25 @@
   "word": "thirsty",
   "phonetic": "[ˈθɜːsti]",
   "meaning": "adj.渴",
-  "group": 115
+  "group": 115,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1147,
   "word": "roof",
   "phonetic": "[ruːf]",
   "meaning": "n.屋顶, 房顶, 顶",
-  "group": 115
+  "group": 115,
+  "pos": "n.",
+  "example": "It has a fantastic pool with roof window.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1148,
@@ -8040,14 +10228,26 @@
   "word": "dance",
   "phonetic": "[dɑːns]",
   "meaning": "v.跳舞；舞蹈",
-  "group": 115
+  "group": 115,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1150,
   "word": "milk",
   "phonetic": "[mɪlk]",
   "meaning": "n.牛奶",
-  "group": 115
+  "group": 115,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1151,
@@ -8089,7 +10289,13 @@
   "word": "hungry",
   "phonetic": "[ˈhʌŋɡri]",
   "meaning": "adj.饥饿的",
-  "group": 116
+  "group": 116,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1157,
@@ -8103,7 +10309,13 @@
   "word": "waiter",
   "phonetic": "[ˈweɪtər]",
   "meaning": "n.（男）侍者，服务员",
-  "group": 116
+  "group": 116,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1159,
@@ -8173,7 +10385,12 @@
   "word": "example",
   "phonetic": "[ɪɡˈzɑːmpl]",
   "meaning": "n.例子",
-  "group": 117
+  "group": 117,
+  "pos": "n.",
+  "example": "Let me give you an example.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1169,
@@ -8222,14 +10439,24 @@
   "word": "daughter",
   "phonetic": "[ˈdɔːtər]",
   "meaning": "女儿",
-  "group": 118
+  "group": 118,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1176,
   "word": "several",
   "phonetic": "[ˈsevrəl]",
   "meaning": "det.几个，一些",
-  "group": 118
+  "group": 118,
+  "pos": "adj.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1177,
@@ -8285,7 +10512,13 @@
   "word": "hour",
   "phonetic": "[ˈaʊər]",
   "meaning": "n. 小时",
-  "group": 119
+  "group": 119,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1185,
@@ -8299,7 +10532,13 @@
   "word": "son",
   "phonetic": "[sʌn]",
   "meaning": "n.儿子",
-  "group": 119
+  "group": 119,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1187,
@@ -8341,21 +10580,33 @@
   "word": "upset",
   "phonetic": "[ʌpˈset]",
   "meaning": "adj.心烦的，难过的",
-  "group": 120
+  "group": 120,
+  "pos": "adj.",
+  "example": "He was upset because he forget the dance.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1193,
   "word": "take part",
   "phonetic": "",
   "meaning": "参加，参与",
-  "group": 120
+  "group": 120,
+  "example": "Six thousand of runners took part."
  },
  {
   "id": 1194,
   "word": "telephone",
   "phonetic": "[ˈtelɪfəʊn]",
   "meaning": "n.电话，电话机",
-  "group": 120
+  "group": 120,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1195,
@@ -8369,7 +10620,13 @@
   "word": "bowl",
   "phonetic": "[bəʊl]",
   "meaning": "n.碗",
-  "group": 120
+  "group": 120,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1197,
@@ -8404,21 +10661,38 @@
   "word": "opinion",
   "phonetic": "[əˈpɪnjən]",
   "meaning": "n.意见，想法",
-  "group": 121
+  "group": 121,
+  "pos": "n.",
+  "example": "He asked my opinion about the new shoes.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1202,
   "word": "year",
   "phonetic": "[jɪər; jɜːr]",
   "meaning": "n.年；岁",
-  "group": 121
+  "group": 121,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1203,
   "word": "grandpa",
   "phonetic": "[ˈɡrænpɑː]",
   "meaning": "n.爷爷；外公(=grandfather)",
-  "group": 121
+  "group": 121,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1204,
@@ -8432,14 +10706,26 @@
   "word": "trousers",
   "phonetic": "[ˈtraʊzəz]",
   "meaning": "n.裤子，长裤",
-  "group": 121
+  "group": 121,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1206,
   "word": "chocolate",
   "phonetic": "[ˈtʃɒklət]",
   "meaning": "巧克力",
-  "group": 121
+  "group": 121,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1207,
@@ -8467,14 +10753,25 @@
   "word": "drive",
   "phonetic": "[draɪv]",
   "meaning": "驾驶",
-  "group": 121
+  "group": 121,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1211,
   "word": "stuff",
   "phonetic": "[stʌf]",
   "meaning": "n. 东西；材料；填充物；素材资料vt. 塞满；填塞；让吃饱vi. 吃得过",
-  "group": 122
+  "group": 122,
+  "pos": "n.",
+  "example": "She gave us so much great stuff to do.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1212,
@@ -8495,7 +10792,12 @@
   "word": "perfect",
   "phonetic": "[ˈpɜːfɪkt]",
   "meaning": "adj.完美的",
-  "group": 122
+  "group": 122,
+  "pos": "adj.",
+  "example": "She got perfect scores of 10.0 in seven events.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1215,
@@ -8530,35 +10832,64 @@
   "word": "mountain",
   "phonetic": "[ˈmaʊntən]",
   "meaning": "山脉",
-  "group": 122
+  "group": 122,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1220,
   "word": "mechanic",
   "phonetic": "[miˈkænik]",
   "meaning": "n.技工，机械，机修工",
-  "group": 122
+  "group": 122,
+  "pos": "n.",
+  "example": "His father is a mechanic who works in the garage.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1221,
   "word": "website",
   "phonetic": "[ˈwebsaɪt]",
   "meaning": "n.网站",
-  "group": 123
+  "group": 123,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1222,
   "word": "supermarket",
   "phonetic": "[ˈsuːpəmɑːkɪt; ˈsjuːpəmɑːkɪt]",
   "meaning": "n.超市",
-  "group": 123
+  "group": 123,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1223,
   "word": "science",
   "phonetic": "[ˈsaɪəns]",
   "meaning": "n.科学",
-  "group": 123
+  "group": 123,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1224,
@@ -8593,7 +10924,12 @@
   "word": "fill",
   "phonetic": "[fɪl]",
   "meaning": "v.填空；装满；充满",
-  "group": 123
+  "group": 123,
+  "pos": "adj.",
+  "example": "He needs to fill the shelves with the books.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1229,
@@ -8614,7 +10950,13 @@
   "word": "pound",
   "phonetic": "[paʊnd]",
   "meaning": "n. 英镑",
-  "group": 124
+  "group": 124,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1232,
@@ -8642,14 +10984,25 @@
   "word": "return",
   "phonetic": "[rɪˈtɜːn]",
   "meaning": "v.归还",
-  "group": 124
+  "group": 124,
+  "pos": "v.",
+  "example": "Please keep the receipt. You cannot return it.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1236,
   "word": "breakfast",
   "phonetic": "[ˈbrekfəst]",
   "meaning": "n.早餐",
-  "group": 124
+  "group": 124,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1237,
@@ -8663,7 +11016,13 @@
   "word": "engineer",
   "phonetic": "[ˌendʒɪˈnɪər]",
   "meaning": "n.工程师；技师",
-  "group": 124
+  "group": 124,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1239,
@@ -8691,21 +11050,38 @@
   "word": "dish",
   "phonetic": "[dɪʃ]",
   "meaning": "n.碟;盘",
-  "group": 125
+  "group": 125,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1243,
   "word": "bottle",
   "phonetic": "[ˈbɒtl]",
   "meaning": "瓶子",
-  "group": 125
+  "group": 125,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1244,
   "word": "including",
   "phonetic": "[ɪnˈkluːdɪŋ]",
   "meaning": "prep.包括，包含",
-  "group": 125
+  "group": 125,
+  "pos": "adv.",
+  "example": "Hear how he got ideas for his books, including history of exploring the new world.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1245,
@@ -8754,14 +11130,24 @@
   "word": "rent",
   "phonetic": "[rent]",
   "meaning": "v．租借；出租",
-  "group": 126
+  "group": 126,
+  "pos": "v.",
+  "example": "My dad rented a boat for two days.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1252,
   "word": "view",
   "phonetic": "[vjuː]",
   "meaning": "n.景色，风景",
-  "group": 126
+  "group": 126,
+  "pos": "n.",
+  "example": "Which campsite has great views?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1253,
@@ -8775,7 +11161,12 @@
   "word": "tired",
   "phonetic": "[ˈtaɪəd]",
   "meaning": "adj.疲劳的，累的",
-  "group": 126
+  "group": 126,
+  "pos": "adj.",
+  "example": "She never gets tired or bored when she is teaching.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1255,
@@ -8796,7 +11187,13 @@
   "word": "news",
   "phonetic": "[njuːz]",
   "meaning": "n.新闻；消息",
-  "group": 126
+  "group": 126,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1258,
@@ -8817,7 +11214,12 @@
   "word": "customer",
   "phonetic": "[ˈkʌstəmər]",
   "meaning": "n. 顾客",
-  "group": 126
+  "group": 126,
+  "pos": "n.",
+  "example": "These outside tables are for restaurant customers only.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1261,
@@ -8831,14 +11233,26 @@
   "word": "department store",
   "phonetic": "",
   "meaning": "n. 百货商店",
-  "group": 127
+  "group": 127,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1263,
   "word": "museum",
   "phonetic": "[mjuˈziːəm]",
   "meaning": "博物馆",
-  "group": 127
+  "group": 127,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1264,
@@ -8859,7 +11273,16 @@
   "word": "adventure",
   "phonetic": "[ədˈventʃər]",
   "meaning": "n. 冒险；冒险经历；奇遇",
-  "group": 127
+  "group": 127,
+  "pos": "n.",
+  "example": "The adventures he plans include races across various countries using unusual types of transport.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ]
  },
  {
   "id": 1267,
@@ -8880,14 +11303,28 @@
   "word": "probably",
   "phonetic": "[ˈprɒbəbli]",
   "meaning": "adv.很可能",
-  "group": 127
+  "group": 127,
+  "pos": "adv.",
+  "example": "I'll probably arrive late.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1270,
   "word": "car park",
   "phonetic": "",
   "meaning": "停车场",
-  "group": 127
+  "group": 127,
+  "pos": "n.",
+  "example": "The car park is full.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类地点自然"
+  ]
  },
  {
   "id": 1271,
@@ -8915,7 +11352,12 @@
   "word": "afterwards",
   "phonetic": "[ˈɑːftəwədz]",
   "meaning": "adv.以后，后来",
-  "group": 128
+  "group": 128,
+  "pos": "adv.",
+  "example": "I'm playing football with Joe, can I invite him for supper afterwards?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1275,
@@ -8971,7 +11413,13 @@
   "word": "steak",
   "phonetic": "[steɪk]",
   "meaning": "n.牛排",
-  "group": 129
+  "group": 129,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1283,
@@ -8992,7 +11440,12 @@
   "word": "repair",
   "phonetic": "[rɪˈpeər]",
   "meaning": "n.&v.修理",
-  "group": 129
+  "group": 129,
+  "pos": "v.,n.",
+  "example": "This room is closed for repairs.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1286,
@@ -9048,14 +11501,26 @@
   "word": "call",
   "phonetic": "[kɔːl]",
   "meaning": "n.喊；叫；电话；通话",
-  "group": 130
+  "group": 130,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1294,
   "word": "father",
   "phonetic": "[ˈfɑːðər]",
   "meaning": "n.父亲",
-  "group": 130
+  "group": 130,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1295,
@@ -9076,14 +11541,28 @@
   "word": "make sure",
   "phonetic": "",
   "meaning": "确保，设法保证",
-  "group": 130
+  "group": 130,
+  "pos": "v.",
+  "example": "She makes sure we are good at it before she moves to next part.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1298,
   "word": "platform",
   "phonetic": "[ˈplætfɔːm]",
   "meaning": "n.讲台；站台",
-  "group": 130
+  "group": 130,
+  "pos": "n.",
+  "example": "Please wait the train at the platform.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ]
  },
  {
   "id": 1299,
@@ -9118,21 +11597,41 @@
   "word": "juice",
   "phonetic": "[dʒuːs]",
   "meaning": "n.果汁;饮料",
-  "group": 131
+  "group": 131,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1304,
   "word": "enter",
   "phonetic": "[ˈentər]",
   "meaning": "v.进来，进入",
-  "group": 131
+  "group": 131,
+  "pos": "v.",
+  "example": "One of the reasons we learn the dances is to enter competitions.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "3.sports and health 运动和健康"
+  ]
  },
  {
   "id": 1305,
   "word": "pick up",
   "phonetic": "",
   "meaning": "捡起；拾起",
-  "group": 131
+  "group": 131,
+  "pos": "v.",
+  "example": "Dad will pick us up after the school project.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1306,
@@ -9153,7 +11652,13 @@
   "word": "hip hop",
   "phonetic": "",
   "meaning": "说唱；嘻哈乐（节奏强烈，说唱形式的一种流行伴舞音乐）",
-  "group": 131
+  "group": 131,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1309,
@@ -9209,7 +11714,13 @@
   "word": "surf",
   "phonetic": "[sɜːf]",
   "meaning": "冲浪",
-  "group": 132
+  "group": 132,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1317,
@@ -9237,21 +11748,36 @@
   "word": "usual",
   "phonetic": "[ˈjuːʒuəl; ˈjuːʒəl]",
   "meaning": "adj.通常的，平常的",
-  "group": 132
+  "group": 132,
+  "pos": "adj.",
+  "example": "Mrs Gray isn't able to use her usual room at the moment.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1321,
   "word": "sign",
   "phonetic": "[saɪn]",
   "meaning": "v.签名，署名",
-  "group": 133
+  "group": 133,
+  "pos": "n.",
+  "example": "They need to add some signs.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1322,
   "word": "jewellery",
   "phonetic": "[ˈdʒuːəlri]",
   "meaning": "n.珠宝",
-  "group": 133
+  "group": 133,
+  "pos": "n.",
+  "example": "Necklace is a kind of jewellery.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1323,
@@ -9286,7 +11812,13 @@
   "word": "island",
   "phonetic": "[ˈaɪlənd]",
   "meaning": "n. 岛屿",
-  "group": 133
+  "group": 133,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1328,
@@ -9300,21 +11832,40 @@
   "word": "exactly",
   "phonetic": "[ɪɡˈzæktli]",
   "meaning": "adv.（答语）正是，没错",
-  "group": 133
+  "group": 133,
+  "pos": "adv.",
+  "example": "I don't think you need to get so much stuff, and it is not exactly cheap.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1330,
   "word": "complete",
   "phonetic": "[kəmˈpliːt]",
   "meaning": "v. 结束，完成；adj. 完整的；彻底的",
-  "group": 133
+  "group": 133,
+  "pos": "v.",
+  "example": "Mark wants Suzy to help him complete their project.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1331,
   "word": "ticket",
   "phonetic": "[ˈtɪkɪt]",
   "meaning": "n.票；券",
-  "group": 134
+  "group": 134,
+  "pos": "n.",
+  "example": "I have bought two tickets for the cinema tomorrow.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "3.sports and health 运动和健康"
+  ]
  },
  {
   "id": 1332,
@@ -9335,7 +11886,13 @@
   "word": "foot",
   "phonetic": "[fʊt]",
   "meaning": "n.足，脚；英尺(复feet)",
-  "group": 134
+  "group": 134,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1335,
@@ -9370,14 +11927,26 @@
   "word": "potato",
   "phonetic": "[pəˈteɪtəʊ]",
   "meaning": "n.土豆，马铃薯",
-  "group": 134
+  "group": 134,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1340,
   "word": "clever",
   "phonetic": "[ˈklevər]",
   "meaning": "adj.聪明的",
-  "group": 134
+  "group": 134,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1341,
@@ -9419,7 +11988,12 @@
   "word": "matter",
   "phonetic": "[ˈmætər]",
   "meaning": "问题",
-  "group": 135
+  "group": 135,
+  "pos": "v.",
+  "example": "We didn't win prize, but it didn't matter.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1347,
@@ -9447,21 +12021,34 @@
   "word": "find out",
   "phonetic": "",
   "meaning": "了解（到），弄清",
-  "group": 135
+  "group": 135,
+  "example": "They found out that these paintings were over 17,000 years old."
  },
  {
   "id": 1351,
   "word": "umbrella",
   "phonetic": "[ʌmˈbrelə]",
   "meaning": "n.伞",
-  "group": 136
+  "group": 136,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1352,
   "word": "skate",
   "phonetic": "[skeɪt]",
   "meaning": "滑冰",
-  "group": 136
+  "group": 136,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1353,
@@ -9489,14 +12076,26 @@
   "word": "aunt",
   "phonetic": "[ɑːnt]",
   "meaning": "n.姑；姨；伯母；舅母；婶",
-  "group": 136
+  "group": 136,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1357,
   "word": "pilot",
   "phonetic": "[ˈpaɪlət]",
   "meaning": "n. 飞行员",
-  "group": 136
+  "group": 136,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1358,
@@ -9510,7 +12109,12 @@
   "word": "normal",
   "phonetic": "[ˈnɔːml]",
   "meaning": "n.&a.正常的（状态）",
-  "group": 136
+  "group": 136,
+  "pos": "adj.",
+  "example": "At that moment, he knew he wanted to do a normal job.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1360,
@@ -9531,7 +12135,13 @@
   "word": "famous",
   "phonetic": "[ˈfeɪməs]",
   "meaning": "著名的",
-  "group": 137
+  "group": 137,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1363,
@@ -9552,7 +12162,13 @@
   "word": "hotel",
   "phonetic": "[həʊˈtel]",
   "meaning": "旅馆",
-  "group": 137
+  "group": 137,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1366,
@@ -9566,14 +12182,26 @@
   "word": "race",
   "phonetic": "[reɪs]",
   "meaning": "n.竞赛",
-  "group": 137
+  "group": 137,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1368,
   "word": "boot",
   "phonetic": "[buːt]",
   "meaning": "n.<美> (长统)靴, 靴子 v.导入",
-  "group": 137
+  "group": 137,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1369,
@@ -9650,7 +12278,12 @@
   "word": "scared",
   "phonetic": "[skeəd]",
   "meaning": "恐惧的",
-  "group": 138
+  "group": 138,
+  "pos": "adj.",
+  "example": "I'm always a bit scared I wont remember words.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1380,
@@ -9741,14 +12374,25 @@
   "word": "football",
   "phonetic": "[ˈfʊtbɔːl]",
   "meaning": "n.(英式)足球；(美式)橄榄球",
-  "group": 140
+  "group": 140,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1393,
   "word": "decide",
   "phonetic": "[dɪˈsaɪd]",
   "meaning": "v.决定",
-  "group": 140
+  "group": 140,
+  "pos": "v.",
+  "example": "We decided to take a train into the countryside for a day.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1394,
@@ -9762,7 +12406,12 @@
   "word": "practise",
   "phonetic": "[ˈpræktɪs]",
   "meaning": "v.(美 practice)练习；实践",
-  "group": 140
+  "group": 140,
+  "pos": "v.",
+  "example": "We practise on Tuesdays and Thursdays after school.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1396,
@@ -9790,7 +12439,13 @@
   "word": "grandson",
   "phonetic": "[ˈɡrænsʌn]",
   "meaning": "n. 孙子；外孙",
-  "group": 140
+  "group": 140,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1400,
@@ -9804,7 +12459,13 @@
   "word": "waitress",
   "phonetic": "[ˈweɪtrəs]",
   "meaning": "n.女服务员",
-  "group": 141
+  "group": 141,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1402,
@@ -9839,7 +12500,8 @@
   "word": "in",
   "phonetic": "[ɪn]",
   "meaning": "adv.在家，在内，向内",
-  "group": 141
+  "group": 141,
+  "example": "they were all sold in less than two hours"
  },
  {
   "id": 1407,
@@ -9853,7 +12515,8 @@
   "word": "all kinds of",
   "phonetic": "",
   "meaning": "各种各样的",
-  "group": 141
+  "group": 141,
+  "example": "You can see all kinds of flowers in the park."
  },
  {
   "id": 1409,
@@ -9867,7 +12530,13 @@
   "word": "clean",
   "phonetic": "[kliːn]",
   "meaning": "v.&adj.打扫;弄干净;干净的",
-  "group": 141
+  "group": 141,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1411,
@@ -9881,7 +12550,13 @@
   "word": "spring",
   "phonetic": "[sprɪŋ]",
   "meaning": "n.春天，春季",
-  "group": 142
+  "group": 142,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1413,
@@ -9902,14 +12577,25 @@
   "word": "lunch",
   "phonetic": "[lʌntʃ]",
   "meaning": "n.午餐；午饭",
-  "group": 142
+  "group": 142,
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1416,
   "word": "suggest",
   "phonetic": "[səˈdʒest]",
   "meaning": "v. 建议：提议",
-  "group": 142
+  "group": 142,
+  "pos": "v.",
+  "example": "Two of my best friends suggested I should start rock climbing.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1417,
@@ -9930,14 +12616,29 @@
   "word": "close",
   "phonetic": "[kləʊs]",
   "meaning": "adj.亲密的；严密的",
-  "group": 142
+  "group": 142,
+  "pos": "adj.",
+  "example": "He became close to some of them.",
+  "source": [
+   "core",
+   "theme"
+  ],
+  "theme": [
+   "未分类形容词与日常"
+  ]
  },
  {
   "id": 1420,
   "word": "uncle",
   "phonetic": "[ˈʌŋkl]",
   "meaning": "n.叔；伯；舅；姑夫；姨父",
-  "group": 142
+  "group": 142,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1421,
@@ -9958,7 +12659,13 @@
   "word": "miss",
   "phonetic": "[mɪs]",
   "meaning": "想念；错过",
-  "group": 143
+  "group": 143,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1424,
@@ -9972,7 +12679,13 @@
   "word": "grass",
   "phonetic": "[ɡrɑːs]",
   "meaning": "草；草地",
-  "group": 143
+  "group": 143,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1426,
@@ -10007,14 +12720,26 @@
   "word": "holiday",
   "phonetic": "[ˈhɒlədeɪ; ˈhɒlədi]",
   "meaning": "n.假日；假期",
-  "group": 143
+  "group": 143,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1431,
   "word": "minute",
   "phonetic": "[ˈmɪnɪt]",
   "meaning": "n. 分钟",
-  "group": 144
+  "group": 144,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1432,
@@ -10049,7 +12774,13 @@
   "word": "forest",
   "phonetic": "[ˈfɒrɪst]",
   "meaning": "森林",
-  "group": 144
+  "group": 144,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1437,
@@ -10063,14 +12794,25 @@
   "word": "crowded",
   "phonetic": "[ˈkraʊdɪd]",
   "meaning": "adj.拥挤的",
-  "group": 144
+  "group": 144,
+  "pos": "adj.",
+  "example": "It was a long journey and the coach was crowded, so I was really glad when we finally arrived.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1439,
   "word": "lucky",
   "phonetic": "[ˈlʌki]",
   "meaning": "adj. 好运的；幸运的",
-  "group": 144
+  "group": 144,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1440,
@@ -10105,7 +12847,13 @@
   "word": "trainer",
   "phonetic": "[ˈtreɪnər]",
   "meaning": "n.驯兽师，教练员，运动鞋",
-  "group": 145
+  "group": 145,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1445,
@@ -10161,7 +12909,13 @@
   "word": "young",
   "phonetic": "[jʌŋ]",
   "meaning": "adj.幼小的;年轻的",
-  "group": 146
+  "group": 146,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1453,
@@ -10196,7 +12950,12 @@
   "word": "simple",
   "phonetic": "[ˈsɪmpl]",
   "meaning": "adj.简单的",
-  "group": 146
+  "group": 146,
+  "pos": "adj.",
+  "example": "The courses at this school show how to make simple but delicious main courses and desserts.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1458,
@@ -10245,21 +13004,39 @@
   "word": "month",
   "phonetic": "[mʌnθ]",
   "meaning": "n.月;月份",
-  "group": 147
+  "group": 147,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1465,
   "word": "classical",
   "phonetic": "[ˈklæsɪkl]",
   "meaning": "adj. 古典的",
-  "group": 147
+  "group": 147,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1466,
   "word": "moon",
   "phonetic": "[muːn]",
   "meaning": "n.月球，月亮",
-  "group": 147
+  "group": 147,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1467,
@@ -10280,7 +13057,13 @@
   "word": "exercise",
   "phonetic": "[ˈeksəsaɪz]",
   "meaning": "n. 活动；运动；锻炼",
-  "group": 147
+  "group": 147,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1470,
@@ -10301,7 +13084,12 @@
   "word": "receive",
   "phonetic": "[rɪˈsiːv]",
   "meaning": "vt.收到，接到",
-  "group": 148
+  "group": 148,
+  "pos": "v.",
+  "example": "The author received 4000 dollars for her book.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1473,
@@ -10315,7 +13103,12 @@
   "word": "pay",
   "phonetic": "[peɪ]",
   "meaning": "v.&n.付费",
-  "group": 148
+  "group": 148,
+  "pos": "v.",
+  "example": "There are some you can pay to use.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1475,
@@ -10329,14 +13122,26 @@
   "word": "lamp",
   "phonetic": "[læmp]",
   "meaning": "n.灯",
-  "group": 148
+  "group": 148,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1477,
   "word": "talk",
   "phonetic": "[tɔːk]",
   "meaning": "v.&n.说话；谈话",
-  "group": 148
+  "group": 148,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1478,
@@ -10371,14 +13176,26 @@
   "word": "interesting",
   "phonetic": "[ˈɪntrəstɪŋ; ˈɪntrestɪŋ]",
   "meaning": "adj.有趣的；有意思的",
-  "group": 149
+  "group": 149,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1483,
   "word": "message",
   "phonetic": "[ˈmesɪdʒ]",
   "meaning": "n.信息;消息",
-  "group": 149
+  "group": 149,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1484,
@@ -10392,21 +13209,38 @@
   "word": "airport",
   "phonetic": "[ˈeəpɔːt]",
   "meaning": "飞机场",
-  "group": 149
+  "group": 149,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1486,
   "word": "careful",
   "phonetic": "[ˈkeəfl]",
   "meaning": "adj.小心的；仔细的",
-  "group": 149
+  "group": 149,
+  "pos": "adj.",
+  "example": "It was dark most of the day, so I had to be really careful and stay on the roads.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1487,
   "word": "friend",
   "phonetic": "[frend]",
   "meaning": "n.朋友",
-  "group": 149
+  "group": 149,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1488,
@@ -10420,7 +13254,13 @@
   "word": "notebook",
   "phonetic": "[ˈnəʊtbʊk]",
   "meaning": "n.笔记本",
-  "group": 149
+  "group": 149,
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1490,
@@ -10434,7 +13274,13 @@
   "word": "practice",
   "phonetic": "[ˈpræktɪs]",
   "meaning": "v.&n.练习",
-  "group": 150
+  "group": 150,
+  "theme": [
+   "11.Education and Work 教育和工 作"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1492,
@@ -10462,14 +13308,25 @@
   "word": "musician",
   "phonetic": "[mjuˈzɪʃn]",
   "meaning": "n.音乐家",
-  "group": 150
+  "group": 150,
+  "pos": "n.",
+  "example": "He comes from a family of musician.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1496,
   "word": "journey",
   "phonetic": "[ˈdʒɜːni]",
   "meaning": "n.旅行，旅程",
-  "group": 150
+  "group": 150,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1497,
@@ -10490,7 +13347,12 @@
   "word": "reason",
   "phonetic": "[ˈriːzn]",
   "meaning": "n.理由；原因",
-  "group": 150
+  "group": 150,
+  "pos": "n.",
+  "example": "One of the reasons we learn the dances is to enter competitions.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1500,
@@ -10504,7 +13366,13 @@
   "word": "strong",
   "phonetic": "[strɒŋ]",
   "meaning": "adj.强(壮)的；坚固的；强烈的；坚强的",
-  "group": 151
+  "group": 151,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1502,
@@ -10532,7 +13400,12 @@
   "word": "document",
   "phonetic": "[ˈdɒkjumənt]",
   "meaning": "n.文件",
-  "group": 151
+  "group": 151,
+  "pos": "n.",
+  "example": "Before each tour, Kerri checks that she has the document she needs.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1506,
@@ -10546,7 +13419,12 @@
   "word": "explain",
   "phonetic": "[ɪkˈspleɪn]",
   "meaning": "vt.&vi.解释",
-  "group": 151
+  "group": 151,
+  "pos": "v.",
+  "example": "I was bad at science, but she explained things so well that I soon understood them better.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1508,
@@ -10567,14 +13445,26 @@
   "word": "friendly",
   "phonetic": "[ˈfrendli]",
   "meaning": "有好的",
-  "group": 151
+  "group": 151,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1511,
   "word": "worried",
   "phonetic": "[ˈwʌrid]",
   "meaning": "adj.闷闷不乐的",
-  "group": 152
+  "group": 152,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1512,
@@ -10588,7 +13478,13 @@
   "word": "video game",
   "phonetic": "[ˈvidiəu ɡeim]",
   "meaning": "电子游戏",
-  "group": 152
+  "group": 152,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1514,
@@ -10609,7 +13505,12 @@
   "word": "length",
   "phonetic": "[leŋkθ]",
   "meaning": "n. 长，长度",
-  "group": 152
+  "group": 152,
+  "pos": "n.",
+  "example": "Can you tell me the length of the tour.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1517,
@@ -10623,7 +13524,12 @@
   "word": "latest",
   "phonetic": "[ˈleɪtɪst]",
   "meaning": "adj.最新的；最近的",
-  "group": 152
+  "group": 152,
+  "pos": "adj.",
+  "example": "I want to see the latest movie.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1519,
@@ -10658,14 +13564,26 @@
   "word": "win",
   "phonetic": "[wɪn]",
   "meaning": "v.获胜，赢",
-  "group": 153
+  "group": 153,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1524,
   "word": "boat",
   "phonetic": "[bəʊt]",
   "meaning": "n.小船",
-  "group": 153
+  "group": 153,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1525,
@@ -10679,7 +13597,13 @@
   "word": "hobby",
   "phonetic": "[ˈhɒbi]",
   "meaning": "n.爱好，嗜好",
-  "group": 153
+  "group": 153,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1527,
@@ -10693,7 +13617,13 @@
   "word": "square",
   "phonetic": "[skweər]",
   "meaning": "adj.平方的；方形的",
-  "group": 153
+  "group": 153,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1529,
@@ -10749,7 +13679,12 @@
   "word": "article",
   "phonetic": "[ˈɑːtɪkl]",
   "meaning": "n.文章",
-  "group": 154
+  "group": 154,
+  "pos": "n.",
+  "example": "This article is about a boy who likes cooking.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1537,
@@ -10784,7 +13719,12 @@
   "word": "temperature",
   "phonetic": "[ˈtemprətʃər]",
   "meaning": "n.温度",
-  "group": 155
+  "group": 155,
+  "pos": "n.",
+  "example": "The temperatures can go as low as-68℃.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1542,
@@ -10812,28 +13752,50 @@
   "word": "dining room",
   "phonetic": "[ˈdaɪnɪŋ ruːm]",
   "meaning": "餐厅",
-  "group": 155
+  "group": 155,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1546,
   "word": "possible",
   "phonetic": "[ˈpɒsəbl]",
   "meaning": "adj.可能的",
-  "group": 155
+  "group": 155,
+  "pos": "adj.",
+  "example": "It's not possible to buy ticket on the bus.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1547,
   "word": "stage",
   "phonetic": "[steɪdʒ]",
   "meaning": "n.舞台, 戏剧, 活动场所 vt.上演, 筹备, 举行",
-  "group": 155
+  "group": 155,
+  "pos": "n.",
+  "example": "Sam played his guitar on the stage.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1548,
   "word": "yesterday",
   "phonetic": "[ˈjestədeɪ; ˈjestədi]",
   "meaning": "adv. 昨天",
-  "group": 155
+  "group": 155,
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1549,
@@ -10875,7 +13837,13 @@
   "word": "sport",
   "phonetic": "[spɔːt]",
   "meaning": "n.体育运动；锻炼",
-  "group": 156
+  "group": 156,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1555,
@@ -10889,7 +13857,12 @@
   "word": "activity",
   "phonetic": "[ækˈtɪvəti]",
   "meaning": "n. 活动",
-  "group": 156
+  "group": 156,
+  "pos": "n.",
+  "example": "Which campsite has indoor activities?",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1557,
@@ -10917,21 +13890,36 @@
   "word": "conversation",
   "phonetic": "[ˌkɒnvəˈseɪʃn]",
   "meaning": "n.谈话",
-  "group": 156
+  "group": 156,
+  "pos": "n.",
+  "example": "she brought sweets from home to offer to everyone she met,as a way to start a conversation.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1561,
   "word": "crazy",
   "phonetic": "[ˈkreɪzi]",
   "meaning": "adj.疯狂的",
-  "group": 157
+  "group": 157,
+  "pos": "adj.",
+  "example": "Last year Tom went to Africa for a crazy adventure with some friends.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1562,
   "word": "secretary",
   "phonetic": "[ˈsekrətri]",
   "meaning": "n. 秘书",
-  "group": 157
+  "group": 157,
+  "pos": "n.",
+  "example": "Book online or speak to college secretary before Friday.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1563,
@@ -10945,7 +13933,13 @@
   "word": "bank",
   "phonetic": "[bæŋk]",
   "meaning": "n. 银行",
-  "group": 157
+  "group": 157,
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1565,
@@ -10959,7 +13953,8 @@
   "word": "last",
   "phonetic": "[lɑːst]",
   "meaning": "v.持续",
-  "group": 157
+  "group": 157,
+  "example": "We have weekly classes that last 90 minutes each."
  },
  {
   "id": 1567,
@@ -10980,7 +13975,13 @@
   "word": "dress",
   "phonetic": "[dres]",
   "meaning": "v.&n.穿衣服;连衣裙",
-  "group": 157
+  "group": 157,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1570,
@@ -10994,7 +13995,13 @@
   "word": "sky",
   "phonetic": "[skaɪ]",
   "meaning": "天空",
-  "group": 158
+  "group": 158,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1572,
@@ -11057,14 +14064,26 @@
   "word": "quiz",
   "phonetic": "[kwɪz]",
   "meaning": "n. 测试",
-  "group": 158
+  "group": 158,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1581,
   "word": "basketball",
   "phonetic": "[ˈbɑːskɪtbɔːl]",
   "meaning": "n.篮球",
-  "group": 159
+  "group": 159,
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1582,
@@ -11085,14 +14104,26 @@
   "word": "jeans",
   "phonetic": "[dʒiːnz]",
   "meaning": "n.牛仔裤",
-  "group": 159
+  "group": 159,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1585,
   "word": "sing",
   "phonetic": "[sɪŋ]",
   "meaning": "v.唱；唱歌",
-  "group": 159
+  "group": 159,
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1586,
@@ -11169,7 +14200,12 @@
   "word": "belong",
   "phonetic": "[bɪˈlɒŋ]",
   "meaning": "v.属；附属",
-  "group": 160
+  "group": 160,
+  "pos": "v.",
+  "example": "He belongs to the group of drama.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1597,
@@ -11183,14 +14219,26 @@
   "word": "plane",
   "phonetic": "[pleɪn]",
   "meaning": "n.飞机",
-  "group": 160
+  "group": 160,
+  "theme": [
+   "4.Travel and weather 旅行和天气"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1599,
   "word": "bracelet",
   "phonetic": "[ˈbreɪslət]",
   "meaning": "n.手镯",
-  "group": 160
+  "group": 160,
+  "theme": [
+   "8.clothes and Accessories 衣服和配饰"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1600,
@@ -11211,7 +14259,13 @@
   "word": "cinema",
   "phonetic": "[ˈsɪnəmə; ˈsɪnəmɑː]",
   "meaning": "n.电影院；电影",
-  "group": 161
+  "group": 161,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1603,
@@ -11246,7 +14300,13 @@
   "word": "cooker",
   "phonetic": "[ˈkʊkər]",
   "meaning": "n.厨灶，炉具",
-  "group": 161
+  "group": 161,
+  "theme": [
+   "2.family and home 家人和家庭"
+  ],
+  "source": [
+   "theme"
+  ]
  },
  {
   "id": 1608,
@@ -11267,7 +14327,12 @@
   "word": "tidy",
   "phonetic": "[ˈtaɪdi]",
   "meaning": "v.使整洁，使整齐",
-  "group": 161
+  "group": 161,
+  "pos": "v.",
+  "example": "She has to tidy her room before her Mum comes home.",
+  "source": [
+   "core"
+  ]
  },
  {
   "id": 1611,
@@ -11281,6 +14346,3379 @@
   "word": "grow",
   "phonetic": "[ɡrəʊ]",
   "meaning": "v.生长；发育；种植；变成(grew,grown)",
-  "group": 162
+  "group": 162,
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1613,
+  "word": "produce",
+  "phonetic": "",
+  "meaning": "生产，制造",
+  "group": 162,
+  "pos": "v.",
+  "example": "Pat's neighbor gave her a young cow to keep and look after, but it does not produce milk to make",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1614,
+  "word": "by mistake",
+  "phonetic": "",
+  "meaning": "错误地",
+  "group": 162,
+  "pos": "adv.",
+  "example": "Did anyone pick up my biology textbook by mistake?",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1615,
+  "word": "trail",
+  "phonetic": "",
+  "meaning": "足迹，痕迹",
+  "group": 162,
+  "pos": "n.",
+  "example": "It is the longest trail in the world.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1616,
+  "word": "make a note",
+  "phonetic": "",
+  "meaning": "记笔记",
+  "group": 162,
+  "pos": "v.",
+  "example": "Nancy forgot to make a note of what she needs to do.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1617,
+  "word": "instead of",
+  "phonetic": "",
+  "meaning": "替代，而不是",
+  "group": 162,
+  "pos": "adv.",
+  "example": "This will take place in hall instead of field if it rains.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1618,
+  "word": "cancel",
+  "phonetic": "",
+  "meaning": "取消",
+  "group": 162,
+  "pos": "v.",
+  "example": "If the weather is bad, we will cancel sports day.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1619,
+  "word": "couldn't wait to",
+  "phonetic": "",
+  "meaning": "迫不及待",
+  "group": 162,
+  "pos": "v.",
+  "example": "It was my first holiday outside my own country and I couldn't wait to go.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1620,
+  "word": "reception",
+  "phonetic": "",
+  "meaning": "前台",
+  "group": 162,
+  "pos": "n.",
+  "example": "Go to reception to collect your course books.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1621,
+  "word": "afraid of",
+  "phonetic": "",
+  "meaning": "害怕",
+  "group": 163,
+  "pos": "adj.",
+  "example": "I was afraid of the teacher at first.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1622,
+  "word": "detail",
+  "phonetic": "",
+  "meaning": "细节",
+  "group": 163,
+  "pos": "n.",
+  "example": "Please see college website for details of all free clubs.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1623,
+  "word": "surprising",
+  "phonetic": "",
+  "meaning": "惊讶的",
+  "group": 163,
+  "pos": "adj.",
+  "example": "I come from a family of dancers so maybe it is not surprising I am too.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1624,
+  "word": "hands-on",
+  "phonetic": "",
+  "meaning": "动手的",
+  "group": 163,
+  "pos": "adj.",
+  "example": "This is a complete hands-on experience, which means visitors can pick up any object in the museum.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1625,
+  "word": "arrange",
+  "phonetic": "",
+  "meaning": "安排",
+  "group": 163,
+  "pos": "v.",
+  "example": "We'll be happy to see you, but we need to arrange a guide.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1626,
+  "word": "delete",
+  "phonetic": "",
+  "meaning": "删除",
+  "group": 163,
+  "pos": "v.",
+  "example": "Please delete files or click here to buy more memory.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1627,
+  "word": "switch",
+  "phonetic": "",
+  "meaning": "转换",
+  "group": 163,
+  "pos": "v.",
+  "example": "I just go to my room in the evening, switch on the light, sit down at my desk, and do it.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1628,
+  "word": "take part in",
+  "phonetic": "",
+  "meaning": "参加",
+  "group": 163,
+  "pos": "v.",
+  "example": "She was only under-14-year-old to take part in the 2016 Olympics.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1629,
+  "word": "professional",
+  "phonetic": "",
+  "meaning": "专业的",
+  "group": 163,
+  "pos": "adj.",
+  "example": "She was already a professional tennis player.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1630,
+  "word": "appear",
+  "phonetic": "",
+  "meaning": "出现",
+  "group": 163,
+  "pos": "v.",
+  "example": "He often appears on TV.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1631,
+  "word": "design",
+  "phonetic": "",
+  "meaning": "设计",
+  "group": 164,
+  "pos": "v.",
+  "example": "She started designing clothes when she was eight years old.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1632,
+  "word": "intelligent",
+  "phonetic": "",
+  "meaning": "聪明的",
+  "group": 164,
+  "pos": "adj.",
+  "example": "She's intelligent and she has thousands of followers online.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1633,
+  "word": "expect",
+  "phonetic": "",
+  "meaning": "预料",
+  "group": 164,
+  "pos": "v.",
+  "example": "The garden was not what I expected.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1634,
+  "word": "correctly",
+  "phonetic": "",
+  "meaning": "正确地",
+  "group": 164,
+  "pos": "adv.",
+  "example": "The door isn't working correctly.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1635,
+  "word": "keen",
+  "phonetic": "",
+  "meaning": "热衷的，热心的",
+  "group": 164,
+  "pos": "adj.",
+  "example": "My dad was a keen runner when he was young.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1636,
+  "word": "require",
+  "phonetic": "",
+  "meaning": "要求",
+  "group": 164,
+  "pos": "v.",
+  "example": "It requires a lot of hard work and several years study.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1637,
+  "word": "develop",
+  "phonetic": "",
+  "meaning": "发展",
+  "group": 164,
+  "pos": "v.",
+  "example": "It is not too early to start developing the skills you will need.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1638,
+  "word": "crowds",
+  "phonetic": "",
+  "meaning": "人群",
+  "group": 164,
+  "pos": "n.",
+  "example": "There were a large crowds of people watching that.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1639,
+  "word": "similar",
+  "phonetic": "",
+  "meaning": "相似的",
+  "group": 164,
+  "pos": "adj.",
+  "example": "The wanted to have a similar activity in the UK.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1640,
+  "word": "whatever",
+  "phonetic": "",
+  "meaning": "无论什么",
+  "group": 164,
+  "pos": "adv.",
+  "example": "There are people around whatever time it is.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1641,
+  "word": "parking",
+  "phonetic": "",
+  "meaning": "停车",
+  "group": 165,
+  "pos": "n.",
+  "example": "There is no enough space for parking.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1642,
+  "word": "go wrong",
+  "phonetic": "",
+  "meaning": "出错",
+  "group": 165,
+  "pos": "v.",
+  "example": "I think of everything that might go wrong.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1643,
+  "word": "instruction",
+  "phonetic": "",
+  "meaning": "说明",
+  "group": 165,
+  "pos": "n.",
+  "example": "Which school provides extra cooking instruction on the internet?",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1644,
+  "word": "grateful",
+  "phonetic": "",
+  "meaning": "感激的",
+  "group": 165,
+  "pos": "adj.",
+  "example": "I'm grateful that there are people like Malala who make a real difference in the world.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1645,
+  "word": "education",
+  "phonetic": "",
+  "meaning": "教育",
+  "group": 165,
+  "pos": "n.",
+  "example": "Education is the only solution.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1646,
+  "word": "solution",
+  "phonetic": "",
+  "meaning": "解决办法",
+  "group": 165,
+  "pos": "n.",
+  "example": "Education is the only solution.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1647,
+  "word": "environment",
+  "phonetic": "",
+  "meaning": "环境",
+  "group": 165,
+  "pos": "n.",
+  "example": "This is why plastic is bad for the environment.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1648,
+  "word": "hopefully",
+  "phonetic": "",
+  "meaning": "希望",
+  "group": 165,
+  "pos": "adv.",
+  "example": "Hopefully, that solution will work.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1649,
+  "word": "normally",
+  "phonetic": "",
+  "meaning": "通常",
+  "group": 165,
+  "pos": "adv.",
+  "example": "The teacher loves museum, that's where we normally go on trips.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1650,
+  "word": "recognise",
+  "phonetic": "",
+  "meaning": "认识",
+  "group": 165,
+  "pos": "v.",
+  "example": "I certainly recognise the main actor, that's Mark Smith.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1651,
+  "word": "unbelievable",
+  "phonetic": "",
+  "meaning": "难以置信的",
+  "group": 166,
+  "pos": "adj.",
+  "example": "I've got so much homework, it's unbelievable!",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1652,
+  "word": "low in sugar",
+  "phonetic": "",
+  "meaning": "低糖的",
+  "group": 166,
+  "pos": "adj.",
+  "example": "This can is low in sugar.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1653,
+  "word": "milliliter",
+  "phonetic": "",
+  "meaning": "毫升",
+  "group": 166,
+  "pos": "n.",
+  "example": "How many grammes in a hundred of milliliters of lemonade?",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1654,
+  "word": "continent",
+  "phonetic": "",
+  "meaning": "洲",
+  "group": 166,
+  "pos": "n.",
+  "example": "The city is actually in two continents ,Europe and Asia.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1655,
+  "word": "review",
+  "phonetic": "",
+  "meaning": "评论文章",
+  "group": 166,
+  "pos": "n.",
+  "example": "What is Amina saying in this review?",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1656,
+  "word": "selection",
+  "phonetic": "",
+  "meaning": "选择",
+  "group": 166,
+  "pos": "n.",
+  "example": "The cafe offers wide selection of food.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1657,
+  "word": "Europe",
+  "phonetic": "",
+  "meaning": "欧洲",
+  "group": 166,
+  "pos": "n.",
+  "example": "There are many countries in Europe.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1658,
+  "word": "Asia",
+  "phonetic": "",
+  "meaning": "亚洲",
+  "group": 166,
+  "pos": "n.",
+  "example": "Asia is the biggest continent in the world.",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1659,
+  "word": "character",
+  "phonetic": "",
+  "meaning": "角色",
+  "group": 166,
+  "pos": "n.",
+  "example": "which film has one actor playing two different characters?",
+  "theme": [],
+  "source": [
+   "core"
+  ]
+ },
+ {
+  "id": 1660,
+  "word": "yogurt",
+  "phonetic": "",
+  "meaning": "酸奶",
+  "group": 166,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1661,
+  "word": "fry",
+  "phonetic": "",
+  "meaning": "煎",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1662,
+  "word": "chip",
+  "phonetic": "",
+  "meaning": "薯条",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "1.Food and drinks 食物和饮料"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1663,
+  "word": "helmet",
+  "phonetic": "",
+  "meaning": "头盔",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1664,
+  "word": "score",
+  "phonetic": "",
+  "meaning": "得分",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1665,
+  "word": "sports center",
+  "phonetic": "",
+  "meaning": "运动中心",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "3.sports and health 运动和健康"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1666,
+  "word": "city center",
+  "phonetic": "",
+  "meaning": "市中心",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "未分类地点自然"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1667,
+  "word": "favorite",
+  "phonetic": "",
+  "meaning": "最喜欢的",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "未分类形容词与日常"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1668,
+  "word": "pop music",
+  "phonetic": "",
+  "meaning": "流行音乐",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "7.Hobbies 兴趣爱好"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1669,
+  "word": "Monday",
+  "phonetic": "",
+  "meaning": "周一",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1670,
+  "word": "Tuesday",
+  "phonetic": "",
+  "meaning": "周二",
+  "group": 167,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1671,
+  "word": "Wednesday",
+  "phonetic": "",
+  "meaning": "周三",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1672,
+  "word": "Thursday",
+  "phonetic": "",
+  "meaning": "周四",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1673,
+  "word": "Friday",
+  "phonetic": "",
+  "meaning": "周五",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1674,
+  "word": "Saturday",
+  "phonetic": "",
+  "meaning": "周六",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1675,
+  "word": "Sunday",
+  "phonetic": "",
+  "meaning": "周日",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1676,
+  "word": "January",
+  "phonetic": "",
+  "meaning": "一月",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1677,
+  "word": "February",
+  "phonetic": "",
+  "meaning": "二月",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1678,
+  "word": "March",
+  "phonetic": "",
+  "meaning": "三月",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1679,
+  "word": "April",
+  "phonetic": "",
+  "meaning": "四月",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1680,
+  "word": "June",
+  "phonetic": "",
+  "meaning": "六月",
+  "group": 168,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1681,
+  "word": "July",
+  "phonetic": "",
+  "meaning": "七月",
+  "group": 169,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1682,
+  "word": "August",
+  "phonetic": "",
+  "meaning": "八月",
+  "group": 169,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1683,
+  "word": "September",
+  "phonetic": "",
+  "meaning": "九月",
+  "group": 169,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1684,
+  "word": "October",
+  "phonetic": "",
+  "meaning": "十月",
+  "group": 169,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1685,
+  "word": "November",
+  "phonetic": "",
+  "meaning": "十一月",
+  "group": 169,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1686,
+  "word": "December",
+  "phonetic": "",
+  "meaning": "十二月",
+  "group": 169,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "9.Time 时间"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1687,
+  "word": "robot",
+  "phonetic": "",
+  "meaning": "机器人",
+  "group": 169,
+  "pos": "",
+  "example": "",
+  "theme": [
+   "10.Communication and Technology"
+  ],
+  "source": [
+   "theme"
+  ]
+ },
+ {
+  "id": 1688,
+  "word": "...so that...",
+  "phonetic": "",
+  "meaning": "因此，以便，以至于",
+  "group": 170,
+  "pos": "phrase",
+  "example": "You have to whistle so that the other pirates know you're there.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1689,
+  "word": "a group of",
+  "phonetic": "",
+  "meaning": "一群",
+  "group": 170,
+  "pos": "phrase",
+  "example": "Hawaii is a group of islands in the Pacific.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1690,
+  "word": "a lot of",
+  "phonetic": "",
+  "meaning": "很多",
+  "group": 170,
+  "pos": "phrase",
+  "example": "There are a lot of stars in the sky.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1691,
+  "word": "adj (形容词)+enough",
+  "phonetic": "",
+  "meaning": "足够（怎么样）",
+  "group": 170,
+  "pos": "phrase",
+  "example": "She is old enough to drive cars.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1692,
+  "word": "answer to",
+  "phonetic": "",
+  "meaning": "...的答案",
+  "group": 170,
+  "pos": "phrase",
+  "example": "How do you know the answers to so many questions?",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1693,
+  "word": "around the world=all over the world",
+  "phonetic": "",
+  "meaning": "全世界",
+  "group": 170,
+  "pos": "phrase",
+  "example": "",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1694,
+  "word": "as usual",
+  "phonetic": "",
+  "meaning": "和往常一样",
+  "group": 170,
+  "pos": "phrase",
+  "example": "The class time will be at 9 a.m as usual.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1695,
+  "word": "as+adj原级+as",
+  "phonetic": "",
+  "meaning": "和...一样",
+  "group": 170,
+  "pos": "phrase",
+  "example": "Tom is as tall as Jerry.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1696,
+  "word": "ask sb to do sth",
+  "phonetic": "",
+  "meaning": "要求某人做某事",
+  "group": 170,
+  "pos": "phrase",
+  "example": "They sent me an email asking me to be on the show.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1697,
+  "word": "at the same time",
+  "phonetic": "",
+  "meaning": "同时",
+  "group": 170,
+  "pos": "phrase",
+  "example": "If you buy two pizzas at the same time, you will get the third one for free.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1698,
+  "word": "at least",
+  "phonetic": "",
+  "meaning": "至少",
+  "group": 171,
+  "pos": "phrase",
+  "example": "I spend at least 2 hours a day learning English.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1699,
+  "word": "as soon as",
+  "phonetic": "",
+  "meaning": "一...就...",
+  "group": 171,
+  "pos": "phrase",
+  "example": "Please tell me as soon as you come back.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1700,
+  "word": "as much as",
+  "phonetic": "",
+  "meaning": "和...一样多",
+  "group": 171,
+  "pos": "phrase",
+  "example": "I love ice cream as much as I love chocolate.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1701,
+  "word": "be afraid of",
+  "phonetic": "",
+  "meaning": "害怕",
+  "group": 171,
+  "pos": "phrase",
+  "example": "I was afraid of being on the stage at the beginning.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1702,
+  "word": "be different from",
+  "phonetic": "",
+  "meaning": "与...不同",
+  "group": 171,
+  "pos": "phrase",
+  "example": "Sam's life has been very different from most children's",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1703,
+  "word": "be good at sth/doing sth.",
+  "phonetic": "",
+  "meaning": "擅长某事；擅长做某事",
+  "group": 171,
+  "pos": "phrase",
+  "example": "His grandma was very good at cooking.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1704,
+  "word": "be interested in...",
+  "phonetic": "",
+  "meaning": "对...感兴趣",
+  "group": 171,
+  "pos": "phrase",
+  "example": "A lot of people were interested in watching comedies.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1705,
+  "word": "be late for sth.",
+  "phonetic": "",
+  "meaning": "做某事迟到",
+  "group": 171,
+  "pos": "phrase",
+  "example": "You mustn't be late for your meals.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1706,
+  "word": "be on the show",
+  "phonetic": "",
+  "meaning": "上节目",
+  "group": 171,
+  "pos": "phrase",
+  "example": "Why do you want to be on this show?",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1707,
+  "word": "be sold",
+  "phonetic": "",
+  "meaning": "被售出",
+  "group": 171,
+  "pos": "phrase",
+  "example": "They were all sold in less than two hours",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1708,
+  "word": "be worried about...=worry about...",
+  "phonetic": "",
+  "meaning": "担心...",
+  "group": 172,
+  "pos": "phrase",
+  "example": "I am worried about the exam next week.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1709,
+  "word": "by the age of",
+  "phonetic": "",
+  "meaning": "到几岁的时候",
+  "group": 172,
+  "pos": "phrase",
+  "example": "and by the age of 13 , she has already made a million dollars.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1710,
+  "word": "by the sea",
+  "phonetic": "",
+  "meaning": "在海边",
+  "group": 172,
+  "pos": "phrase",
+  "example": "Many people enjoy the life by the sea.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1711,
+  "word": "continue to do sth.",
+  "phonetic": "",
+  "meaning": "继续做某事",
+  "group": 172,
+  "pos": "phrase",
+  "example": "After that, she continued to run very quickly.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1712,
+  "word": "close down",
+  "phonetic": "",
+  "meaning": "关门",
+  "group": 172,
+  "pos": "phrase",
+  "example": "He bought things from cinemas which were closing down.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1713,
+  "word": "decide to do sth",
+  "phonetic": "",
+  "meaning": "决定做某事",
+  "group": 172,
+  "pos": "phrase",
+  "example": "They decided to change his career.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1714,
+  "word": "don't have to do sth.",
+  "phonetic": "",
+  "meaning": "不必做某事",
+  "group": 172,
+  "pos": "phrase",
+  "example": "You don't have to eat all your food.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1715,
+  "word": "enough + n(名词)",
+  "phonetic": "",
+  "meaning": "足够的...(不可数名词/可数名词复数)",
+  "group": 172,
+  "pos": "phrase",
+  "example": "There is no enough water.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1716,
+  "word": "follow the rules/orders",
+  "phonetic": "",
+  "meaning": "遵循规则/听从命令",
+  "group": 172,
+  "pos": "phrase",
+  "example": "You have to follow my orders all the time.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1717,
+  "word": "for example",
+  "phonetic": "",
+  "meaning": "比如，例如",
+  "group": 172,
+  "pos": "phrase",
+  "example": "For example, the whale has a long tail.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1718,
+  "word": "forget doing sth",
+  "phonetic": "",
+  "meaning": "忘记已经做的事",
+  "group": 173,
+  "pos": "phrase",
+  "example": "I forget putting my keys in the bag. I can't find it now.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1719,
+  "word": "forget to do sth",
+  "phonetic": "",
+  "meaning": "忘记要做某事",
+  "group": 173,
+  "pos": "phrase",
+  "example": "I forgot to hand in my homework.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1720,
+  "word": "get+adj",
+  "phonetic": "",
+  "meaning": "变得...",
+  "group": 173,
+  "pos": "phrase",
+  "example": "It's raining and you'll get very wet.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1721,
+  "word": "go for walks=go for a walk",
+  "phonetic": "",
+  "meaning": "散步",
+  "group": 173,
+  "pos": "phrase",
+  "example": "",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1722,
+  "word": "work hard",
+  "phonetic": "",
+  "meaning": "努力工作",
+  "group": 173,
+  "pos": "phrase",
+  "example": "She works very hard for the exam.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1723,
+  "word": "have been to...",
+  "phonetic": "",
+  "meaning": "过去了...",
+  "group": 173,
+  "pos": "phrase",
+  "example": "I have been to France and South Africa this summer.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1724,
+  "word": "hope to do sth",
+  "phonetic": "",
+  "meaning": "希望做某事",
+  "group": 173,
+  "pos": "phrase",
+  "example": "The boys hoped to become rich.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1725,
+  "word": "in the world",
+  "phonetic": "",
+  "meaning": "在世界上",
+  "group": 173,
+  "pos": "phrase",
+  "example": "They found some of the best paintings in the world.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1726,
+  "word": "invite sb. to do sht",
+  "phonetic": "",
+  "meaning": "邀请某人做某事",
+  "group": 173,
+  "pos": "phrase",
+  "example": "She invited me to be on the show.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1727,
+  "word": "It takes sb+时+to do",
+  "phonetic": "",
+  "meaning": "做...花费...",
+  "group": 173,
+  "pos": "phrase",
+  "example": "It takes me about 10 minutes to get to school.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1728,
+  "word": "It's time for sb to do sth",
+  "phonetic": "",
+  "meaning": "是某人做...的时候了",
+  "group": 174,
+  "pos": "phrase",
+  "example": "It's time for dinner.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1729,
+  "word": "It's+adj. (for sb. ) +to do sth.",
+  "phonetic": "",
+  "meaning": "(对某人来说)做某事是很...的.",
+  "group": 174,
+  "pos": "phrase",
+  "example": "It's very hard to see when it's very foggy.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1730,
+  "word": "keep doing sth",
+  "phonetic": "",
+  "meaning": "一直做某事",
+  "group": 174,
+  "pos": "phrase",
+  "example": "You must keep practising if you want to win.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1731,
+  "word": "less than",
+  "phonetic": "",
+  "meaning": "少于",
+  "group": 174,
+  "pos": "phrase",
+  "example": "They were all sold in less than 5 minutes.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1732,
+  "word": "look for sth",
+  "phonetic": "",
+  "meaning": "寻找...",
+  "group": 174,
+  "pos": "phrase",
+  "example": "She is perfect for you if you're looking for a teacher.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1733,
+  "word": "look forward to doing",
+  "phonetic": "",
+  "meaning": "期待...",
+  "group": 174,
+  "pos": "phrase",
+  "example": "I am looking forward to seeing you.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1734,
+  "word": "least favorite",
+  "phonetic": "",
+  "meaning": "最不喜欢",
+  "group": 174,
+  "pos": "phrase",
+  "example": "Broccoli is his least favorite vegetable.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1735,
+  "word": "not...any more",
+  "phonetic": "",
+  "meaning": "不再...",
+  "group": 174,
+  "pos": "phrase",
+  "example": "Which museum has some furniture which wasn't needed any more?",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1736,
+  "word": "make A from B",
+  "phonetic": "",
+  "meaning": "用B做成A",
+  "group": 174,
+  "pos": "phrase",
+  "example": "She started making necklaces from bottle tops.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1737,
+  "word": "more than",
+  "phonetic": "",
+  "meaning": "多余，超过",
+  "group": 174,
+  "pos": "phrase",
+  "example": "There are more than 20 people in the room.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1738,
+  "word": "of one's age",
+  "phonetic": "",
+  "meaning": "某人的年纪",
+  "group": 175,
+  "pos": "phrase",
+  "example": "He is an amazing artist for someone of his age.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1739,
+  "word": "on one's own=by oneself",
+  "phonetic": "",
+  "meaning": "某人自己",
+  "group": 175,
+  "pos": "phrase",
+  "example": "He is a nice old man who lives on his own.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1740,
+  "word": "once/twice/three times a day",
+  "phonetic": "",
+  "meaning": "一天一、二、三次",
+  "group": 175,
+  "pos": "phrase",
+  "example": "I drink milk once/twice/three times a day.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1741,
+  "word": "one of the+ 最高级+复数",
+  "phonetic": "",
+  "meaning": "最...之一",
+  "group": 175,
+  "pos": "phrase",
+  "example": "He's one of the richest young people in our country.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1742,
+  "word": "one of+ 可数名词复数",
+  "phonetic": "",
+  "meaning": "...之一",
+  "group": 175,
+  "pos": "phrase",
+  "example": "It's one of the 50 states of the USA.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1743,
+  "word": "one ...the other",
+  "phonetic": "",
+  "meaning": "一个 ... 另一个",
+  "group": 175,
+  "pos": "phrase",
+  "example": "",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1744,
+  "word": "receive sth. from sb.",
+  "phonetic": "",
+  "meaning": "从...收到...",
+  "group": 175,
+  "pos": "phrase",
+  "example": "We receive lots of emails from students.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1745,
+  "word": "run after sth",
+  "phonetic": "",
+  "meaning": "字面含义：在 ... 后面跑；",
+  "group": 175,
+  "pos": "phrase",
+  "example": "He saw a rabbit and began to run after it.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1746,
+  "word": "sb. + pay (+钱+) for sth.",
+  "phonetic": "",
+  "meaning": "为...付钱",
+  "group": 175,
+  "pos": "phrase",
+  "example": "You need to pay for the entry.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1747,
+  "word": "sb.+spend+ 时间/钱+on sth. /(in) doing",
+  "phonetic": "",
+  "meaning": "人...花费...",
+  "group": 175,
+  "pos": "phrase",
+  "example": "I spend one hour on doing my homework every day.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1748,
+  "word": "start one's company",
+  "phonetic": "",
+  "meaning": "创业",
+  "group": 176,
+  "pos": "phrase",
+  "example": "Tom decided to start his own company",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1749,
+  "word": "stay at home",
+  "phonetic": "",
+  "meaning": "待在家里",
+  "group": 176,
+  "pos": "phrase",
+  "example": "It's raining outside, you'd better stay at home.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1750,
+  "word": "stay in bed",
+  "phonetic": "",
+  "meaning": "卧床休息",
+  "group": 176,
+  "pos": "phrase",
+  "example": "She was sick and she stayed in bed for a few days.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1751,
+  "word": "steal sth from sb.",
+  "phonetic": "",
+  "meaning": "从某人那儿偷某物",
+  "group": 176,
+  "pos": "phrase",
+  "example": "You mustn't steal food from others.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1752,
+  "word": "talk about sth",
+  "phonetic": "",
+  "meaning": "谈论（关于）",
+  "group": 176,
+  "pos": "phrase",
+  "example": "...that everyone in their village talk about.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1753,
+  "word": "teach sb to do sth.",
+  "phonetic": "",
+  "meaning": "教某人做某事",
+  "group": 176,
+  "pos": "phrase",
+  "example": "She also teaches teenagers to surf.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1754,
+  "word": "what if",
+  "phonetic": "",
+  "meaning": "倘若...",
+  "group": 176,
+  "pos": "phrase",
+  "example": "What if they don't have anything to talk about?",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1755,
+  "word": "turn down",
+  "phonetic": "",
+  "meaning": "调低",
+  "group": 176,
+  "pos": "phrase",
+  "example": "Let's ask Dad to turn down the heating in our room.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1756,
+  "word": "very kind of you",
+  "phonetic": "",
+  "meaning": "你真好",
+  "group": 176,
+  "pos": "phrase",
+  "example": "That's very kind of you.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1757,
+  "word": "what to do",
+  "phonetic": "",
+  "meaning": "要做什么",
+  "group": 176,
+  "pos": "phrase",
+  "example": "I don't know what to do next.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1758,
+  "word": "not long before",
+  "phonetic": "",
+  "meaning": "不久以后",
+  "group": 177,
+  "pos": "phrase",
+  "example": "It wasn't long before she became very rich.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1759,
+  "word": "over the years",
+  "phonetic": "",
+  "meaning": "这么多年来",
+  "group": 177,
+  "pos": "phrase",
+  "example": "There were many famous students over the years.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1760,
+  "word": "catch the ferry",
+  "phonetic": "",
+  "meaning": "搭渡船",
+  "group": 177,
+  "pos": "phrase",
+  "example": "He catches the ferry to school every day.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1761,
+  "word": "stay the night",
+  "phonetic": "",
+  "meaning": "过夜",
+  "group": 177,
+  "pos": "phrase",
+  "example": "He sometimes stays the night at his friend's home.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1762,
+  "word": "a long way",
+  "phonetic": "",
+  "meaning": "很长一段路",
+  "group": 177,
+  "pos": "phrase",
+  "example": "He has to take a long way to school each day.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1763,
+  "word": "at that time",
+  "phonetic": "",
+  "meaning": "那个时候",
+  "group": 177,
+  "pos": "phrase",
+  "example": "At that time in UK, nobody was interested in marathons.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1764,
+  "word": "be successful at",
+  "phonetic": "",
+  "meaning": "在...成功",
+  "group": 177,
+  "pos": "phrase",
+  "example": "He was successful at mountain climbing.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1765,
+  "word": "is called",
+  "phonetic": "",
+  "meaning": "被称为",
+  "group": 177,
+  "pos": "phrase",
+  "example": "The camels are called \"The ship of desert.\"",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1766,
+  "word": "the same age as..",
+  "phonetic": "",
+  "meaning": "和...一样年纪",
+  "group": 177,
+  "pos": "phrase",
+  "example": "He is the same age as you.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1767,
+  "word": "fill ... with...",
+  "phonetic": "",
+  "meaning": "用...填满",
+  "group": 177,
+  "pos": "phrase",
+  "example": "They fill the shelves with the books.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1768,
+  "word": "these days",
+  "phonetic": "",
+  "meaning": "现在",
+  "group": 178,
+  "pos": "phrase",
+  "example": "He is not famous these days.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1769,
+  "word": "a big fan of",
+  "phonetic": "",
+  "meaning": "...的粉丝",
+  "group": 178,
+  "pos": "phrase",
+  "example": "He is a big fan of basketball.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1770,
+  "word": "at the moment",
+  "phonetic": "",
+  "meaning": "现在",
+  "group": 178,
+  "pos": "phrase",
+  "example": "I am away at the moment.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1771,
+  "word": "In fact",
+  "phonetic": "",
+  "meaning": "实际上",
+  "group": 178,
+  "pos": "phrase",
+  "example": "",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1772,
+  "word": "double room",
+  "phonetic": "",
+  "meaning": "双人间",
+  "group": 178,
+  "pos": "phrase",
+  "example": "There is a new double room available to rent.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1773,
+  "word": "full price",
+  "phonetic": "",
+  "meaning": "原价",
+  "group": 178,
+  "pos": "phrase",
+  "example": "You can only buy it in full price..",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1774,
+  "word": "special price",
+  "phonetic": "",
+  "meaning": "特价",
+  "group": 178,
+  "pos": "phrase",
+  "example": "There is special price on fruit this week.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1775,
+  "word": "according to",
+  "phonetic": "",
+  "meaning": "根据",
+  "group": 178,
+  "pos": "phrase",
+  "example": "According to the rules, you can't leave now.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1776,
+  "word": "at the beginning of",
+  "phonetic": "",
+  "meaning": "在...的开始",
+  "group": 178,
+  "pos": "phrase",
+  "example": "He is very afraid at the beginning of the game.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1777,
+  "word": "at the end of",
+  "phonetic": "",
+  "meaning": "在...的结束",
+  "group": 178,
+  "pos": "phrase",
+  "example": "At the end of the match, his team won.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1778,
+  "word": "both of",
+  "phonetic": "",
+  "meaning": "两者都",
+  "group": 179,
+  "pos": "phrase",
+  "example": "Both of us like reading books.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1779,
+  "word": "due to",
+  "phonetic": "",
+  "meaning": "由于",
+  "group": 179,
+  "pos": "phrase",
+  "example": "He is late for school due to the bad traffic.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1780,
+  "word": "in addition to",
+  "phonetic": "",
+  "meaning": "另外",
+  "group": 179,
+  "pos": "phrase",
+  "example": "In addition to, you have to go back home on time.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1781,
+  "word": "in order to",
+  "phonetic": "",
+  "meaning": "为了",
+  "group": 179,
+  "pos": "phrase",
+  "example": "In order to get fit,you need to do more exercise.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1782,
+  "word": "such as",
+  "phonetic": "",
+  "meaning": "例如",
+  "group": 179,
+  "pos": "phrase",
+  "example": "You need to eat more healthy food, such as fish and vegetables.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1783,
+  "word": "too...to..",
+  "phonetic": "",
+  "meaning": "太...而不能...",
+  "group": 179,
+  "pos": "phrase",
+  "example": "She is too tired to move.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1784,
+  "word": "above all",
+  "phonetic": "",
+  "meaning": "首先",
+  "group": 179,
+  "pos": "phrase",
+  "example": "Above all, you need to tidy up your room.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1785,
+  "word": "as a result",
+  "phonetic": "",
+  "meaning": "因此",
+  "group": 179,
+  "pos": "phrase",
+  "example": "As a result, they didn't go to school on time.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1786,
+  "word": "by oneself",
+  "phonetic": "",
+  "meaning": "某人自己",
+  "group": 179,
+  "pos": "phrase",
+  "example": "He often goes to school by himself.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1787,
+  "word": "to one's surprise",
+  "phonetic": "",
+  "meaning": "令某人惊讶地是",
+  "group": 179,
+  "pos": "phrase",
+  "example": "To my surprise, we won the competition at the end.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1788,
+  "word": "allow sb. to do",
+  "phonetic": "",
+  "meaning": "允许做...",
+  "group": 180,
+  "pos": "phrase",
+  "example": "My mother allows me to go to school by myself.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1789,
+  "word": "be famous for",
+  "phonetic": "",
+  "meaning": "因为...而有名",
+  "group": 180,
+  "pos": "phrase",
+  "example": "He is famous for his amazing skills.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1790,
+  "word": "be proud of",
+  "phonetic": "",
+  "meaning": "因为...感到骄傲",
+  "group": 180,
+  "pos": "phrase",
+  "example": "My mother is proud of me.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1791,
+  "word": "be tired of",
+  "phonetic": "",
+  "meaning": "做...很累",
+  "group": 180,
+  "pos": "phrase",
+  "example": "I am tired of reading and writing.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1792,
+  "word": "belong to",
+  "phonetic": "",
+  "meaning": "属于",
+  "group": 180,
+  "pos": "phrase",
+  "example": "This pen belongs to my classmate.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1793,
+  "word": "can't help doing",
+  "phonetic": "",
+  "meaning": "情不自禁做...",
+  "group": 180,
+  "pos": "phrase",
+  "example": "I can't help laughing because it's so funny.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1794,
+  "word": "can't wait to do",
+  "phonetic": "",
+  "meaning": "迫不及待...",
+  "group": 180,
+  "pos": "phrase",
+  "example": "I can't wait to go swimming with you this weekend.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1795,
+  "word": "deal with",
+  "phonetic": "",
+  "meaning": "处理",
+  "group": 180,
+  "pos": "phrase",
+  "example": "I don't know how to deal with it.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1796,
+  "word": "do well in",
+  "phonetic": "",
+  "meaning": "在...做的好",
+  "group": 180,
+  "pos": "phrase",
+  "example": "He did well in the math exam.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1797,
+  "word": "hand in",
+  "phonetic": "",
+  "meaning": "上交",
+  "group": 180,
+  "pos": "phrase",
+  "example": "I handed in my math homework this morning.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1798,
+  "word": "hear from",
+  "phonetic": "",
+  "meaning": "收到...的来信",
+  "group": 181,
+  "pos": "phrase",
+  "example": "I heard from my friend in France.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1799,
+  "word": "laugh at",
+  "phonetic": "",
+  "meaning": "嘲笑",
+  "group": 181,
+  "pos": "phrase",
+  "example": "Don't laugh at others. It's rude.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1800,
+  "word": "manage to do",
+  "phonetic": "",
+  "meaning": "设法做...",
+  "group": 181,
+  "pos": "phrase",
+  "example": "He managed to go to his dream university.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1801,
+  "word": "offer sb. a lift",
+  "phonetic": "",
+  "meaning": "给某人搭便车",
+  "group": 181,
+  "pos": "phrase",
+  "example": "Can your mum offer me a lift?",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1802,
+  "word": "pick sb. up",
+  "phonetic": "",
+  "meaning": "接某人",
+  "group": 181,
+  "pos": "phrase",
+  "example": "My dad picks me up from my school every day.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1803,
+  "word": "set up",
+  "phonetic": "",
+  "meaning": "设立，成立",
+  "group": 181,
+  "pos": "phrase",
+  "example": "He set up his own company 5 years ago.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1804,
+  "word": "take care of",
+  "phonetic": "",
+  "meaning": "照顾",
+  "group": 181,
+  "pos": "phrase",
+  "example": "You need to take care of yourself.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1805,
+  "word": "be well known",
+  "phonetic": "",
+  "meaning": "著名的",
+  "group": 181,
+  "pos": "phrase",
+  "example": "He is well know all over the world.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1806,
+  "word": "come true",
+  "phonetic": "",
+  "meaning": "实现",
+  "group": 181,
+  "pos": "phrase",
+  "example": "One day, my dream will come ture.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1807,
+  "word": "dress up",
+  "phonetic": "",
+  "meaning": "打扮",
+  "group": 181,
+  "pos": "phrase",
+  "example": "She dressed up before she goes to the party.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1808,
+  "word": "give up",
+  "phonetic": "",
+  "meaning": "放弃",
+  "group": 182,
+  "pos": "phrase",
+  "example": "At the end, he gave up and went back home.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1809,
+  "word": "look up",
+  "phonetic": "",
+  "meaning": "查找",
+  "group": 182,
+  "pos": "phrase",
+  "example": "I have got a new dictionary to look up new words in it.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1810,
+  "word": "make a decision",
+  "phonetic": "",
+  "meaning": "做决定",
+  "group": 182,
+  "pos": "phrase",
+  "example": "He can't make a decision.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1811,
+  "word": "make progress",
+  "phonetic": "",
+  "meaning": "进步",
+  "group": 182,
+  "pos": "phrase",
+  "example": "I have made progress since I took this course.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1812,
+  "word": "make up one's mind",
+  "phonetic": "",
+  "meaning": "决定",
+  "group": 182,
+  "pos": "phrase",
+  "example": "You have to make up your mind now.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1813,
+  "word": "save money",
+  "phonetic": "",
+  "meaning": "省钱",
+  "group": 182,
+  "pos": "phrase",
+  "example": "you can save money this week.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1814,
+  "word": "take place",
+  "phonetic": "",
+  "meaning": "发生",
+  "group": 182,
+  "pos": "phrase",
+  "example": "This meeting will take place in the hall at 2 p.m.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1815,
+  "word": "a variety of",
+  "phonetic": "",
+  "meaning": "各种各样的",
+  "group": 182,
+  "pos": "phrase",
+  "example": "There are a variety of activities here you can do.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1816,
+  "word": "a wide range of",
+  "phonetic": "",
+  "meaning": "很多种类的",
+  "group": 182,
+  "pos": "phrase",
+  "example": "There are a wide rang of food you can try.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1817,
+  "word": "tell sb sth= tell sth to sb",
+  "phonetic": "",
+  "meaning": "告诉某人某事",
+  "group": 182,
+  "pos": "phrase",
+  "example": "Can you tell dad to pick me up from school?",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1818,
+  "word": "thousands of",
+  "phonetic": "",
+  "meaning": "成千上万的",
+  "group": 183,
+  "pos": "phrase",
+  "example": "There a thousands of bees in the garden.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1819,
+  "word": "the same as",
+  "phonetic": "",
+  "meaning": "和...一样",
+  "group": 183,
+  "pos": "phrase",
+  "example": "Three pizzas cost the same as two.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1820,
+  "word": "wait for",
+  "phonetic": "",
+  "meaning": "等待...",
+  "group": 183,
+  "pos": "phrase",
+  "example": "I have to wait for the bus.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1821,
+  "word": "wait to do",
+  "phonetic": "",
+  "meaning": "等待做 ... ...",
+  "group": 183,
+  "pos": "phrase",
+  "example": "thousands of people are waiting to buy the medicine.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1822,
+  "word": "What's wrong?= What's the matter",
+  "phonetic": "",
+  "meaning": "怎么了？/出什么事了？",
+  "group": 183,
+  "pos": "phrase",
+  "example": "",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1823,
+  "word": "have an appointment",
+  "phonetic": "",
+  "meaning": "和...有预约",
+  "group": 183,
+  "pos": "phrase",
+  "example": "I have an appointment with the doctor tomorrow.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1824,
+  "word": "be away from",
+  "phonetic": "",
+  "meaning": "距离...",
+  "group": 183,
+  "pos": "phrase",
+  "example": "The doctor's surgery is ten minutes away from the hospital.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1825,
+  "word": "chat with/to",
+  "phonetic": "",
+  "meaning": "和...聊天",
+  "group": 183,
+  "pos": "phrase",
+  "example": "I didn't get bored because I was chatting with my friends.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1826,
+  "word": "be excited about",
+  "phonetic": "",
+  "meaning": "对...兴奋",
+  "group": 183,
+  "pos": "phrase",
+  "example": "I'm really excited about sleeping in the tent",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1827,
+  "word": "depend on",
+  "phonetic": "",
+  "meaning": "依靠，取决于",
+  "group": 183,
+  "pos": "phrase",
+  "example": "You can always depend on him to help you.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1828,
+  "word": "look like",
+  "phonetic": "",
+  "meaning": "看起来像",
+  "group": 184,
+  "pos": "phrase",
+  "example": "What does your new teacher look like?",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1829,
+  "word": "turn on/off",
+  "phonetic": "",
+  "meaning": "打开/关闭",
+  "group": 184,
+  "pos": "phrase",
+  "example": "Please turn on the TV. / Turn off the lights before you leave.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1830,
+  "word": "make friends",
+  "phonetic": "",
+  "meaning": "交朋友",
+  "group": 184,
+  "pos": "phrase",
+  "example": "It's easy to make friends at the new school.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1831,
+  "word": "have a good time",
+  "phonetic": "",
+  "meaning": "玩得开心",
+  "group": 184,
+  "pos": "phrase",
+  "example": "We had a good time at the party.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1832,
+  "word": "take photos",
+  "phonetic": "",
+  "meaning": "拍照",
+  "group": 184,
+  "pos": "phrase",
+  "example": "You can't take photos in the museum.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
+ },
+ {
+  "id": 1833,
+  "word": "be full of",
+  "phonetic": "",
+  "meaning": "充满",
+  "group": 184,
+  "pos": "phrase",
+  "example": "The box is full of toys.",
+  "theme": [
+   "常用搭配"
+  ],
+  "source": [
+   "phrase"
+  ],
+  "kind": "phrase"
  }
 ]

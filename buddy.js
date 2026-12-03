@@ -735,9 +735,16 @@ const Buddy = (() => {
     avatar: () => dragonSVG(),
     gameIcon,
     matchPronunciation: (heard, target) => {
-      const homo = sameSound(heard, target);
-      const sc = homo ? 100 : similarity(heard, target);
-      return { ok: homo || sc >= 70, score: sc, homo };
+      const h = normSpeech(heard), t = normSpeech(target);
+      if (!h) return { ok: false, score: 0, homo: false };
+      const homo = sameSound(h, t);
+      let sc = homo ? 100 : similarity(h, t);
+      // 短语：目标里的每个单词都被听到，就算通过
+      const tw = t.split(" ").filter(Boolean);
+      const hw = new Set(h.split(" "));
+      let covered = false;
+      if (tw.length > 1 && tw.every(w => hw.has(w))) { sc = Math.max(sc, 90); covered = true; }
+      return { ok: homo || covered || sc >= 65, score: sc, homo };
     },
   };
 })();

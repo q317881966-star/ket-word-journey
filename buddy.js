@@ -608,11 +608,21 @@ const Buddy = (() => {
       if (!h) return { ok: false, score: 0, homo: false };
       const homo = sameSound(h, t);
       let sc = homo ? 100 : similarity(h, t);
-      // 短语：目标里的每个单词都被听到，就算通过
       const tw = t.split(" ").filter(Boolean);
-      const hw = new Set(h.split(" "));
+      const hTokens = h.split(" ").filter(Boolean);
       let covered = false;
-      if (tw.length > 1 && tw.every(w => hw.has(w))) { sc = Math.max(sc, 90); covered = true; }
+      if (tw.length === 1) {
+        // 单词容错：系统可能听成 "a meat" / "the apple" 这类带杂词的短语
+        for (const tok of hTokens) {
+          if (sameSound(tok, t)) { sc = Math.max(sc, 98); covered = true; break; }
+          const ts = similarity(tok, t);
+          if (ts >= 75) { sc = Math.max(sc, ts); covered = true; }
+        }
+      } else if (tw.length > 1) {
+        // 短语：每个目标词都能在听到的词里高相似度命中
+        const allHit = tw.every(w => hTokens.some(tok => sameSound(tok, w) || similarity(tok, w) >= 78));
+        if (allHit) { sc = Math.max(sc, 92); covered = true; }
+      }
       return { ok: homo || covered || sc >= 65, score: sc, homo };
     },
   };

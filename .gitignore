@@ -4,3 +4,5 @@ data/
 .vercel
 .env*
 .vercel/
+AGENT_BRIEF.md
+*.zip

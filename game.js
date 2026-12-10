@@ -3,7 +3,7 @@ const Game = (() => {
   const MODES = {
     pair:   { name: "单词配对", desc: "英文 ↔ 中文，60 秒", time: 60, icon: "🔤" },
     listen: { name: "听音配对", desc: "听发音 ↔ 中文，75 秒", time: 75, icon: "🔊" },
-    daily:  { name: "每日挑战", desc: "每天固定词组，一天一次", time: 75, icon: "🏆" },
+    daily:  { name: "每日挑战", desc: "每天固定词组 · 本地 7 天榜", time: 75, icon: "🏆" },
   };
   const PAIRS = 6;
   let G = null;
@@ -24,6 +24,14 @@ const Game = (() => {
     const learned = WORDS.filter(w => isLearned(w.id));
     let base = learned.length >= n ? learned : WORDS.slice(0, 24);
     if (mode === "daily") base = learned.length >= n ? learned : WORDS.slice(0, 40);
+    // 同拼写词条（miss / it 等）只保留一条，避免出现两张一模一样的卡片
+    const seenWord = new Set();
+    base = base.filter(w => {
+      const k = (w.word || "").toLowerCase();
+      if (seenWord.has(k)) return false;
+      seenWord.add(k);
+      return true;
+    });
     const short = base.filter(w => w.meaning.length <= 16 && w.word.length <= 20);
     const pool = short.length >= n ? short : base;
     if (mode === "daily") return seededShuffle(pool, dateSeed()).slice(0, n);
@@ -230,7 +238,8 @@ const Game = (() => {
     p.gameDaily.count += 1;
     const full = p.gameDaily.count <= 5;
     let stars = G.matched * 4 + (clear ? 10 + Math.floor(G.time / 3) : 0);
-    if (!full) stars = 5;
+    // 每天前 5 局全额，之后封顶 5 星（0 对仍是 0 星，避免刷星）
+    if (!full) stars = Math.min(stars, 5);
     if (stars > 0) Buddy.addStars(stars);
 
     p.counters.gamePairs = (p.counters.gamePairs || 0) + G.matched;
@@ -268,7 +277,7 @@ const Game = (() => {
         ${mode === "daily" ? `<div class="go-score">${score} 分</div>` : ""}
         <div class="go-stars">⭐ +${stars}</div>
         ${recordText ? `<p class="go-record">${recordText}</p>` : ""}
-        ${!full ? `<p class="fine">今天已经玩了好几局，星星减半啦</p>` : ""}
+        ${!full ? `<p class="fine">今天已经玩了好几局，星星奖励封顶 5 颗啦</p>` : ""}
         <button class="btn btn-green btn-block" id="gameAgain">再玩一次</button>
         <button class="btn btn-blue btn-block" id="gameMenuBtn">换一种玩法</button>
         <button class="btn btn-ghost btn-block" id="gameBack">回到首页</button>

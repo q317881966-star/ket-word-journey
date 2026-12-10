@@ -393,11 +393,7 @@ const Buddy = (() => {
     if (currentPage() === "buddy") render();
   }
 
-  /* ---------- 跟读发音评测 ---------- */
-  const SRClass = () => window.SpeechRecognition || window.webkitSpeechRecognition;
-  let mediaRecorder = null, chunks = [], recordedUrl = null;
-  let sr = null;
-
+  /* ---------- 发音相似度（新词卡跟读验证用） ---------- */
   const normSpeech = s => (s || "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
   function levenshtein(a, b) {
     const m = a.length, n = b.length;
@@ -434,183 +430,6 @@ const Buddy = (() => {
     if (!x || !y) return false;
     if (x === y) return true;
     return HOMOPHONES.some(g => g.includes(x) && g.includes(y));
-  }
-  const scoreStars = sc => sc >= 88 ? 5 : sc >= 72 ? 4 : sc >= 55 ? 3 : sc >= 35 ? 2 : 1;
-  const scoreLevel = sc => sc >= 90 ? "great" : sc >= 70 ? "good" : "try";
-  function scorePraise(sc, heard) {
-    if (!heard) return "没听清你说的，嘴巴离麦克风近一点再读一次～";
-    if (sc >= 100) return "完美！和标准音一模一样！";
-    if (sc >= 90) return "太标准了，发音很棒！";
-    if (sc >= 75) return "很棒，已经很接近了！";
-    if (sc >= 55) return "不错，再清楚一点就更好了";
-    if (sc >= 35) return "我听到的是这样，靠近麦克风再试一次吧～";
-    return "可能没听清，慢一点、大声一点再读一次～";
-  }
-
-  /** 跟读奖励：每天最多 30 星，防止刷星 */
-  function rewardSpeech(stars) {
-    const p = DB.profile, t = today();
-    p.counters.speak = (p.counters.speak || 0) + 1;
-    p.speakDaily = p.speakDaily || { date: "", count: 0, stars: 0 };
-    if (p.speakDaily.date !== t) p.speakDaily = { date: t, count: 0, stars: 0 };
-    const canReward = p.speakDaily.stars < 30;
-    if (canReward) { addStars(stars); p.speakDaily.stars += stars; }
-    save();
-    checkAchievements();
-    return canReward ? stars : 0;
-  }
-
-  function showSpeech(word) {
-    const hasSR = !!SRClass();
-    const canRec = !!navigator.mediaDevices?.getUserMedia && !!window.MediaRecorder;
-    if (!hasSR && !canRec) return toast("这台设备不支持语音功能");
-
-    $("#speechPanel")?.remove();
-    const panel = document.createElement("div");
-    panel.id = "speechPanel";
-    panel.className = "speech-panel";
-    panel.innerHTML = `
-      <div class="speech-head">
-        <b>🎤 跟读评测</b>
-        <button class="icon-btn" id="speechClose">✕</button>
-      </div>
-      <div class="speech-word">${esc(word.word)} <small>${esc(word.phonetic)}</small></div>
-      <div class="speech-actions">
-        <button class="btn btn-blue btn-sm" id="speechListen">🔊 听标准音</button>
-        <button class="btn btn-green btn-sm" id="speechRec">${hasSR ? "🎤 按住读" : "🎤 按住录音"}</button>
-      </div>
-      <div class="speech-status" id="speechStatus">${hasSR ? "按住麦克风，清楚地读出这个单词，松开后自动打分" : "按住麦克风读一遍，再回放对比"}</div>
-      <div id="speechResult"></div>
-      <div class="speech-actions" id="speechPlayRow" hidden>
-        <button class="btn btn-ghost btn-sm" id="speechPlay">▶ 回放我的</button>
-        <button class="btn btn-green btn-sm" id="speechGood">👍 读得不错</button>
-        <button class="btn btn-ghost btn-sm" id="speechAgain">🔁 再来</button>
-      </div>`;
-    $("#qbody").appendChild(panel);
-    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
-    const status = $("#speechStatus");
-    const recBtn = $("#speechRec");
-    $("#speechClose").onclick = () => { stopAll(); panel.remove(); };
-    $("#speechListen").onclick = () => playAudio(word.id);
-
-    /* --- 方式一：系统语音识别打分 --- */
-    if (hasSR) {
-      const startSR = () => {
-        try {
-          sr = new (SRClass())();
-        } catch { return fallback(); }
-        sr.lang = "en-GB";
-        sr.interimResults = false;
-        sr.maxAlternatives = 3;
-        let handled = false;
-        sr.onresult = e => {
-          handled = true;
-          const alts = [...e.results[0]].map(r => r.transcript);
-          let best = { t: "", s: -1, homo: false };
-          alts.forEach(t => {
-            const homo = sameSound(t, word.word);
-            const sc = homo ? 100 : similarity(t, word.word);
-            if (sc > best.s) best = { t, s: sc, homo };
-          });
-          showScore(best.t, best.s, best.homo);
-        };
-        sr.onerror = err => {
-          if (handled) return;
-          handled = true;
-          if (err.error === "no-speech") {
-            status.textContent = "没听到声音，靠近麦克风再按一次～";
-          } else {
-            status.textContent = "这次没识别出来，可以再按一次，或者点下面的回放对比";
-            fallback();
-          }
-        };
-        sr.onend = () => { recBtn.textContent = hasSR ? "🎤 按住读" : "🎤 按住录音"; };
-        status.textContent = "正在听…读完松开";
-        recBtn.textContent = "🔴 松开结束";
-        try { sr.start(); } catch { fallback(); }
-      };
-
-      function showScore(heard, score, homo) {
-        const stars = scoreStars(score);
-        const got = rewardSpeech(stars);
-        sfx(score >= 70 ? "ok" : "bad");
-        const starStr = "⭐".repeat(stars) + "☆".repeat(5 - stars);
-        const praise = homo && heard && normSpeech(heard) !== normSpeech(word.word)
-          ? "发音很准！系统听成了同音词 " + esc(heard)
-          : scorePraise(score, heard);
-        $("#speechResult").innerHTML = `
-          <div class="speech-result">
-            <div class="score-stars" data-level="${scoreLevel(score)}">${starStr}</div>
-            <p class="enc">${praise}</p>
-            <p class="said">我听到的是：<b>${heard ? esc(heard) : "（没听清）"}</b></p>
-            <p class="fine">${got ? `获得 ⭐ ${got} 颗星星` : "今天的跟读星星已经拿满啦，明天继续"}</p>
-            <button class="btn btn-blue btn-sm" id="speechRetry">🔁 再读一次</button>
-          </div>`;
-        status.textContent = "";
-        $("#speechRetry").onclick = () => {
-          $("#speechResult").innerHTML = "";
-          status.textContent = "按住麦克风，再读一次";
-        };
-      }
-
-      recBtn.addEventListener("pointerdown", e => { e.preventDefault(); startSR(); });
-      recBtn.addEventListener("pointerup", () => { try { sr?.stop(); } catch {} });
-      recBtn.addEventListener("pointerleave", () => { try { sr?.stop(); } catch {} });
-      return;
-    }
-
-    /* --- 方式二：降级为录音回放 --- */
-    fallback();
-
-    function fallback() {
-      recBtn.textContent = "🎤 按住录音";
-      $("#speechPlayRow").hidden = true;
-      $("#speechAgain").onclick = () => { recordedUrl = null; $("#speechPlayRow").hidden = true; status.textContent = "再按一次麦克风，大胆读出来～"; };
-      $("#speechPlay").onclick = () => {
-        if (!recordedUrl) return;
-        new Audio(recordedUrl).play().catch(() => toast("回放失败"));
-      };
-      $("#speechGood").onclick = () => {
-        const got = rewardSpeech(3);
-        status.textContent = got ? "太棒了！奖励 3 颗星星 ⭐" : "今天的跟读星星已经拿满啦";
-        sfx("ok");
-      };
-      if (recBtn.dataset.bound) return;
-      recBtn.dataset.bound = "1";
-      const start = async (e) => {
-        e.preventDefault();
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          chunks = [];
-          mediaRecorder = new MediaRecorder(stream);
-          mediaRecorder.ondataavailable = ev => ev.data.size && chunks.push(ev.data);
-          mediaRecorder.onstop = () => {
-            stream.getTracks().forEach(t => t.stop());
-            if (!chunks.length) return;
-            const blob = new Blob(chunks, { type: mediaRecorder.mimeType || "audio/webm" });
-            if (recordedUrl) URL.revokeObjectURL(recordedUrl);
-            recordedUrl = URL.createObjectURL(blob);
-            $("#speechPlayRow").hidden = false;
-            status.textContent = "录好啦！回放听听，也可以直接点「读得不错」";
-            recBtn.textContent = "🎤 按住录音";
-          };
-          mediaRecorder.start();
-          recBtn.textContent = "🔴 松开结束";
-          status.textContent = "正在录音…";
-          setTimeout(() => { if (mediaRecorder?.state === "recording") stopAll(); }, 6000);
-        } catch {
-          toast("需要允许麦克风权限");
-        }
-      };
-      recBtn.addEventListener("pointerdown", start);
-      recBtn.addEventListener("pointerup", stopAll);
-      recBtn.addEventListener("pointerleave", stopAll);
-    }
-  }
-  function stopAll() {
-    try { sr?.stop(); } catch {}
-    if (mediaRecorder?.state === "recording") mediaRecorder.stop();
   }
 
   /* ---------- 家长周报 ---------- */
@@ -729,7 +548,7 @@ const Buddy = (() => {
   return {
     init, render, onAnswer, onSessionEnd, checkAchievements,
     chestAvailable, renderChest, openChest,
-    showSpeech, openReport, stage, stageName: s => STAGE_NAME[s],
+    openReport, stage, stageName: s => STAGE_NAME[s],
     line: kind => pickLine(LINES[kind] || LINES.idle),
     name: learnerName, addStars,
     avatar: () => dragonSVG(),

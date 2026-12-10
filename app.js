@@ -68,6 +68,7 @@ function gradeWord(id, q, noAdvance = false) {
   s.lastSeen = t;
   if (q === 0) {
     s.lapses += 1;
+    s.manual = false;                  // 答错后取消「完全掌握」标记，让它重新进入复习
     s.wrong = 2;                       // 进错词本，需答对两次移出
     s.ease = Math.max(1.3, s.ease - 0.2);
     s.interval = 1;
@@ -101,9 +102,9 @@ function recordWrong(id, kind) {
 function dueWords() {
   const t = today();
   return WORDS.filter(w => {
-    if (w.kind === "phrase") return false;
     const s = DB.states[w.id];
-    return s && s.status !== "new" && s.due && s.due <= t;
+    // manual = 手动标记「完全掌握」，不再进入任何到期复习
+    return s && !s.manual && s.status !== "new" && s.due && s.due <= t;
   }).sort((a, b) => DB.states[a.id].due.localeCompare(DB.states[b.id].due));
 }
 function freshWords(n) {
@@ -395,8 +396,8 @@ const SPECIAL_POS = { 3: "recall", 7: "wrong", 10: "intensive" };
 
 function startSpecial(kind, unit) {
   const unitWords = WORDS.filter(w => Math.ceil(w.group / 10) === unit);
-  const learned = unitWords.filter(w => isLearned(w.id));
-  const allWrong = wrongWords();
+  const learned = unitWords.filter(w => isLearned(w.id) && !isManualMastered(w));
+  const allWrong = wrongWords().filter(w => !isManualMastered(w));
   const uniq = arr => [...new Map(arr.map(w => [w.id, w])).values()];
   const t = today();
   const horizon = addDays(t, 2);
@@ -411,16 +412,16 @@ function startSpecial(kind, unit) {
       return st && !st.manual && st.firstSeen && st.firstSeen < t && (!st.due || st.due > t);
     });
     if (!pool.length) pool = learned.filter(w => DB.states[w.id]?.firstSeen && DB.states[w.id].firstSeen < t);
-    if (!pool.length) pool = learned.length ? learned : unitWords;
+    if (!pool.length) pool = learned;
   } else if (kind === "wrong") {
     // 只练错词；错词太少时最多补 5 个，避免变成普通复习
-    pool = allWrong.filter(w => !isManualMastered(w));
+    pool = allWrong;
     qn = Math.min(15, Math.max(8, allWrong.length * 2));
     if (pool.length < qn) {
       const extra = uniq([...dueWords(), ...learned]).filter(w => !pool.some(x => x.id === w.id));
       pool = [...pool, ...extra.slice(0, Math.min(5, qn - pool.length))];
     }
-    if (!pool.length) pool = uniq([...dueWords(), ...learned, ...unitWords]);
+    if (!pool.length) pool = uniq([...dueWords(), ...learned]);
   } else {
     // 强化训练：未来 2 天内到期的词优先，再补错词/已学词
     pool = uniq([...dueWords(), ...WORDS.filter(w => {
@@ -428,7 +429,6 @@ function startSpecial(kind, unit) {
       return st && !st.manual && st.status !== "new" && st.due && st.due > t && st.due <= horizon;
     })]);
     if (pool.length < 15) pool = uniq([...pool, ...allWrong, ...learned]);
-    if (!pool.length) pool = unitWords;
   }
   if (!pool.length) return toast("这一单元还没有可复习的词");
 
@@ -448,44 +448,46 @@ function startSpecial(kind, unit) {
   beginSession(qs, `第 ${unit} 单元 · ${label}`, { special: { kind, unit } });
 }
 
-function gameStation() {
-  return `<div class="game-station">
-    <button data-gmode="pair"><span>🔤</span>配对</button>
-    <button data-gmode="listen"><span>🔊</span>听音</button>
-    <button data-gmode="daily"><span>🏆</span>挑战</button>
-  </div>`;
-}
-
 function renderMap() {
   const map = $("#map");
-  const groups = Math.ceil(WORDS.length / 10);
+  const groups = WORDS.reduce((m, w) => Math.max(m, w.group), 0);
   const cur = WORDS.filter(w => !isLearned(w.id)).reduce((g, w) => Math.min(g, w.group), Infinity);
   const curGroup = cur === Infinity ? null : cur;
+  // 短语组的起始组号与总量从数据推导，避免硬编码 170 后词库一扩就错位
+  const phraseWords = WORDS.filter(w => w.kind === "phrase");
+  const firstPhraseGroup = phraseWords.length
+    ? phraseWords.reduce((g, w) => Math.min(g, w.group), Infinity) : Infinity;
+  const wordCount = WORDS.length - phraseWords.length;
+  const lastWordGroup = WORDS.reduce((m, w) => w.kind === "phrase" ? m : Math.max(m, w.group), 0);
 
   let html = "";
   let stationIdx = 0;
   for (let g = 1; g <= groups; g++) {
-    const isPhraseGroup = g >= 170;
-    if ((g - 1) % 10 === 0) {
-      if (isPhraseGroup) {
-        const pn = Math.floor((g - 170) / 10) + 1;
-        html += `<div class="unit-head u-phrase">
-          <span>常用搭配 ${pn}</span>
-          <small>第 ${(g - 170) * 10 + 1}–${(g - 170) * 10 + 10} 个搭配</small>
-        </div>`;
-      } else {
-        const unit = Math.ceil(g / 10);
-        html += `<div class="unit-head u${(unit - 1) % 5}">
-          <span>第 ${unit} 单元</span>
-          <small>第 ${(g - 1) * 10 + 1}–${Math.min(g * 10, 1690)} 个单词</small>
-        </div>`;
-      }
+    const isPhraseGroup = g >= firstPhraseGroup;
+    const isPhraseBlockStart = isPhraseGroup && (g - firstPhraseGroup) % 10 === 0;
+    const isWordBlockStart = !isPhraseGroup && (g - 1) % 10 === 0;
+    if (isPhraseBlockStart) {
+      const pn = Math.floor((g - firstPhraseGroup) / 10) + 1;
+      const start = (g - firstPhraseGroup) * 10 + 1;
+      const end = Math.min(start + 9, phraseWords.length);
+      html += `<div class="unit-head u-phrase">
+        <span>常用搭配 ${pn}</span>
+        <small>第 ${start}–${end} 个搭配</small>
+      </div>`;
+    } else if (isWordBlockStart) {
+      const unit = Math.ceil(g / 10);
+      const start = (unit - 1) * 100 + 1;
+      const end = Math.min(unit * 100, wordCount);
+      html += `<div class="unit-head u${(unit - 1) % 5}">
+        <span>第 ${unit} 单元</span>
+        <small>第 ${start}–${end} 个单词</small>
+      </div>`;
     }
     const ws = groupWords(g);
     const learned = ws.every(w => isLearned(w.id));
     const anyDue = ws.some(w => {
       const s = DB.states[w.id];
-      return s && s.status !== "new" && s.due && s.due <= today();
+      return s && !s.manual && s.status !== "new" && s.due && s.due <= today();
     });
     const isCur = g === curGroup;
     let cls = "pnode";
@@ -496,17 +498,18 @@ function renderMap() {
     if (isPhraseGroup) cls += " phrase-node";
     const posInUnit = ((g - 1) % 10) + 1;
     const x = Math.round(Math.sin((posInUnit - 1) * 0.7) * 62);
-    let sideBtn = "";
     html += `<div class="path-row">
       <button class="${cls}" data-group="${g}" style="--x:${x}px">
         ${isCur ? `<span class="bubble">${anyDue ? "复习" : "开始"}</span>` : ""}
         ${learned && !anyDue ? "✓" : g}
       </button>
-      ${sideBtn}
     </div>`;
     const unit = Math.ceil(g / 10);
-    if (!isPhraseGroup && SPECIAL_POS[posInUnit]) {
-      const kind = SPECIAL_POS[posInUnit];
+    // 单词不是整 10 组结束时（当前是第 169 组），把第 10 个「强化训练」补在最后一个单词组后
+    const atWordUnitEnd = !isPhraseGroup && g === lastWordGroup;
+    const specialKind = SPECIAL_POS[posInUnit] || (atWordUnitEnd ? "intensive" : null);
+    if (!isPhraseGroup && specialKind) {
+      const kind = specialKind;
       const done = DB.profile.specialDone?.[`${unit}-${kind}`];
       const stat = DB.profile.specialStats?.[`${unit}-${kind}`];
       const tip = stat ? `${SPECIALS[kind].label} · 上次 ${stat.acc}%` : SPECIALS[kind].label;
@@ -546,9 +549,13 @@ $("#map").addEventListener("click", e => {
     startDrill(map[di.dataset.drillImg]); return;
   }
   const sp = e.target.closest("[data-special]");
-  if (sp) { startSpecial(sp.dataset.special, Number(sp.dataset.unit)); return; }
-  const gm = e.target.closest("[data-gmode]");
-  if (gm) { Game.start(gm.dataset.gmode); return; }
+  if (sp) {
+    const unit = Number(sp.dataset.unit);
+    const cur = WORDS.filter(w => !isLearned(w.id)).reduce((g, w) => Math.min(g, w.group), Infinity);
+    const curUnit = cur === Infinity ? Infinity : Math.ceil(cur / 10);
+    if (unit > curUnit) return toast("先完成前面的单元");
+    startSpecial(sp.dataset.special, unit); return;
+  }
   const b = e.target.closest(".pnode");
   if (!b) return;
   const g = Number(b.dataset.group);
@@ -652,7 +659,7 @@ function startDaily() {
   const newW = freshWords(Math.max(0, DB.profile.dailyNew - todayNewDone()));
   const due = dueWords().slice(0, DB.profile.reviewCap);
   if (!newW.length && !due.length) {
-    const review = WORDS.filter(w => isLearned(w.id));
+    const review = WORDS.filter(w => isLearned(w.id) && !isManualMastered(w));
     if (!review.length) return toast("先完成第一关吧");
     return beginSession(shuffle(review).slice(0, 8).map(w => makeReviewQuestion(w)), "自由复习");
   }
@@ -673,7 +680,7 @@ function startGroup(g) {
   beginSession(queue, `第 ${g} 关`, { newIds: ws.map(w => w.id), totalNew: ws.length });
 }
 function startGroupReview(g) {
-  const ws = groupWords(g).map(w => makeReviewQuestion(w));
+  const ws = groupWords(g).filter(w => !isManualMastered(w)).map(w => makeReviewQuestion(w));
   if (!ws.length) return toast("这一关没有可复习的词");
   beginSession(shuffle(ws).slice(0, 12), `第 ${g} 关复习`);
 }
@@ -698,7 +705,7 @@ function startSprint() {
   const horizon = addDays(today(), 3);
   WORDS.forEach(w => {
     const s = DB.states[w.id];
-    if (s && s.status !== "new" && s.due && s.due <= horizon) pool.set(w.id, w);
+    if (s && !s.manual && s.status !== "new" && s.due && s.due <= horizon) pool.set(w.id, w);
   });
   const list = [...pool.values()];
   if (!list.length) return toast("还没有需要冲刺的单词，先学几组吧");
@@ -817,19 +824,15 @@ function renderQuestion() {
     return;
   }
 
-  if (q.kind === "spell" || q.kind === "listenSpell") {
-    const listenMode = q.kind === "listenSpell";
+  if (q.kind === "spell") {
     body.innerHTML = `
-      <p class="q-prompt">${listenMode ? "听发音，拼出这个单词" : "根据释义拼出单词"}</p>
-      ${listenMode
-        ? `<button class="spk-big" data-spk="${q.word.id}">🔊</button>`
-        : `<div class="q-cn">${esc(q.word.meaning)}</div>`}
+      <p class="q-prompt">根据释义拼出单词</p>
+      <div class="q-cn">${esc(q.word.meaning)}</div>
       <div class="spell-wrap">
         <input id="spellInput" class="spell-input" autocomplete="off" autocorrect="off"
                autocapitalize="off" spellcheck="false" placeholder="输入英文单词">
         <div class="spell-hint">${q.word.word.length} 个字母${q.word.word.includes(" ") ? "，含空格" : ""}</div>
       </div>`;
-    if (listenMode) setTimeout(() => playAudio(q.word.id), 250);
     setTimeout(() => { const el = $("#spellInput"); if (el) el.focus(); }, 200);
     $("#spellInput").addEventListener("input", e => {
       check.disabled = !e.target.value.trim();
@@ -914,7 +917,7 @@ $("#checkBtn").addEventListener("click", () => {
 
   const wordId = q.word.id;
   if (!s.firstTry[wordId]) s.firstTry[wordId] = correct;
-  if (q.kind === "spell" || q.kind === "listenSpell") {
+  if (q.kind === "spell") {
     const el = $("#spellInput");
     el.classList.add(correct ? "ok" : "bad");
     el.disabled = true;
@@ -930,7 +933,7 @@ $("#checkBtn").addEventListener("click", () => {
   if (!correct) recordWrong(wordId, q.kind);
   const st = DB.states[wordId];
   const noAdv = !!s.special && st && st.due && st.due > today();
-  gradeWord(wordId, correct ? (s.retried[wordId] ? 1 : ((q.kind === "spell" || q.kind === "listenSpell") ? 2 : 1)) : 0, noAdv);
+  gradeWord(wordId, correct ? (s.retried[wordId] ? 1 : (q.kind === "spell" ? 2 : 1)) : 0, noAdv);
   if (!(s.newIds || []).includes(wordId)) s.reviewed.add(wordId);   // 复习过的不同词数
   if (correct) s.xp += 10; else s.xp += 2;
 
@@ -939,7 +942,7 @@ $("#checkBtn").addEventListener("click", () => {
   if (!correct && !s.retried[wordId]) {
     // 同词最多追加一次重试（换个题型），避免连续答错无限刷题
     s.retried[wordId] = true;
-    const retry = (q.kind === "spell" || q.kind === "listenSpell") ? makeChoice(q.word, "en2cn") : { kind: "spell", word: q.word };
+    const retry = q.kind === "spell" ? makeChoice(q.word, "en2cn") : { kind: "spell", word: q.word };
     s.queue.splice(Math.min(s.i + 2, s.queue.length), 0, retry);
     s.total = s.queue.length;
   }
@@ -1024,7 +1027,7 @@ function renderKnown() {
 }
 
 function isCorrect(q) {
-  if (q.kind === "spell" || q.kind === "listenSpell") return norm($("#spellInput").value) === norm(q.word.word);
+  if (q.kind === "spell") return norm($("#spellInput").value) === norm(q.word.word);
   if (q.kind === "listen" || q.kind === "choice") return session.pick != null && q.opts[session.pick] === q.answer;
   return false;
 }
@@ -1155,18 +1158,23 @@ function cardSpeechVerify(q) {
 }
 
 /* ---------- 结束 ---------- */
+/** 结算一局：XP、当天复习数、连胜统一入账（中途退出也走这里，避免丢 XP） */
+function bankSession(s) {
+  DB.profile.totalXp += s.xp;
+  const d = dayRec();
+  d.xp += s.xp;
+  d.rev += [...s.reviewed].filter(id => !s.newSeen.has(id)).length;
+  if (s.answered > 0) markActive();
+  save(true);
+}
+
 function finishSession() {
   const s = session;
   const acc = s.answered ? Math.round(s.correct / s.answered * 100) : 100;
   const newDone = s.newSeen.size;
   const revDone = [...s.reviewed].filter(id => !s.newSeen.has(id)).length;
 
-  DB.profile.totalXp += s.xp;
-  const d = dayRec();
-  d.xp += s.xp;
-  d.rev += revDone;
-  markActive();
-  save(true);
+  bankSession(s);
 
   $("#resTitle").textContent = s.title === "今日学习" ? "今日打卡完成！" : "训练完成！";
   $("#resXp").textContent = s.xp;
@@ -1201,10 +1209,12 @@ $("#resDone").onclick = () => {
 
 $("#quitBtn").onclick = () => {
   if (!session) return;
-  if (!confirm("确定退出当前学习？已答的题会保留进度。")) return;
+  if (!confirm("确定退出当前学习？已答的题和获得的 XP 会保留。")) return;
+  bankSession(session);
   session = null;
   $("#lesson").classList.remove("open");
   renderHome();
+  toast("进度已保存");
 };
 
 /* ---------- 错词本 ---------- */
@@ -1408,6 +1418,11 @@ $("#importFile").addEventListener("change", e => {
       const data = JSON.parse(r.result);
       if (!data.states || !data.profile) throw new Error("格式不对");
       DB = Object.assign(freshDB(), data);
+      // 旧备份可能缺少后来新增的 profile 字段，与 loadDB 一样补默认值
+      DB.profile = Object.assign(freshDB().profile, data.profile || {});
+      DB.v = 2;
+      Buddy.init();
+      Game.ensureProfile();
       save(true);
       renderHome(); renderSettings();
       toast("进度已导入");
@@ -1419,7 +1434,11 @@ $("#importFile").addEventListener("change", e => {
 $("#resetBtn").onclick = () => {
   if (!confirm("确定清空全部学习进度？此操作不可撤销。")) return;
   if (!confirm("真的确定？建议先导出备份。")) return;
-  DB = freshDB(); save(true);
+  DB = freshDB();
+  // 重置后必须重新补齐伙伴/游戏字段，否则伙伴页、宝箱、答题奖励都会报错
+  Buddy.init();
+  Game.ensureProfile();
+  save(true);
   renderHome(); renderSettings();
   toast("已重置");
 };
@@ -1478,7 +1497,7 @@ async function boot() {
 }
 
 function computeStreak() {
-  // 若中断超过一天，显示 0（不改写历史）
+  // 中断超过一天，当前连胜归零（longest 最长纪录保留）
   const last = DB.profile.lastActive;
   if (!last) return 0;
   if (last === today() || last === addDays(today(), -1)) return DB.profile.streak;

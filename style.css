@@ -655,35 +655,6 @@ h1 { font-weight: 900; letter-spacing: -.02em; }
 .cv-tip { color: var(--ink-2); }
 .cv-ok { color: var(--green-d); }
 .cv-bad { color: var(--red-d); }
-.speech-panel {
-  margin-top: 14px; padding: 16px; border: 2px solid var(--blue); border-radius: 18px;
-  background: var(--blue-l); animation: fadeUp .25s ease both;
-}
-.speech-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.speech-word { font-size: 24px; font-weight: 900; margin-bottom: 12px; }
-.speech-word small { font-size: 15px; color: var(--blue-d); font-weight: 700; margin-left: 8px; }
-.speech-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.speech-actions .btn { flex: 1; min-width: 120px; }
-.speech-status { font-size: 13px; color: var(--ink-2); margin: 12px 0; font-weight: 800; min-height: 18px; }
-.speech-result { text-align: center; margin-top: 4px; }
-.score-badge {
-  width: 98px; height: 98px; border-radius: 50%; display: inline-grid; place-items: center;
-  font-size: 32px; font-weight: 900; background: var(--bg-2); color: var(--ink);
-  animation: pop .45s cubic-bezier(.2,1.6,.4,1);
-}
-.score-badge small { font-size: 12px; font-weight: 800; margin-left: 2px; }
-.score-badge[data-level="great"] { background: var(--green-l); color: var(--green-d); box-shadow: 0 0 0 6px rgba(88,204,2,.15); }
-.score-badge[data-level="good"] { background: var(--blue-l); color: var(--blue-d); box-shadow: 0 0 0 6px rgba(28,176,246,.15); }
-.score-badge[data-level="try"] { background: var(--yellow); color: #6b4d00; }
-.score-stars {
-  font-size: 30px; letter-spacing: 3px; line-height: 1.2; margin: 6px 0 2px;
-  animation: pop .45s cubic-bezier(.2,1.6,.4,1);
-}
-.score-stars[data-level="try"] { filter: grayscale(.15); }
-.speech-result .said { font-size: 15px; color: var(--ink-2); margin: 8px 0 4px; }
-.speech-result .said b { color: var(--ink); }
-.speech-result .enc { font-size: 16px; font-weight: 900; margin: 4px 0 8px; }
-.speech-result .btn { margin: 8px auto 0; }
 
 /* ---------- 家长周报 ---------- */
 .report {

@@ -162,57 +162,9 @@ function markActive() {
   p.longest = Math.max(p.longest, p.streak);
 }
 
-/* ---------- 音频（Web Audio 预解码，iOS 上瞬时启播） ---------- */
+/* ---------- 音频（缓存复用，减少卡顿） ---------- */
 let currentAudio = null;
-let currentBufSrc = null;
 const wordAudioCache = new Map();
-const wordBufCache = new Map();
-const wordBufPending = new Map();
-
-function stopWordAudio() {
-  if (currentBufSrc) {
-    try { currentBufSrc.onended = null; currentBufSrc.stop(); } catch {}
-    currentBufSrc = null;
-  }
-  if (currentAudio) {
-    try { currentAudio.pause(); } catch {}
-    currentAudio = null;
-  }
-}
-/** 必须在用户手势里调用一次，iOS 才允许之后程序化播放 */
-function unlockAudio() {
-  ensureAudio();
-  if (actx && actx.state === "running") {
-    try {
-      const b = actx.createBuffer(1, 1, 22050);
-      const s = actx.createBufferSource();
-      s.buffer = b; s.connect(actx.destination); s.start(0);
-    } catch {}
-  }
-}
-function prefetchAudioBuffer(id) {
-  if (!id || wordBufCache.has(id) || wordBufPending.has(id)) return;
-  const p = fetch(`audio/${id}.mp3`)
-    .then(r => { if (!r.ok) throw new Error("404"); return r.arrayBuffer(); })
-    .then(ab => {
-      ensureAudio();
-      if (!actx) return null;
-      return actx.decodeAudioData(ab.slice(0));
-    })
-    .then(buf => {
-      if (buf) {
-        wordBufCache.set(id, buf);
-        if (wordBufCache.size > 120) {
-          const oldest = wordBufCache.keys().next().value;
-          wordBufCache.delete(oldest);
-        }
-      }
-      return buf;
-    })
-    .catch(() => null)
-    .finally(() => wordBufPending.delete(id));
-  wordBufPending.set(id, p);
-}
 function getWordAudio(id) {
   const key = `audio/${id}.mp3`;
   let a = wordAudioCache.get(key);
@@ -227,40 +179,19 @@ function getWordAudio(id) {
   }
   return a;
 }
-function preloadQueueAudio(all = false) {
+function preloadQueueAudio() {
   if (!session) return;
-  const slice = all ? session.queue : session.queue.slice(session.i, session.i + 6);
-  const ids = new Set();
-  slice.forEach(q => { if (q?.word?.id) ids.add(q.word.id); });
-  ids.forEach(id => { prefetchAudioBuffer(id); getWordAudio(id); });
+  session.queue.slice(session.i + 1, session.i + 5).forEach(q => {
+    if (q?.word) getWordAudio(q.word.id);
+  });
 }
 function playAudio(id, btn, onDone) {
   const w = WORDS.find(x => x.id === id);
   if (!w) return;
-  stopWordAudio();
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
   if (btn) btn.classList.add("playing");
-  let finished = false;
   const done = () => btn && btn.classList.remove("playing");
-  const finish = () => { if (finished) return; finished = true; done(); onDone?.(); };
-
-  // 优先用已解码的 Buffer：启播无网络/解码等待，iPad 上基本即时出声
-  ensureAudio();
-  const buf = wordBufCache.get(id);
-  if (actx && actx.state === "running" && buf) {
-    try {
-      const src = actx.createBufferSource();
-      src.buffer = buf;
-      src.connect(actx.destination);
-      currentBufSrc = src;
-      src.onended = () => { if (currentBufSrc === src) currentBufSrc = null; finish(); };
-      src.start(0);
-      setTimeout(done, 4000);
-      return;
-    } catch {}
-  }
-
-  // 未解码/上下文未解锁：本次用 <audio> 播，同时后台解码下次秒播
-  prefetchAudioBuffer(id);
+  const finish = () => { done(); onDone?.(); };
   const a = getWordAudio(id);
   try { a.currentTime = 0; } catch {}
   currentAudio = a;
@@ -269,32 +200,10 @@ function playAudio(id, btn, onDone) {
   a.play().catch(() => { finish(); speak(w.word); });
   setTimeout(done, 4000);
 }
-let enVoice = null;
-function pickEnVoice() {
-  if (!("speechSynthesis" in window)) return;
-  const vs = speechSynthesis.getVoices();
-  const prefer = [
-    v => /en[-_]GB/i.test(v.lang) && /Daniel|Martha|Arthur|Serena|Premium|Enhanced|Google/i.test(v.name),
-    v => /en[-_]GB/i.test(v.lang),
-    v => /en[-_]US/i.test(v.lang) && /Samantha|Ava|Allison|Premium|Enhanced|Google/i.test(v.name),
-    v => /^en/i.test(v.lang),
-  ];
-  for (const fn of prefer) {
-    const hit = vs.find(fn);
-    if (hit) { enVoice = hit; return; }
-  }
-}
-if ("speechSynthesis" in window) {
-  pickEnVoice();
-  speechSynthesis.addEventListener?.("voiceschanged", pickEnVoice);
-}
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
-  if (!enVoice) pickEnVoice();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = enVoice?.lang || "en-GB";
-  u.rate = .92;
-  if (enVoice) u.voice = enVoice;
+  u.lang = "en-GB"; u.rate = .9;
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
 }
@@ -1073,11 +982,9 @@ function beginSession(queue, title, meta = {}) {
     ...meta,
   };
   $("#lesson").classList.add("open");
-  unlockAudio();                       // 在用户点击开局的这次手势里解锁 iOS 音频
   updateBoostUI();
   updateComboUI();
   $("#result").classList.remove("open");
-  preloadQueueAudio(true);             // 整局音频后台解码，后面每题瞬时出声
   renderQuestion();
 }
 
@@ -1445,7 +1352,6 @@ function showFeedback(ok, q) {
 
 function advance(fromCard, skipped) {
   const s = session;
-  try { cardSR?.abort?.(); } catch {}
   const q = s.queue[s.i];
   if (q.kind === "card" && !s.newSeen.has(q.word.id)) {
     const st = stateOf(q.word.id);
@@ -1472,7 +1378,7 @@ function markDay(correct) {
   save();
 }
 
-/* ---------- 新词卡片语音验证（0 等待开麦 + 实时边说边判） ---------- */
+/* ---------- 新词卡片语音验证 ---------- */
 let cardSR = null;
 function cardSpeechVerify(q) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1483,120 +1389,79 @@ function cardSpeechVerify(q) {
     return advance(true);
   }
   if (!box) return advance(true);
-
-  // 停掉正在播的音频并复用已有识别器，避免扬声器回声与状态残留
-  stopWordAudio();
-  try { cardSR?.abort?.(); } catch {}
   try { cardSR = new SR(); } catch { return advance(true); }
-
   cardSR.lang = "en-GB";
-  cardSR.interimResults = true;
-  cardSR.maxAlternatives = 5;
-
+  cardSR.interimResults = false;
+  cardSR.maxAlternatives = 3;
   let handled = false;
-  let lastHeard = "";
-  let bestHit = { ok: false, score: 0, heard: "" };
-  let guardTimer = null;
-
-  const alive = () => !!session && session.queue[session.i] === q;
-  const cleanup = () => { if (guardTimer) { clearTimeout(guardTimer); guardTimer = null; } };
-  const skip = () => { try { cardSR?.abort?.(); } catch {} advance(true); };
-
-  const passNow = heard => {
-    if (handled) return;
-    handled = true;
-    cleanup();
-    try { cardSR.abort(); } catch {}
-    if (!alive()) return;
-    box.innerHTML = `<span class="cv-ok">✓ ${heard ? "听到：" + esc(heard) : "通过"}，秒过！</span>`;
-    playComboSfx(3);
-    check.disabled = true;
-    setTimeout(() => { if (alive()) advance(true); }, 320);
-  };
-  const failNow = heard => {
-    if (handled) return;
-    handled = true;
-    cleanup();
-    try { cardSR.abort(); } catch {}
-    if (!alive()) return;
-    recordWrong(q.word.id, "pronounce");
-    save();
-    q._srFails = (q._srFails || 0) + 1;
-    if (q._srFails >= 2) {
-      box.innerHTML = `<span class="cv-tip">已跟读练习，点下方按钮直接继续 ›</span>`;
-      q._srSkip = true;                 // 交给 checkBtn 主处理器跳过，避免双 handler
-      check.disabled = false;
-      check.textContent = "继续下一题 ›";
-    } else {
-      box.innerHTML = `<span class="cv-bad">听到「${esc(heard || "没听清")}」，靠近麦克风再读一次</span><br><button type="button" class="cv-skip" id="cardSkipSpeech2">先跳过跟读 ›</button>`;
-      const sk = $("#cardSkipSpeech2");
-      if (sk) sk.onclick = skip;
+  check.disabled = true;
+  check.textContent = "正在听…";
+  box.innerHTML = `<span class="cv-tip">🔊 先听一遍，然后跟着读…</span>`;
+  let started = false;
+  const begin = () => {
+    if (started) return;
+    started = true;
+    if (!session || session.queue[session.i] !== q) return;
+    try {
+      box.innerHTML = `<span class="cv-tip">🎤 正在听，请读出这个单词…</span>`;
+      cardSR.start();
+    } catch {
       check.disabled = false;
       check.textContent = "🎤 再读一次";
     }
-    sfx("bad");
   };
-
-  check.disabled = true;
-  check.textContent = "🔴 正在听…请直接读";
-  box.innerHTML = `<span class="cv-tip">🎤 请读出 <b>${esc(q.word.word)}</b>（可先点 🔊 听一遍）</span>`;
-
+  playAudio(q.word.id, null, begin);
+  setTimeout(begin, 1400);
   cardSR.onresult = e => {
-    if (handled || !alive()) return;
-    const res = e.results[e.results.length - 1];
-    const alts = [...res].map(r => r.transcript).filter(Boolean);
-    if (alts[0]) {
-      lastHeard = alts[0];
-      box.innerHTML = `<span class="cv-tip">🎤 实时听到：<b>${esc(lastHeard)}</b></span>`;
+    handled = true;
+    const alts = [...e.results[0]].map(r => r.transcript).filter(Boolean);
+    const heard = alts[0] || "";
+    const best = alts.map(t => Buddy.matchPronunciation(t, q.word.word)).sort((a, b) => b.score - a.score)[0] || { ok: false };
+    if (best.ok) {
+      box.innerHTML = `<span class="cv-ok">✓ ${heard ? "听到：" + esc(heard) : "通过"}，记住啦！</span>`;
+      if (DB.profile.voice) speakKind("correct"); else sfx("ok");
+      check.disabled = true;
+      setTimeout(() => advance(true), 450);
+    } else {
+      recordWrong(q.word.id, "pronounce");
+      save();
+      q._srFails = (q._srFails || 0) + 1;
+      if (q._srFails >= 2) {
+        box.innerHTML = `<span class="cv-tip">已跟读练习，点下方按钮直接继续 ›</span>`;
+        q._srSkip = true;               // 交给 checkBtn 主处理器跳过，避免两个 handler 同时触发
+        check.disabled = false;
+        check.textContent = "继续下一题 ›";
+      } else {
+        box.innerHTML = `<span class="cv-bad">听到「${esc(heard || "没听清")}」，再读一次吧</span><br><button type="button" class="cv-skip" id="cardSkipSpeech2">先跳过跟读 ›</button>`;
+        const sk = $("#cardSkipSpeech2");
+        if (sk) sk.onclick = () => advance(true);
+        check.disabled = false;
+        check.textContent = "🎤 再读一次";
+      }
+      sfx("bad");
     }
-    for (const t of alts) {
-      const m = Buddy.matchPronunciation(t, q.word.word);
-      if (m.score > bestHit.score) bestHit = { ...m, heard: t };
-      if (m.ok) return passNow(t);
-    }
-    if (res.isFinal) failNow(bestHit.heard || lastHeard);
   };
   cardSR.onerror = err => {
     if (handled) return;
     handled = true;
-    cleanup();
-    if (!alive()) return;
-    const fatal = ["not-allowed", "service-not-allowed", "audio-capture"].includes(err.error);
-    const tip = err.error === "no-speech"
-      ? "没听到声音，靠近麦克风再点一次"
-      : (fatal ? "这台设备暂时无法语音识别，可先跳过" : "这次没识别出来，可再试一次或直接跳过");
-    if (fatal) {
-      q._srSkip = true;
-      toast("语音识别不可用，已切到跳过模式");
+    if (err.error === "no-speech") {
+      box.innerHTML = `<span class="cv-bad">没听到声音，靠近麦克风再点一次</span>`;
+      check.disabled = false;
+      check.textContent = "🎤 再读一次";
+    } else {
+      box.innerHTML = `<span class="cv-bad">这次没识别出来，可以再点一次，或点「跳过」</span>`;
+      check.disabled = false;
+      check.textContent = "🎤 再读一次";
     }
-    box.innerHTML = `<span class="cv-bad">${tip}</span><br><button type="button" class="cv-skip" id="cardSkipSpeechErr">先跳过跟读 ›</button>`;
-    const sk = $("#cardSkipSpeechErr");
-    if (sk) sk.onclick = skip;
-    check.disabled = false;
-    check.textContent = fatal ? "继续下一题 ›" : "🎤 再读一次";
   };
   cardSR.onend = () => {
-    cleanup();
-    if (!alive() || handled) return;
-    if (bestHit.ok) return passNow(bestHit.heard);
-    if (lastHeard) return failNow(lastHeard);
-    box.innerHTML = `<span class="cv-bad">没听到完整声音，再点一次直接读</span><br><button type="button" class="cv-skip" id="cardSkipSpeechEnd">先跳过跟读 ›</button>`;
-    const sk = $("#cardSkipSpeechEnd");
-    if (sk) sk.onclick = skip;
-    check.disabled = false;
-    check.textContent = "🎤 再读一次";
+    if (!handled) {
+      box.innerHTML = `<span class="cv-bad">没有听到完整的单词，再试一次</span>`;
+      check.disabled = false;
+      check.textContent = "🎤 再读一次";
+    }
   };
 
-  try {
-    cardSR.start();
-    guardTimer = setTimeout(() => {
-      if (!handled) { try { cardSR.stop(); } catch {} }
-    }, 4500);
-  } catch {
-    cleanup();
-    check.disabled = false;
-    check.textContent = "🎤 再读一次";
-  }
 }
 
 /* ---------- 结束 ---------- */
@@ -1889,26 +1754,6 @@ $("#voiceOn").addEventListener("change", e => {
 $("#learnerName").addEventListener("input", e => {
   DB.profile.name = e.target.value.trim() || "ZOE";
   save();
-});
-$("#cacheAudioBtn")?.addEventListener("click", async () => {
-  const btn = $("#cacheAudioBtn");
-  if (!btn || btn.disabled) return;
-  const pool = [...wrongWords(), ...dueWords(), ...freshWords(120)];
-  const targets = [...new Map(pool.map(w => [w.id, w])).values()].slice(0, 120);
-  if (!targets.length) return toast("近期音频都已就绪");
-  btn.disabled = true;
-  const total = targets.length;
-  const batchSize = 6;
-  for (let i = 0; i < total; i += batchSize) {
-    const batch = targets.slice(i, i + batchSize);
-    await Promise.all(batch.map(w =>
-      fetch(`audio/${w.id}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)
-    ));
-    btn.textContent = `${Math.min(total, i + batch.length)}/${total}`;
-  }
-  btn.disabled = false;
-  btn.textContent = "已缓存 ✓";
-  toast(`已预缓存 ${total} 个常用单词音频，播放更跟手！`);
 });
 $("#forceUpdate").addEventListener("click", async () => {
   if (!confirm("强制更新会重新下载所有资源，学习进度不会丢失。继续？")) return;

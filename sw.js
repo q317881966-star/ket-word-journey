@@ -1,4 +1,4 @@
-const VERSION = "ket-v53";
+const VERSION = "ket-v54";
 const CORE = [
   "./", "index.html", "style.css", "app.js", "buddy.js", "game.js", "words.json",
   "manifest.webmanifest", "fonts/nunito-latin.woff2",

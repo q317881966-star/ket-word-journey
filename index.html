@@ -41,14 +41,14 @@
     <span class="user-name" id="userName">ZOE</span>
   </button>
   <div class="topbar-stats">
-  <div class="stat" title="连续打卡">
+  <button class="stat stat-btn" id="streakStat" title="连续打卡与冻结卡">
     <svg viewBox="0 0 24 24" class="flame"><path d="M12 2s5 4.5 5 9a5 5 0 0 1-10 0c0-2 .8-3.5 1.7-4.6C9.4 8.2 10 9.5 10 10.5c0-2.6 2-5.6 2-8.5z" fill="#FF9600"/><path d="M12 8s3 2.6 3 5a3 3 0 0 1-6 0c0-1.2.5-2.2 1.2-3 .2.8.6 1.4 1.1 1.7C11.1 10.4 12 9.2 12 8z" fill="#FFC800"/></svg>
     <b id="streakNum">0</b>
-  </div>
-  <div class="stat" title="经验值">
+  </button>
+  <button class="stat stat-btn" id="xpStat" title="经验值与本周段位榜">
     <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="#FFC800"/></svg>
     <b id="xpNum">0</b>
-  </div>
+  </button>
   <div class="stat" title="星星余额">
     <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.8.9-5 4.7 1.3 6.7L12 17.3 6 20.5l1.3-6.7-5-4.7 6.8-.9z" fill="#FFC800"/></svg>
     <b id="masterNum">0</b>
@@ -60,7 +60,9 @@
 
   <!-- 学习页 -->
   <section id="page-home" class="page active">
+    <div id="boostBanner" class="boost-banner" hidden></div>
     <div id="todayBar"></div>
+    <div id="quickHub" class="quick-hub"></div>
     <div id="chest"></div>
     <div id="map" class="path"></div>
   </section>
@@ -193,9 +195,11 @@
 <div id="lesson" class="lesson">
   <header class="lesson-head">
     <button id="quitBtn" class="icon-btn" aria-label="退出">✕</button>
-    <div class="lesson-bar"><i id="lessonBar"></i></div>
+    <div class="lesson-bar" id="lessonBarWrap"><i id="lessonBar"></i></div>
+    <div class="combo-pill" id="lessonCombo" hidden></div>
     <div class="hearts" id="lessonCounter"></div>
   </header>
+  <div id="lessonBoost" class="lesson-boost" hidden></div>
   <div id="qbody" class="qbody"></div>
   <footer class="lesson-foot">
     <div id="feedback" class="feedback"><div class="fb-inner"><b id="fbTitle"></b><span id="fbAnswer"></span></div></div>
@@ -209,13 +213,16 @@
   <div class="res-glow"></div>
   <div class="res-badge">🏆</div>
   <h1 id="resTitle">今日打卡完成！</h1>
+  <div id="resBoostBadge" class="res-boost-tag" hidden></div>
   <div class="res-grid">
     <div><b id="resXp">0</b><span>XP</span></div>
     <div><b id="resAcc">0%</b><span>正确率</span></div>
     <div><b id="resNew">0</b><span>新词</span></div>
     <div><b id="resRev">0</b><span>复习</span></div>
   </div>
+  <div id="resBreakdown" class="res-breakdown"></div>
   <div class="res-streak">🔥 连续打卡 <b id="resStreak">1</b> 天</div>
+  <button id="resMore" class="btn btn-yellow btn-block" hidden>趁 2× XP 再来一局 ⚡</button>
   <button id="resDone" class="btn btn-green btn-block">收下奖励</button>
 </div>
 
@@ -234,6 +241,12 @@
   <div id="gameGrid" class="game-grid"></div>
   <div id="gameOver" class="game-over"></div>
 </div>
+
+<!-- 连胜点火 / 详情弹窗 -->
+<div id="streakModal" class="streak-overlay" hidden></div>
+
+<!-- 每周段位联赛弹窗 -->
+<div id="leagueModal" class="league-overlay" hidden></div>
 
 <div id="toast" class="toast"></div>
 

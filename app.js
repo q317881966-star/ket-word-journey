@@ -29,7 +29,9 @@ function freshDB() {
     profile: {
       streak: 0, longest: 0, lastActive: null, totalXp: 0,
       dailyNew: 10, reviewCap: 80, autoAudio: true,
-      sfx: true, voice: true, cardSpeech: true, theme: "auto", specialDone: {}, specialStats: {}, created: today(),
+      sfx: true, voice: true, cardSpeech: true, theme: "auto", specialDone: {}, specialStats: {},
+      freezes: 1, freezeUsedDate: null, xpBoostUntil: 0, streakCelebratedDate: null,
+      boostDate: null, league: { weekKey: "", tier: 0 }, created: today(),
     },
   };
 }
@@ -39,7 +41,10 @@ function loadDB() {
     if (raw) {
       const db = Object.assign(freshDB(), JSON.parse(raw));
       // 旧版本进度补齐新增设置项
-      db.profile = Object.assign(freshDB().profile, db.profile || {});
+      const defP = freshDB().profile;
+      db.profile = Object.assign(defP, db.profile || {});
+      if (db.profile.freezes == null) db.profile.freezes = 1;
+      db.profile.league = Object.assign({ weekKey: "", tier: 0 }, db.profile.league || {});
       return db;
     }
   } catch (e) { console.warn("读取进度失败", e); }
@@ -311,6 +316,228 @@ function webSfx(kind) {
   }
 }
 
+/* ---------- 连击升调音效 & XP 飘字 ---------- */
+const COMBO_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+function playComboSfx(combo) {
+  if (!DB?.profile?.sfx) return;
+  ensureAudio();
+  if (!actx) { sfx("ok"); return; }
+  const idx = Math.min(Math.max(0, (combo || 1) - 1), COMBO_SCALE.length - 1);
+  const f = COMBO_SCALE[idx];
+  tone(f, .13, "sine", .08, 0);
+  tone(f * 1.25, .15, "sine", .06, .055);
+  if (combo >= 5 && combo % 5 === 0) {
+    // 每 5 连击奏响暴击和弦
+    [f, f * 1.25, f * 1.5, f * 2].forEach((n, i) => tone(n, .22, "triangle", .055, .09 + i * .045));
+  }
+}
+function floatXp(amount, boosted = false) {
+  if (!amount) return;
+  const el = document.createElement("div");
+  el.className = "xp-float" + (boosted ? " boosted" : "");
+  el.textContent = `+${amount} XP${boosted ? " ⚡" : ""}`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
+
+/* ---------- 10 分钟双倍经验药水 (2× XP Boost) ---------- */
+let boostTick = null;
+function isXpBoostActive() {
+  return (DB?.profile?.xpBoostUntil || 0) > Date.now();
+}
+function activateXpBoost(mins = 10) {
+  const now = Date.now();
+  const base = Math.max(now, DB.profile.xpBoostUntil || 0);
+  DB.profile.xpBoostUntil = Math.min(now + 30 * 60000, base + mins * 60000);
+  save(true);
+  updateBoostUI();
+}
+function formatRemain(ms) {
+  const sec = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${pad(m)}:${pad(s)}`;
+}
+function updateBoostUI() {
+  const rem = (DB?.profile?.xpBoostUntil || 0) - Date.now();
+  const banner = $("#boostBanner");
+  const lbanner = $("#lessonBoost");
+  if (rem > 0) {
+    const txt = formatRemain(rem);
+    if (banner) {
+      banner.hidden = false;
+      banner.innerHTML = `<span>⚡ 双倍经验生效中（答题 & 消消乐全 2×）</span><span class="bb-time">${txt}</span>`;
+    }
+    if (lbanner) {
+      lbanner.hidden = false;
+      lbanner.textContent = `⚡ 2× XP 药水生效中 · 剩余 ${txt}`;
+    }
+    if (!boostTick) boostTick = setInterval(updateBoostUI, 1000);
+  } else {
+    if (banner) banner.hidden = true;
+    if (lbanner) lbanner.hidden = true;
+    if (boostTick) { clearInterval(boostTick); boostTick = null; }
+  }
+}
+
+/* ---------- 每周段位联赛榜 ---------- */
+const LEAGUE_TIERS = [
+  { name: "青铜联赛", icon: "🥉", mult: 1.0 },
+  { name: "白银联赛", icon: "🥈", mult: 1.35 },
+  { name: "黄金联赛", icon: "🥇", mult: 1.75 },
+  { name: "铂金联赛", icon: "💎", mult: 2.2 },
+  { name: "钻石联赛", icon: "👑", mult: 2.75 },
+  { name: "传奇联赛", icon: "🔥", mult: 3.4 },
+];
+const LEAGUE_BOTS = [
+  { name: "Alex_K",  ava: "🦊", pace: 1.18 },
+  { name: "Mia_06",  ava: "🐱", pace: 1.02 },
+  { name: "Leo_Pro", ava: "🦁", pace: 0.92 },
+  { name: "Chloe_7", ava: "🐰", pace: 0.78 },
+  { name: "Ryan_X",  ava: "🐺", pace: 0.65 },
+  { name: "Nina_S",  ava: "🐼", pace: 0.50 },
+  { name: "Kevin_G", ava: "🐸", pace: 0.36 },
+];
+function getWeekStart(d = new Date()) {
+  const dow = (d.getDay() + 6) % 7;
+  return dateStr(new Date(d.getFullYear(), d.getMonth(), d.getDate() - dow));
+}
+function weeklyXp(weekStart = getWeekStart()) {
+  let sum = 0;
+  for (let i = 0; i < 7; i++) {
+    sum += DB.days[addDays(weekStart, i)]?.xp || 0;
+  }
+  return sum;
+}
+function ensureLeagueWeek() {
+  const lg = DB.profile.league = Object.assign({ weekKey: "", tier: 0 }, DB.profile.league || {});
+  const wk = getWeekStart();
+  if (lg.weekKey && lg.weekKey !== wk) {
+    // 跨周自动结算：上周只要拿到 >= 120 XP 就晋级一档
+    const prevXp = weeklyXp(lg.weekKey);
+    if (prevXp >= 120 && lg.tier < LEAGUE_TIERS.length - 1) lg.tier += 1;
+    lg.weekKey = wk;
+    save();
+  } else if (!lg.weekKey) {
+    lg.weekKey = wk;
+    save();
+  }
+  return lg;
+}
+function getLeagueRows() {
+  const lg = ensureLeagueWeek();
+  const tier = LEAGUE_TIERS[lg.tier] || LEAGUE_TIERS[0];
+  const wk = lg.weekKey;
+  const [y, m, d] = wk.split("-").map(Number);
+  const monStart = new Date(y, m - 1, d, 0, 0, 0).getTime();
+  const elapsedDays = Math.max(0.25, Math.min(7, (Date.now() - monStart) / 86400000));
+  const seedBase = Number(wk.replace(/-/g, ""));
+  const rows = LEAGUE_BOTS.map((b, idx) => {
+    const jitter = 0.88 + (((seedBase + idx * 37) % 25) / 100);
+    const xp = Math.round(elapsedDays * 48 * tier.mult * b.pace * jitter);
+    return { name: b.name, ava: b.ava, xp, me: false };
+  });
+  rows.push({
+    name: (DB.profile.name || "ZOE") + "（你）",
+    ava: "🐲",
+    xp: weeklyXp(wk),
+    me: true,
+  });
+  rows.sort((a, b) => b.xp - a.xp || (a.me ? -1 : 1));
+  const myRank = rows.findIndex(r => r.me) + 1;
+  return { tier, rows, myRank };
+}
+function openLeagueModal() {
+  const modal = $("#leagueModal");
+  if (!modal) return;
+  const { tier, rows, myRank } = getLeagueRows();
+  const daysLeft = 7 - ((new Date().getDay() + 6) % 7);
+  modal.hidden = false;
+  modal.innerHTML = `
+    <div class="league-card">
+      <div class="lg-head">
+        <h2>${tier.icon} ${tier.name}</h2>
+        <button class="icon-btn" id="lgClose">✕</button>
+      </div>
+      <p class="lg-meta">本周满 120 XP 下周一自动晋级 · 距结算还有 ${daysLeft} 天 · 你当前第 <b>${myRank}</b> 名</p>
+      <div class="lg-list">
+        ${rows.map((r, i) => `
+          <div class="lg-row ${r.me ? "me" : ""}">
+            <span class="lg-rank">${["🥇", "🥈", "🥉"][i] || (i + 1)}</span>
+            <span class="lg-ava">${r.ava}</span>
+            <span class="lg-name">${esc(r.name)}</span>
+            <span class="lg-xp">${r.xp} XP</span>
+          </div>
+          ${i === 2 ? `<div class="lg-zone">🎯 本周目标：120 XP</div>` : ""}
+        `).join("")}
+      </div>
+      <button class="btn btn-green btn-block" id="lgRushBtn">⚡ 打一局消消乐冲榜</button>
+    </div>`;
+  $("#lgClose").onclick = () => { modal.hidden = true; };
+  $("#lgRushBtn").onclick = () => { modal.hidden = true; Game.start("rush"); };
+  modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
+}
+
+/* ---------- 全屏连胜点火 & 冻结卡弹窗 ---------- */
+function flameTier(streak) {
+  if (streak >= 30) return { icon: "🟣", label: "传奇紫焰", cls: "tier-purple" };
+  if (streak >= 14) return { icon: "💠", label: "高能蓝焰", cls: "tier-blue" };
+  if (streak >= 7)  return { icon: "✨", label: "黄金火焰", cls: "tier-gold" };
+  return { icon: "🔥", label: "连胜火苗", cls: "" };
+}
+function openStreakModal(isIgnition = false, prevStreak = null) {
+  const modal = $("#streakModal");
+  if (!modal) return;
+  const st = DB.profile.streak || 0;
+  const ft = flameTier(st);
+  const wk = getWeekStart();
+  const labels = ["一", "二", "三", "四", "五", "六", "日"];
+  const t = today();
+  const dots = labels.map((lb, i) => {
+    const ds = addDays(wk, i);
+    const active = (DB.days[ds]?.total || 0) > 0 || (ds === t && DB.profile.lastActive === t);
+    const frozen = DB.profile.freezeUsedDate === ds;
+    const isToday = ds === t;
+    return `<div class="wd-item">
+      <div class="wd-dot ${active ? "done" : (frozen ? "frozen" : "")} ${isToday && active ? "today" : ""}">
+        ${active ? "✓" : (frozen ? "❄️" : "")}
+      </div>
+      <span>${lb}</span>
+    </div>`;
+  }).join("");
+  const freezes = DB.profile.freezes || 0;
+  const nextGoal = st < 7 ? 7 : st < 14 ? 14 : st < 30 ? 30 : st + 10;
+  modal.hidden = false;
+  modal.innerHTML = `
+    <div class="streak-card">
+      <div class="streak-flame ${ft.cls}">${st > 0 ? ft.icon : "🔥"}</div>
+      <div class="streak-num-big" id="streakRollNum">${isIgnition && prevStreak != null ? prevStreak : st}</div>
+      <h2>${isIgnition ? `今日火苗已点亮！` : `${ft.label} · 连续 ${st} 天`}</h2>
+      <p class="streak-sub">${st > 0 ? `最高纪录 ${DB.profile.longest || st} 天 · 距 ${nextGoal} 天里程碑还差 ${Math.max(1, nextGoal - st)} 天` : "今天完成任意 1 局即可点亮连胜火苗！"}</p>
+      <div class="week-dots">${dots}</div>
+      <div class="freeze-pill">❄️ 连胜冻结卡：${freezes} / 2 张（漏签自动保连胜）</div>
+      <button class="btn btn-green btn-block" id="stClose">${isIgnition ? "太燃了，继续冲！" : "知道了"}</button>
+    </div>`;
+  if (isIgnition) {
+    sfx("done");
+    confetti();
+    setTimeout(() => {
+      const el = $("#streakRollNum");
+      if (el) el.textContent = st;
+    }, 320);
+  }
+  $("#stClose").onclick = () => { modal.hidden = true; };
+  modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
+}
+function maybeShowStreakIgnition(prevStreak) {
+  const t = today();
+  if (DB.profile.lastActive !== t) return;
+  if (DB.profile.streakCelebratedDate === t) return;
+  DB.profile.streakCelebratedDate = t;
+  save(true);
+  openStreakModal(true, prevStreak);
+}
+
 /* ---------- 主题 ---------- */
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 function applyTheme() {
@@ -355,6 +582,8 @@ function showPage(name) {
   if (name === "settings") renderSettings();
 }
 $("#userChip").addEventListener("click", () => showPage("settings"));
+$("#streakStat")?.addEventListener("click", () => openStreakModal(false));
+$("#xpStat")?.addEventListener("click", () => openLeagueModal());
 $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (b) showPage(b.dataset.page);
@@ -383,6 +612,23 @@ function renderHome() {
   $("#startDaily").onclick = () => startDaily();
   $("#homeBuddy").onclick = () => showPage("buddy");
 
+  updateBoostUI();
+  const hub = $("#quickHub");
+  if (hub) {
+    const { tier, myRank } = getLeagueRows();
+    const rushBest = DB.profile.gameBest?.rush?.pairs || 0;
+    hub.innerHTML = `
+      <button class="qh-card rush" id="qhRush">
+        <span class="qh-ico">⚡</span>
+        <span class="qh-txt"><b>极速消消乐</b><small>${rushBest ? `最高 ${rushBest} 对 · 60 秒狂刷 XP` : "60 秒无限连消 · 狂赚 XP"}</small></span>
+      </button>
+      <button class="qh-card league" id="qhLeague">
+        <span class="qh-ico">${tier.icon}</span>
+        <span class="qh-txt"><b>${tier.name}</b><small>当前第 ${myRank} 名 · 前 3 晋级</small></span>
+      </button>`;
+    $("#qhRush").onclick = () => Game.start("rush");
+    $("#qhLeague").onclick = () => openLeagueModal();
+  }
   renderMap();
   Buddy.renderChest();
 }
@@ -656,8 +902,11 @@ function makeBlock(word, isNew) {
 }
 
 function startDaily() {
-  const newW = freshWords(Math.max(0, DB.profile.dailyNew - todayNewDone()));
-  const due = dueWords().slice(0, DB.profile.reviewCap);
+  // 每局控制在 2-3 分钟短冲刺（最多 5 新词 + 8 复习），答完立刻结算 XP & 点火
+  const remainNew = Math.max(0, DB.profile.dailyNew - todayNewDone());
+  const newW = freshWords(Math.min(5, remainNew));
+  const dueBudget = newW.length ? 6 : 10;
+  const due = dueWords().slice(0, Math.min(DB.profile.reviewCap, dueBudget));
   if (!newW.length && !due.length) {
     const review = WORDS.filter(w => isLearned(w.id) && !isManualMastered(w));
     if (!review.length) return toast("先完成第一关吧");
@@ -666,11 +915,12 @@ function startDaily() {
   const queue = [];
   newW.forEach(w => queue.push(...makeBlock(w, true)));
   shuffle(due).forEach(w => queue.push(makeReviewQuestion(w)));
-  // 艾宾浩斯补强：随机插入之前学过的词（排除今日新词和到期词）
-  const dueIds = new Set(due.map(w => w.id));
-  const newIds = new Set(newW.map(w => w.id));
-  const pool = WORDS.filter(w => w.kind !== "phrase" && isLearned(w.id) && !isManualMastered(w) && !dueIds.has(w.id) && !newIds.has(w.id));
-  weightedPick(pool, 8).forEach(w => queue.push(makeReviewQuestion(w)));
+  if (queue.length < 10) {
+    const dueIds = new Set(due.map(w => w.id));
+    const newIds = new Set(newW.map(w => w.id));
+    const pool = WORDS.filter(w => w.kind !== "phrase" && isLearned(w.id) && !isManualMastered(w) && !dueIds.has(w.id) && !newIds.has(w.id));
+    weightedPick(pool, Math.min(4, 10 - queue.length)).forEach(w => queue.push(makeReviewQuestion(w)));
+  }
   beginSession(queue, "今日学习", { newIds: newW.map(w => w.id), totalNew: newW.length });
 }
 function startGroup(g) {
@@ -727,11 +977,13 @@ function beginSession(queue, title, meta = {}) {
     queue, i: 0, title,
     total: queue.length,
     reviewed: new Set(), newSeen: new Set(),
-    correct: 0, answered: 0, xp: 0,
+    correct: 0, answered: 0, xp: 0, combo: 0, maxCombo: 0, comboBonus: 0,
     firstTry: {}, retried: {}, recheck: new Set(),
     ...meta,
   };
   $("#lesson").classList.add("open");
+  updateBoostUI();
+  updateComboUI();
   $("#result").classList.remove("open");
   renderQuestion();
 }
@@ -772,7 +1024,9 @@ function renderQuestion() {
     check.disabled = false; check.className = "btn btn-green btn-block";
     $("#skipBtn").style.display = "block";
     $("#cardVerify").innerHTML = DB.profile.cardSpeech !== false
-      ? `<span class="cv-tip">点「跟读」，先听一遍再读出来</span>` : "";
+      ? `<span class="cv-tip">点「跟读」，先听一遍再读出来</span><br><button type="button" class="cv-skip" id="cardSkipSpeech">先跳过跟读 ›</button>` : "";
+    const skipSp = $("#cardSkipSpeech");
+    if (skipSp) skipSp.onclick = () => advance(true);
     if (DB.profile.autoAudio) setTimeout(() => playAudio(q.word.id), 120);
     return;
   }
@@ -869,8 +1123,19 @@ $("#qbody").addEventListener("click", e => {
     }
     if (!(s.newIds || []).includes(q.word.id)) s.reviewed.add(q.word.id);
     s.answered += 1;
-    if (correct) s.correct += 1;
-    s.xp += correct ? 10 : 2;
+    if (correct) {
+      s.correct += 1;
+      s.combo += 1;
+      s.maxCombo = Math.max(s.maxCombo, s.combo);
+      const bonus = s.combo >= 3 ? 2 : 0;
+      s.comboBonus += bonus;
+      s.xp += 10 + bonus;
+      floatXp((10 + bonus) * (isXpBoostActive() ? 2 : 1), isXpBoostActive());
+    } else {
+      s.combo = 0;
+      s.xp += 2;
+    }
+    updateComboUI();
     s.checked = true;
     markDay(correct ? 1 : 0);
     $$("[data-grade]", $("#qbody")).forEach(b => b.disabled = true);
@@ -882,6 +1147,7 @@ $("#qbody").addEventListener("click", e => {
 
   const opt = e.target.closest(".opt");
   if (!opt || opt.disabled) return;
+  sfx("tap");
   $$(".opt", $("#qbody")).forEach(o => o.classList.remove("sel"));
   opt.classList.add("sel");
   session.pick = Number(opt.dataset.k);
@@ -894,6 +1160,7 @@ $("#checkBtn").addEventListener("click", () => {
   const q = s.queue[s.i];
   if (!q) return;
   if (q.kind === "card") {
+    if (q._srSkip) { q._srSkip = false; return advance(true); }
     if (DB.profile.cardSpeech !== false) return cardSpeechVerify(q);
     return advance(true);
   }
@@ -935,7 +1202,18 @@ $("#checkBtn").addEventListener("click", () => {
   const noAdv = !!s.special && st && st.due && st.due > today();
   gradeWord(wordId, correct ? (s.retried[wordId] ? 1 : (q.kind === "spell" ? 2 : 1)) : 0, noAdv);
   if (!(s.newIds || []).includes(wordId)) s.reviewed.add(wordId);   // 复习过的不同词数
-  if (correct) s.xp += 10; else s.xp += 2;
+  if (correct) {
+    s.combo += 1;
+    s.maxCombo = Math.max(s.maxCombo, s.combo);
+    const bonus = s.combo >= 3 ? 2 : 0;
+    s.comboBonus += bonus;
+    s.xp += 10 + bonus;
+    floatXp((10 + bonus) * (isXpBoostActive() ? 2 : 1), isXpBoostActive());
+  } else {
+    s.combo = 0;
+    s.xp += 2;
+  }
+  updateComboUI();
 
   showFeedback(correct, q);
   Buddy.onAnswer(correct, q);
@@ -1033,13 +1311,32 @@ function isCorrect(q) {
 }
 const norm = s => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
+function updateComboUI() {
+  const wrap = $("#lessonBarWrap");
+  const pill = $("#lessonCombo");
+  const c = session?.combo || 0;
+  if (wrap) wrap.classList.toggle("on-fire", c >= 3);
+  if (pill) {
+    if (c >= 3) {
+      pill.hidden = false;
+      pill.textContent = `🔥 ${c}连击`;
+    } else {
+      pill.hidden = true;
+    }
+  }
+}
 function showFeedback(ok, q) {
-  const line = Buddy.line(ok ? "correct" : "wrong");
-  if (DB.profile.voice) speakKind(ok ? "correct" : "wrong", line);
-  else sfx(ok ? "ok" : "bad");
+  const c = session?.combo || 0;
+  if (ok) {
+    playComboSfx(c || 1);
+    if (DB.profile.voice && c > 0 && c % 5 === 0) speakKind("correct", Buddy.line("correct"));
+  } else {
+    sfx("bad");
+    if (DB.profile.voice) speakKind("wrong", Buddy.line("wrong"));
+  }
   const fb = $("#feedback");
   fb.className = `feedback ${ok ? "good" : "bad"} show`;
-  $("#fbTitle").textContent = ok ? "答对了！" : "再看一眼";
+  $("#fbTitle").textContent = ok ? (c >= 5 ? `🔥 ${c} 连击！太稳了` : c >= 3 ? `✨ ${c} 连击！` : "答对了！") : "再看一眼";
   $("#fbAnswer").textContent = ok
     ? (q.kind === "card" ? "" : `${q.word.word} · ${q.word.meaning}`)
     : `${q.word.word}${q.word.phonetic ? " " + q.word.phonetic : ""} · ${q.word.meaning}`;
@@ -1128,10 +1425,20 @@ function cardSpeechVerify(q) {
     } else {
       recordWrong(q.word.id, "pronounce");
       save();
-      box.innerHTML = `<span class="cv-bad">我听到的是「${esc(heard || "没听清")}」，再读一次吧</span>`;
-      check.disabled = false;
-      check.textContent = "🎤 再读一次";
-      if (DB.profile.voice) speakKind("wrong"); else sfx("bad");
+      q._srFails = (q._srFails || 0) + 1;
+      if (q._srFails >= 2) {
+        box.innerHTML = `<span class="cv-tip">已跟读练习，点下方按钮直接继续 ›</span>`;
+        q._srSkip = true;               // 交给 checkBtn 主处理器跳过，避免两个 handler 同时触发
+        check.disabled = false;
+        check.textContent = "继续下一题 ›";
+      } else {
+        box.innerHTML = `<span class="cv-bad">听到「${esc(heard || "没听清")}」，再读一次吧</span><br><button type="button" class="cv-skip" id="cardSkipSpeech2">先跳过跟读 ›</button>`;
+        const sk = $("#cardSkipSpeech2");
+        if (sk) sk.onclick = () => advance(true);
+        check.disabled = false;
+        check.textContent = "🎤 再读一次";
+      }
+      sfx("bad");
     }
   };
   cardSR.onerror = err => {
@@ -1159,29 +1466,92 @@ function cardSpeechVerify(q) {
 
 /* ---------- 结束 ---------- */
 /** 结算一局：XP、当天复习数、连胜统一入账（中途退出也走这里，避免丢 XP） */
-function bankSession(s) {
-  DB.profile.totalXp += s.xp;
+function bankSession(s, finalXp = s.xp) {
+  DB.profile.totalXp += finalXp;
   const d = dayRec();
-  d.xp += s.xp;
+  d.xp += finalXp;
   d.rev += [...s.reviewed].filter(id => !s.newSeen.has(id)).length;
   if (s.answered > 0) markActive();
   save(true);
 }
-
+let pendingStreakIgnition = null;
+function animateCount(el, target) {
+  if (!el) return;
+  const start = performance.now();
+  const dur = 680;
+  function step(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(target * eased);
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
 function finishSession() {
   const s = session;
   const acc = s.answered ? Math.round(s.correct / s.answered * 100) : 100;
   const newDone = s.newSeen.size;
   const revDone = [...s.reviewed].filter(id => !s.newSeen.has(id)).length;
+  const perfectBonus = (s.answered >= 5 && acc === 100) ? 15 : 0;
+  const boosted = isXpBoostActive();
+  const rawTotal = s.xp + perfectBonus;
+  const finalXp = boosted ? rawTotal * 2 : rawTotal;
+  const prevStreak = DB.profile.streak || 0;
+  // 用独立日期标记「今日首局奖励」，避免中途退出后被误判为已领
+  const wasFirstToday = DB.profile.boostDate !== today();
 
-  bankSession(s);
+  bankSession(s, finalXp);
+  // 每日首局完成赠送 10 分钟双倍经验药水，诱导乘胜追击再刷 1-2 局
+  let grantedBoost = false;
+  if (wasFirstToday) {
+    DB.profile.boostDate = today();
+    activateXpBoost(10);
+    grantedBoost = true;
+    pendingStreakIgnition = prevStreak;
+  }
+  save(true);
 
-  $("#resTitle").textContent = s.title === "今日学习" ? "今日打卡完成！" : "训练完成！";
-  $("#resXp").textContent = s.xp;
+  $("#resTitle").textContent = acc === 100 && s.answered >= 5 ? "完美通关！🏆" : (s.title === "今日学习" ? "这一小节搞定！" : "训练完成！");
+  animateCount($("#resXp"), finalXp);
   $("#resAcc").textContent = acc + "%";
   $("#resNew").textContent = newDone;
   $("#resRev").textContent = revDone;
   $("#resStreak").textContent = DB.profile.streak;
+
+  const badge = $("#resBoostBadge");
+  if (badge) {
+    if (grantedBoost) {
+      badge.hidden = false;
+      badge.textContent = "🎁 首局奖励：已激活 10 分钟 2× XP 药水！";
+    } else if (boosted) {
+      badge.hidden = false;
+      badge.textContent = "⚡ 2× XP 双倍经验已暴击生效！";
+    } else {
+      badge.hidden = true;
+    }
+  }
+  const bd = $("#resBreakdown");
+  if (bd) {
+    const basePart = Math.max(0, s.xp - (s.comboBonus || 0));
+    const rows = [
+      `<div class="rb-row"><span>答题基础经验</span><b>+${basePart} XP</b></div>`,
+      s.comboBonus ? `<div class="rb-row"><span>🔥 最高 ${s.maxCombo} 连击奖励</span><b>+${s.comboBonus} XP</b></div>` : "",
+      perfectBonus ? `<div class="rb-row gold"><span>💯 全对完美奖励</span><b>+${perfectBonus} XP</b></div>` : "",
+      boosted ? `<div class="rb-row gold"><span>⚡ 双倍经验药水</span><b>× 2</b></div>` : "",
+    ].filter(Boolean);
+    bd.innerHTML = rows.join("");
+  }
+  const moreBtn = $("#resMore");
+  if (moreBtn) {
+    const hasMore = todayNewDone() < DB.profile.dailyNew || dueWords().length > 0;
+    moreBtn.hidden = !(isXpBoostActive() || hasMore);
+    moreBtn.textContent = isXpBoostActive() ? "趁 2× XP 再来一局 ⚡" : "再来一小节 ›";
+    moreBtn.onclick = () => {
+      $("#result").classList.remove("open");
+      startDaily();
+    };
+  }
+
   $("#lesson").classList.remove("open");
   $("#result").classList.add("open");
   if (s.special) {
@@ -1195,8 +1565,8 @@ function finishSession() {
     save(true);
   }
   confetti();
-  if (DB.profile.voice) { if (s.title === "今日学习") speakKind("finish"); }
-  else sfx("done");
+  sfx("done");
+  if (DB.profile.voice && s.title === "今日学习") speakKind("finish");
   Buddy.onSessionEnd(s);
   session = null;
   renderHome();
@@ -1205,12 +1575,17 @@ function finishSession() {
 $("#resDone").onclick = () => {
   $("#result").classList.remove("open");
   showPage("home");
+  if (pendingStreakIgnition !== null) {
+    const prev = pendingStreakIgnition;
+    pendingStreakIgnition = null;
+    maybeShowStreakIgnition(prev);
+  }
 };
 
 $("#quitBtn").onclick = () => {
   if (!session) return;
   if (!confirm("确定退出当前学习？已答的题和获得的 XP 会保留。")) return;
-  bankSession(session);
+  bankSession(session, isXpBoostActive() ? session.xp * 2 : session.xp);
   session = null;
   $("#lesson").classList.remove("open");
   renderHome();
@@ -1497,10 +1872,19 @@ async function boot() {
 }
 
 function computeStreak() {
-  // 中断超过一天，当前连胜归零（longest 最长纪录保留）
   const last = DB.profile.lastActive;
   if (!last) return 0;
-  if (last === today() || last === addDays(today(), -1)) return DB.profile.streak;
+  const t = today();
+  if (last === t || last === addDays(t, -1)) return DB.profile.streak;
+  // 恰好漏打卡 1 天且持有冻结卡：自动消耗 1 张保住连胜
+  if (last === addDays(t, -2) && DB.profile.streak > 0 && (DB.profile.freezes || 0) > 0) {
+    DB.profile.freezes -= 1;
+    DB.profile.lastActive = addDays(t, -1);
+    DB.profile.freezeUsedDate = addDays(t, -1);
+    save(true);
+    setTimeout(() => toast(`❄️ 连胜冻结卡帮你保住了 ${DB.profile.streak} 天连胜！`), 900);
+    return DB.profile.streak;
+  }
   return 0;
 }
 

@@ -209,12 +209,36 @@ const Buddy = (() => {
   function renderShop() {
     const b = DB.profile.buddy;
     const owned = id => b.owned.includes(id);
+    const freezes = DB.profile.freezes || 0;
+    const boostOn = typeof isXpBoostActive === "function" && isXpBoostActive();
+    const powerups = `
+      <div class="shop-group">
+        <div class="shop-label">实战道具（冲榜 & 保连胜）</div>
+        <div class="shop-item">
+          <div class="shop-emoji">❄️</div>
+          <div class="shop-meta">
+            <b>连胜冻结卡（持有 ${freezes}/2）</b>
+            <small>万一漏打卡 1 天，自动帮你保住连胜不断</small>
+          </div>
+          ${freezes >= 2
+            ? `<span class="shop-tag on">已满 2 张</span>`
+            : `<button class="btn btn-blue btn-sm" data-powerup="freeze">⭐ 80</button>`}
+        </div>
+        <div class="shop-item ${boostOn ? "equipped" : ""}">
+          <div class="shop-emoji">⚡</div>
+          <div class="shop-meta">
+            <b>10 分钟双倍经验药水</b>
+            <small>${boostOn ? "双倍 XP 正在生效中！" : "答题 & 消消乐全部 2× XP，冲段位利器"}</small>
+          </div>
+          <button class="btn btn-yellow btn-sm" data-powerup="boost">⭐ 50</button>
+        </div>
+      </div>`;
     const blocks = [
       ["帽子", "hat", HATS, b.equipHat],
       ["围巾", "scarf", SCARFS, b.equipScarf],
       ["场景", "bg", BGS, b.equipBg],
     ];
-    $("#shop").innerHTML = blocks.map(([label, slot, list, eq]) => `
+    $("#shop").innerHTML = powerups + blocks.map(([label, slot, list, eq]) => `
       <div class="shop-group">
         <div class="shop-label">${label}</div>
         ${Object.entries(list).map(([id, it]) => itemCard(slot, id, it, eq === id, owned(id))).join("")}
@@ -234,6 +258,31 @@ const Buddy = (() => {
 
   /* ---------- 商店交互 ---------- */
   document.addEventListener("click", e => {
+    const pu = e.target.closest("[data-powerup]");
+    if (pu) {
+      const kind = pu.dataset.powerup;
+      if (kind === "freeze") {
+        if ((DB.profile.freezes || 0) >= 2) return toast("冻结卡最多囤 2 张");
+        if ((DB.profile.stars || 0) < 80) return toast("星星还不够（需要 80 星）");
+        addStars(-80);
+        DB.profile.freezes = (DB.profile.freezes || 0) + 1;
+        save(true);
+        sfx("ok");
+        toast("❄️ 已购入 1 张连胜冻结卡！");
+        render();
+        return;
+      }
+      if (kind === "boost") {
+        if ((DB.profile.stars || 0) < 50) return toast("星星还不够（需要 50 星）");
+        addStars(-50);
+        if (typeof activateXpBoost === "function") activateXpBoost(10);
+        save(true);
+        sfx("done");
+        toast("⚡ 10 分钟双倍经验药水已激活！");
+        render();
+        return;
+      }
+    }
     const buy = e.target.closest("[data-buy]");
     if (buy) {
       const [slot, id] = buy.dataset.buy.split(":");
@@ -384,10 +433,11 @@ const Buddy = (() => {
     }
     DB.profile.chestDate = today();
     DB.profile.counters.chest = (DB.profile.counters.chest || 0) + 1;
+    if (typeof activateXpBoost === "function") activateXpBoost(10);
     save(true);
     if (DB.profile.voice) speakKind("chest"); else sfx("done");
     confetti();
-    toast(msg);
+    toast(msg + " 再送 10 分钟 2× XP ⚡");
     renderChest();
     checkAchievements();
     if (currentPage() === "buddy") render();
